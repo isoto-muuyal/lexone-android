@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/userImage"
+            android:layout_width="@dimen/square_image_width_small"
+            android:layout_height="@dimen/square_image_height_small"
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:riv_corner_radius="@dimen/size_5"
+            app:riv_mutate_background="true"
+            app:riv_oval="false" />
+
+        <ImageView
+            android:id="@+id/iconOnline"
+            android:layout_width="@dimen/size_10"
+            android:layout_height="@dimen/size_10"
+            android:layout_marginEnd="@dimen/size_5"
+            android:background="@drawable/online"
+            android:translationY="-5dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/userImage"
+            app:layout_constraintTop_toTopOf="@id/userImage" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/contentLay"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/size_10"
+            android:layout_marginEnd="@dimen/size_0"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/userImage"
+            app:layout_constraintTop_toTopOf="@id/userImage">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtBookingStatus"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/size_0"
+                android:layout_marginEnd="@dimen/size_5"
+                android:layout_toStartOf="@+id/txtTime"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/text_normal"
+                android:visibility="gone"
+                app:layout_constraintEnd_toStartOf="@+id/txtTime"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtTime"
+                style="@style/SecondaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:textAlignment="viewEnd"
+                android:textColor="@color/colorSecondaryText"
+                android:textSize="@dimen/text_small"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtUserName"
+                style="@style/PrimaryTextBold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                app:layout_constraintEnd_toStartOf="@+id/txtTime"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtMessage"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingTop="@dimen/size_2"
+                android:paddingBottom="@dimen/size_0"
+                android:layout_marginStart="@dimen/size_0"
+                android:layout_marginEnd="@dimen/size_5"
+                android:textAlignment="viewStart"
+                android:textColor="@color/colorPrimaryText"
+                android:textSize="@dimen/text_normal"
+                app:layout_constraintEnd_toStartOf="@+id/txtUnReadCount"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtUserName" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtBookingDate"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingTop="@dimen/size_2"
+                android:paddingBottom="@dimen/size_0"
+                android:textAlignment="viewStart"
+                android:textColor="@color/colorSecondaryText"
+                android:textSize="@dimen/text_normal"
+                app:layout_constraintEnd_toStartOf="@+id/txtUnReadCount"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtMessage" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtBookingId"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingTop="@dimen/size_2"
+                android:paddingBottom="@dimen/size_0"
+                android:textAlignment="viewStart"
+                android:textColor="@color/colorSecondaryText"
+                android:textSize="@dimen/text_normal"
+                app:layout_constraintEnd_toStartOf="@+id/txtUnReadCount"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtBookingDate" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtUnReadCount"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="@dimen/size_25"
+                android:layout_height="@dimen/size_25"
+                android:layout_gravity="start|center_vertical"
+                android:background="@drawable/oval_white"
+                android:backgroundTint="@color/colorPrimary"
+                android:gravity="center"
+                android:textColor="@color/colorWhite"
+                android:textSize="@dimen/text_normal"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="@dimen/divider_small"
+            android:layout_alignStart="@id/contentLay"
+            android:layout_marginTop="@dimen/activity_horizontal_margin"
+            android:background="@color/colorDivider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/contentLay"
+            app:layout_constraintTop_toBottomOf="@id/contentLay" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

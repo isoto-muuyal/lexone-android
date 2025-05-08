@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="start"
+    android:layout_marginStart="@dimen/activity_horizontal_margin"
+    android:layout_marginTop="@dimen/chat_item_top_margin"
+    android:layout_marginEnd="@dimen/chat_item_start_margin"
+    android:layout_marginBottom="@dimen/chat_item_bottom_margin"
+    app:layout_constraintStart_toStartOf="parent">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/chatLay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/chatReceiverBG"
+        app:cardElevation="@dimen/card_elevation_small"
+        app:cardUseCompatPadding="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/size_10">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtMessage"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/colorTextChat"
+                android:textAlignment="viewStart"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtTranslate"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/colorPrimary"
+                android:layout_gravity="end"
+                android:maxLines="1"
+                android:layout_marginTop="@dimen/size_5"
+                android:layout_marginBottom="@dimen/size_0"
+                android:text="@string/translate"
+                android:visibility="gone"
+                android:textAlignment="viewEnd"
+                android:textSize="@dimen/text_small"
+                app:layout_constraintStart_toEndOf="@id/txtMessage"
+                app:layout_constraintTop_toBottomOf="@id/txtMessage" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtTime"
+        style="@style/PrimaryTextNormal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="@dimen/size_5"
+        android:layout_marginEnd="@dimen/size_0"
+        android:textAlignment="viewStart"
+        android:textSize="@dimen/text_small"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/chatLay" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/activity_horizontal_margin"
+    android:layout_marginTop="@dimen/chat_item_top_margin"
+    android:layout_marginEnd="@dimen/chat_item_start_margin"
+    android:layout_marginBottom="@dimen/chat_item_bottom_margin">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/chatLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/chatReceiverBG"
+        app:cardElevation="@dimen/card_elevation_small"
+        app:cardUseCompatPadding="true"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/size_10"
+            android:layout_marginEnd="@dimen/size_10"
+            android:paddingTop="@dimen/size_10"
+            android:paddingBottom="@dimen/size_10">
+
+            <LinearLayout
+                android:id="@+id/audioLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/btnLay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/btnPlay"
+                        android:layout_width="@dimen/size_35"
+                        android:layout_height="@dimen/size_35"
+                        android:padding="5dp"
+                        android:src="@drawable/download_white"
+                        app:tint="@color/colorPrimary" />
+
+                    <ProgressBar
+                        android:id="@+id/downloadProgress"
+                        android:layout_width="@dimen/size_35"
+                        android:layout_height="@dimen/size_35"
+                        android:visibility="gone" />
+
+                </FrameLayout>
+
+                <SeekBar
+                    android:id="@+id/seekBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/size_10"
+                    android:layout_marginEnd="@dimen/size_0"
+                    android:theme="@style/SeekBarColor" />
+
+            </LinearLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtDuration"
+                style="@style/SecondaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/audioLay"
+                android:layout_alignEnd="@+id/audioLay"
+                android:layout_gravity="end"
+                android:layout_marginStart="@dimen/size_0"
+                android:layout_marginEnd="@dimen/size_12"
+                android:layout_alignParentEnd="true"
+                android:textAlignment="viewEnd"
+                android:textSize="@dimen/text_small"
+                android:visibility="visible" />
+
+        </RelativeLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtTime"
+        style="@style/PrimaryTextNormal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="@dimen/size_10"
+        android:layout_marginEnd="@dimen/size_0"
+        android:paddingTop="@dimen/size_5"
+        android:paddingBottom="@dimen/size_5"
+        android:textAlignment="viewStart"
+        android:textSize="@dimen/text_small"
+        app:layout_constraintStart_toStartOf="@id/chatLay"
+        app:layout_constraintTop_toBottomOf="@id/chatLay" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

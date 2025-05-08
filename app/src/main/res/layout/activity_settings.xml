@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    tools:context=".ui.home.profile.SettingsActivity">
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/activity_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/availabilityLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/activity_horizontal_margin"
+                android:layout_marginBottom="@dimen/size_0"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:text="@string/availability"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/PrimaryTextNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/btnAvailability"
+                        android:text="@string/make_me_available"
+                        android:textAlignment="viewStart" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/btnAvailability"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true" />
+
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/notificationLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/activity_horizontal_margin"
+                android:layout_marginBottom="@dimen/size_0"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:text="@string/notification_settings"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:layout_marginBottom="@dimen/size_0"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/PrimaryTextNormal"
+                        android:layout_width="match_parent"
+                        android:id="@+id/txtChat"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@id/btnChatNotification"
+                        android:text="@string/chat"
+                        android:textAlignment="viewStart" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/btnChatNotification"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/SecondaryTextNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/size_10"
+                        android:layout_marginBottom="@dimen/size_0"
+                        android:textSize="@dimen/text_normal"
+                        android:layout_alignStart="@+id/txtChat"
+                        android:layout_below="@+id/txtChat"
+                        android:text="@string/chat_notification_description"
+                        android:textAlignment="viewStart" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_15"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/PrimaryTextNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@id/btnBookingNotification"
+                        android:text="@string/booking"
+                        android:id="@+id/txtBooking"
+                        android:textAlignment="viewStart" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/btnBookingNotification"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/SecondaryTextNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/size_10"
+                        android:layout_marginBottom="@dimen/size_0"
+                        android:textSize="@dimen/text_normal"
+                        android:layout_alignStart="@+id/txtBooking"
+                        android:layout_below="@+id/txtBooking"
+                        android:text="@string/booking_notification_description"
+                        android:textAlignment="viewStart" />
+
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/emailLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/activity_horizontal_margin"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:text="@string/email_settings"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/PrimaryTextNormal"
+                        android:id="@+id/txtBookingEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@id/btnBookingEmail"
+                        android:text="@string/booking"
+                        android:textAlignment="viewStart" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/btnBookingEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:paddingStart="@dimen/size_0"
+                        android:paddingEnd="@dimen/size_0" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/SecondaryTextNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/size_10"
+                        android:layout_marginBottom="@dimen/size_0"
+                        android:textSize="@dimen/text_normal"
+                        android:layout_alignStart="@+id/txtBookingEmail"
+                        android:layout_below="@+id/txtBookingEmail"
+                        android:text="@string/booking_notification_description"
+                        android:textAlignment="viewStart" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/PrimaryTextNormal"
+                        android:id="@+id/txtPaymentEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@id/btnPaymentEmail"
+                        android:text="@string/payment"
+                        android:textAlignment="viewStart" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/btnPaymentEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:paddingStart="@dimen/size_0"
+                        android:paddingEnd="@dimen/size_0" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/SecondaryTextNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/size_10"
+                        android:layout_marginBottom="@dimen/size_0"
+                        android:textSize="@dimen/text_normal"
+                        android:layout_alignStart="@+id/txtPaymentEmail"
+                        android:layout_below="@+id/txtPaymentEmail"
+                        android:text="@string/payment_email_description"
+                        android:textAlignment="viewStart" />
+
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/paymentLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_10"
+                android:layout_marginBottom="@dimen/size_0"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:text="@string/payment_settings"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_10"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:layout_marginBottom="@dimen/size_0">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/SecondaryTextNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/txtAddPayment"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@+id/btnPayment"
+                        android:text="@string/modify_your_payment_settings"
+                        android:textAlignment="viewStart" />
+
+                    <ImageView
+                        android:id="@+id/btnPayment"
+                        android:layout_width="@dimen/icon_arrow_width"
+                        android:layout_height="@dimen/icon_arrow_height"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_gravity="center_vertical|end"
+                        android:layout_marginStart="@dimen/size_0"
+                        android:layout_marginEnd="@dimen/size_4"
+                        android:src="@drawable/arrow" />
+
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:layout_marginTop="@dimen/size_15"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/languageLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_10"
+                android:layout_marginBottom="@dimen/size_10"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:text="@string/change_language"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/SecondaryTextNormal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_10"
+                    android:layout_marginBottom="@dimen/size_0"
+                    android:textSize="@dimen/text_normal"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:text="@string/change_to_your_preferred_language"
+                    android:textAlignment="viewStart" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:layout_marginTop="@dimen/size_10"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/deactivateLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_5"
+                android:layout_marginBottom="@dimen/size_10"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:text="@string/deactivate_account"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/SecondaryTextNormal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_10"
+                    android:layout_marginBottom="@dimen/size_0"
+                    android:textSize="@dimen/text_normal"
+                    android:text="@string/disable_your_account"
+                    android:textAlignment="viewStart" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/themeLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_5"
+                android:layout_marginBottom="@dimen/size_10"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:text="@string/theme"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/SecondaryTextNormal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    android:layout_marginTop="@dimen/size_10"
+                    android:layout_marginBottom="@dimen/size_0"
+                    android:textSize="@dimen/text_normal"
+                    android:text="@string/change_to_your_preferred_theme"
+                    android:textAlignment="viewStart" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

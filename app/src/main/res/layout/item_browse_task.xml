@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:id="@+id/contentLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/itemImage"
+            android:layout_width="@dimen/square_image_width_small"
+            android:layout_height="@dimen/square_image_height_small"
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop"
+            app:riv_corner_radius="@dimen/size_5"
+            app:riv_mutate_background="true"
+            app:riv_oval="false" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="@dimen/activity_horizontal_margin"
+            android:layout_marginEnd="@dimen/size_0"
+            android:layout_toEndOf="@+id/itemImage"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/size_0"
+                android:paddingEnd="@dimen/size_5">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/txtTitle"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    style="@style/PrimaryTextNormal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_toStartOf="@+id/txtPrice"
+                    android:textAlignment="viewStart" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/txtPrice"
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:textAlignment="viewEnd" />
+
+            </RelativeLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtCategory"
+                style="@style/SecondaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginTop="@dimen/size_5"
+                android:layout_marginBottom="@dimen/size_0"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/text_normal" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtDate"
+                style="@style/SecondaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginTop="@dimen/size_5"
+                android:layout_marginBottom="@dimen/size_0"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/text_normal" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtLocation"
+                style="@style/SecondaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginTop="@dimen/size_5"
+                android:layout_marginBottom="@dimen/size_0"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/text_normal" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/divider_small"
+        android:layout_marginTop="@dimen/activity_horizontal_margin"
+        android:background="@color/colorDivider"
+        app:layout_constraintTop_toBottomOf="@id/contentLay" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

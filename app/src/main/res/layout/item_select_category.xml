@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/itemImage"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/category_height_normal"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop"
+            android:src="@drawable/placeholder_image"
+            app:riv_corner_radius="@dimen/size_5"
+            app:riv_mutate_background="true"
+            app:riv_oval="false" />
+
+        <View
+            android:id="@+id/imageSelector"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/category_height_normal"
+            android:layout_gravity="center"
+            android:background="@drawable/category_selector_rounded"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/blockedLay"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/category_height_normal"
+            android:background="@color/colorTransparent"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:background="@color/colorTransparent"
+                android:padding="@dimen/size_15"
+                android:src="@drawable/blocked" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtTitle"
+        style="@style/PrimaryTextBold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:paddingStart="@dimen/size_5"
+        android:paddingEnd="@dimen/size_5"
+        android:paddingTop="@dimen/size_10"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:paddingBottom="@dimen/size_10"
+        android:text="" />
+
+</LinearLayout>

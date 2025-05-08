@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/taskerImage"
+        android:layout_width="@dimen/square_image_width_small"
+        android:layout_height="@dimen/square_image_height_small"
+        android:layout_alignParentStart="true"
+        android:adjustViewBounds="true"
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:riv_corner_radius="5dp"
+        app:riv_mutate_background="true"
+        app:riv_oval="false" />
+
+    <LinearLayout
+        android:id="@+id/contentLay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="@dimen/size_15"
+        android:layout_marginEnd="@dimen/size_5"
+        app:layout_constraintEnd_toStartOf="@+id/btnHire"
+        android:orientation="vertical"
+        app:layout_constraintStart_toEndOf="@id/taskerImage"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/txtName"
+            style="@style/PrimaryTextNormal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/size_0"
+            android:layout_marginBottom="@dimen/size_5"/>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/txtPrice"
+            style="@style/PrimaryTextBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_normal" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="@dimen/size_5"
+            android:paddingBottom="@dimen/size_0">
+
+            <ImageView
+                android:layout_width="@dimen/icon_mini"
+                android:layout_height="@dimen/icon_mini"
+                android:src="@drawable/star_green_color" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtReviewsCount"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/size_5"
+                android:paddingEnd="@dimen/size_0"
+                android:textColor="@color/colorGreenText"
+                android:textSize="@dimen/text_small" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtTotalReviews"
+                style="@style/SecondaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/size_5"
+                android:paddingEnd="@dimen/size_5"
+                android:textSize="@dimen/text_small" />
+
+        </LinearLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/txtJobsCount"
+            style="@style/SecondaryTextNormal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/size_5"
+            android:paddingBottom="@dimen/size_0"
+            android:textSize="@dimen/text_small" />
+
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnHire"
+        style="@style/ColoredTextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:insetTop="@dimen/size_0"
+        android:insetBottom="@dimen/size_0"
+        android:minHeight="@dimen/size_0"
+        android:paddingStart="@dimen/size_15"
+        android:paddingTop="@dimen/size_5"
+        android:paddingEnd="@dimen/size_15"
+        android:paddingBottom="@dimen/size_5"
+        android:text="@string/hire"
+        app:cornerRadius="@dimen/size_5"
+        app:layout_constraintBottom_toBottomOf="@id/contentLay"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="@dimen/divider_small"
+        android:layout_marginTop="@dimen/size_20"
+        android:background="@color/colorDivider"
+        app:layout_constraintEnd_toEndOf="@id/btnHire"
+        app:layout_constraintStart_toStartOf="@id/contentLay"
+        app:layout_constraintTop_toBottomOf="@id/contentLay" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

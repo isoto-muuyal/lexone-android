@@ -1,0 +1,14 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/isoto/workspace/TudoAndroid2/cropper/src/main/AndroidManifest.xml:1:1-3:12
+INJECTED from /Users/isoto/workspace/TudoAndroid2/cropper/src/main/AndroidManifest.xml:1:1-3:12
+	package
+		INJECTED from /Users/isoto/workspace/TudoAndroid2/cropper/src/main/AndroidManifest.xml
+uses-sdk
+INJECTED from /Users/isoto/workspace/TudoAndroid2/cropper/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/isoto/workspace/TudoAndroid2/cropper/src/main/AndroidManifest.xml
+INJECTED from /Users/isoto/workspace/TudoAndroid2/cropper/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /Users/isoto/workspace/TudoAndroid2/cropper/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/isoto/workspace/TudoAndroid2/cropper/src/main/AndroidManifest.xml

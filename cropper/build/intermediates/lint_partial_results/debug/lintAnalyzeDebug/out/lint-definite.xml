@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.10.0" type="incidents">
+
+    <incident
+        id="LocaleFolder"
+        severity="warning"
+        message="The locale folder &quot;`he`&quot; should be called &quot;`iw`&quot; instead; see the `java.util.Locale` documentation">
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*resDir*0}/values-he"/>
+    </incident>
+
+    <incident
+        id="LocaleFolder"
+        severity="warning"
+        message="The locale folder &quot;`id`&quot; should be called &quot;`in`&quot; instead; see the `java.util.Locale` documentation">
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*resDir*0}/values-id"/>
+    </incident>
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 35"
+            oldString="33"
+            replacement="35"
+            priority="0"/>
+        <location
+            file="${:cropper*projectDir}/build.gradle"
+            line="40"
+            column="9"
+            startOffset="1300"
+            endLine="40"
+            endColumn="28"
+            endOffset="1319"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.appcompat:appcompat than 1.0.0 is available: 1.7.0">
+        <location
+            file="${:cropper*projectDir}/build.gradle"
+            line="71"
+            column="9"
+            startOffset="2220"
+            endLine="71"
+            endColumn="63"
+            endOffset="2274"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.exifinterface:exifinterface than 1.0.0 is available: 1.4.1">
+        <location
+            file="${:cropper*projectDir}/build.gradle"
+            line="72"
+            column="20"
+            startOffset="2294"
+            endLine="72"
+            endColumn="82"
+            endOffset="2356"/>
+    </incident>
+
+    <incident
+        id="UseRequiresApi"
+        severity="warning"
+        message="Use `@RequiresApi(Build.VERSION_CODES.HONEYCOMB) instead of `@TargetApi` to propagate the requirement to callers of `onScale`">
+        <fix-replace
+            description="Replace with `@RequiresApi`"
+            robot="true"
+            independent="true"
+            oldPattern="(TargetApi)"
+            replacement="androidx.annotation.RequiresApi"
+            shortenNames="true"
+            priority="0"/>
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*javaDir*0}/com/theartofdev/edmodo/cropper/CropOverlayView.java"
+            line="1010"
+            column="5"
+            startOffset="34435"
+            endLine="1010"
+            endColumn="46"
+            endOffset="34476"/>
+    </incident>
+
+    <incident
+        id="MissingTranslation"
+        severity="error"
+        message="&quot;crop_image_activity_title&quot; is not translated in &quot;hi&quot; (Hindi), &quot;ru&quot; (Russian), &quot;in&quot; (Indonesian), &quot;ms&quot; (Malay), &quot;ja&quot; (Japanese), &quot;fa&quot; (Persian), &quot;id&quot; (Indonesian), &quot;ur&quot; (Urdu), &quot;tr&quot; (Turkish)">
+        <fix-attribute
+            description="Mark non-translatable"
+            attribute="translatable"
+            value="false"/>
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="4"
+            column="13"
+            startOffset="64"
+            endLine="4"
+            endColumn="45"
+            endOffset="96"/>
+    </incident>
+
+    <incident
+        id="MissingTranslation"
+        severity="error"
+        message="&quot;crop_image_activity_no_permissions&quot; is not translated in &quot;ru&quot; (Russian) or &quot;pt&quot; (Portuguese)">
+        <fix-attribute
+            description="Mark non-translatable"
+            attribute="translatable"
+            value="false"/>
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="14"
+            column="13"
+            startOffset="604"
+            endLine="14"
+            endColumn="54"
+            endOffset="645"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="This field leaks a context object">
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*javaDir*0}/com/theartofdev/edmodo/cropper/BitmapCroppingWorkerTask.java"
+            line="37"
+            column="3"
+            startOffset="975"
+            endLine="38"
+            endColumn="34"
+            endOffset="1099"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="This field leaks a context object">
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*javaDir*0}/com/theartofdev/edmodo/cropper/BitmapLoadingWorkerTask.java"
+            line="34"
+            column="3"
+            startOffset="944"
+            endLine="35"
+            endColumn="34"
+            endOffset="1068"/>
+    </incident>
+
+    <incident
+        id="IconMissingDensityFolder"
+        severity="warning"
+        message="Missing density variation folders in `src/main/res`: drawable-mdpi">
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*resDir*0}"/>
+    </incident>
+
+    <incident
+        id="ClickableViewAccessibility"
+        severity="warning"
+        message="Custom view `CropOverlayView` overrides `onTouchEvent` but not `performClick`">
+        <location
+            file="${:cropper*debug*MAIN*sourceProvider*0*javaDir*0}/com/theartofdev/edmodo/cropper/CropOverlayView.java"
+            line="812"
+            column="18"
+            startOffset="27821"
+            endLine="812"
+            endColumn="30"
+            endOffset="27833"/>
+    </incident>
+
+</incidents>

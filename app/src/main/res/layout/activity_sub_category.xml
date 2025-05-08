@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.home.category.SubCategoryActivity">
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/activity_toolbar" />
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLay"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="@dimen/size_0"
+        app:layout_constraintBottom_toTopOf="@id/bottomLay"
+        app:layout_constraintTop_toBottomOf="@id/toolBar">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSubCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:orientation="vertical"
+            android:overScrollMode="never"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_sub_category" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_1"
+            android:background="@color/colorDivider" />
+
+        <RelativeLayout
+            android:id="@+id/howItLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:onClick="onHowItClicked"
+            android:paddingStart="@dimen/activity_horizontal_margin"
+            android:paddingTop="@dimen/size_5"
+            android:paddingEnd="@dimen/activity_horizontal_margin"
+            android:paddingBottom="@dimen/size_5">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/PrimaryTextBold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/btnHowItWorks"
+                android:paddingTop="@dimen/size_10"
+                android:paddingBottom="@dimen/size_10"
+                android:text="@string/how_it_works"
+                android:textAlignment="viewStart" />
+
+            <ImageView
+                android:id="@+id/btnHowItWorks"
+                android:layout_width="@dimen/icon_arrow_width"
+                android:layout_height="@dimen/icon_arrow_height"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:onClick="onHowItClicked"
+                android:src="@drawable/arrow" />
+
+        </RelativeLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_1"
+            android:background="@color/colorDivider" />
+
+        <RelativeLayout
+            android:id="@+id/aboutLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:onClick="onAboutClicked"
+            android:paddingStart="@dimen/activity_horizontal_margin"
+            android:paddingTop="@dimen/size_5"
+            android:paddingEnd="@dimen/activity_horizontal_margin"
+            android:paddingBottom="@dimen/size_5">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/PrimaryTextBold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/btnAbout"
+                android:paddingTop="@dimen/size_10"
+                android:paddingBottom="@dimen/size_10"
+                android:text="@string/about"
+                android:textAlignment="viewStart" />
+
+            <ImageView
+                android:id="@+id/btnAbout"
+                android:layout_width="@dimen/icon_arrow_width"
+                android:layout_height="@dimen/icon_arrow_height"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:onClick="onAboutClicked"
+                android:src="@drawable/arrow" />
+
+        </RelativeLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_1"
+            android:background="@color/colorDivider" />
+
+        <LinearLayout
+            android:id="@+id/reviewLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/activity_horizontal_margin"
+                android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                android:onClick="onReviewClicked"
+                android:paddingTop="@dimen/size_5"
+                android:paddingBottom="@dimen/size_5">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_toStartOf="@+id/btnReview"
+                    android:paddingTop="@dimen/size_10"
+                    android:paddingBottom="@dimen/size_10"
+                    android:text="@string/reviews"
+                    android:textAlignment="viewStart" />
+
+                <ImageView
+                    android:id="@+id/btnReview"
+                    android:layout_width="@dimen/icon_arrow_width"
+                    android:layout_height="@dimen/icon_arrow_height"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:onClick="onReviewClicked"
+                    android:src="@drawable/arrow" />
+
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_1"
+                android:background="@color/colorDivider" />
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/faqLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:onClick="onFAQClicked"
+            android:paddingStart="@dimen/activity_horizontal_margin"
+            android:paddingTop="@dimen/size_5"
+            android:paddingEnd="@dimen/activity_horizontal_margin"
+            android:paddingBottom="@dimen/size_5">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/PrimaryTextBold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/btnFaq"
+                android:paddingTop="@dimen/size_10"
+                android:paddingBottom="@dimen/size_10"
+                android:text="@string/faq"
+                android:textAlignment="viewStart" />
+
+            <ImageView
+                android:id="@+id/btnFaq"
+                android:layout_width="@dimen/icon_arrow_width"
+                android:layout_height="@dimen/icon_arrow_height"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:onClick="onFAQClicked"
+                android:src="@drawable/arrow" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <include
+        android:id="@+id/nullLay"
+        layout="@layout/null_lay" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

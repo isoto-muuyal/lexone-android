@@ -1,0 +1,74 @@
+apply plugin: 'com.android.library'
+// https://docs.gradle.org/current/userguide/publishing_maven.html
+// http://www.flexlabs.org/2013/06/using-local-aar-android-library-packages-in-gradle-builds
+apply plugin: 'maven-publish'
+
+/*ext {
+    compileSdkVersion = 33 // Use the SDK version you need
+    buildToolsVersion = "33.0.0" // Appropriate build tools version
+    androidXLibraryVersion = "1.4.0" // or your required version
+    PUBLISH_GROUP_ID = "your.group.id"
+    PUBLISH_ARTIFACT_ID = "your-artifact-id"
+    PUBLISH_VERSION = "1.0.0"
+}*/
+ext {
+    compileSdkVersion = 28
+    buildToolsVersion = '28.0.3'
+    androidXLibraryVersion = '1.0.0'
+
+    PUBLISH_GROUP_ID = 'com.theartofdev.edmodo'
+    PUBLISH_ARTIFACT_ID = 'android-image-cropper'
+    PUBLISH_VERSION = '2.8.0'
+    // gradlew clean build generateRelease
+}
+android {
+    //namespace 'com.app.tudoayuda'
+    namespace 'com.theartofdev.edmodo.cropper'
+    compileSdk 35
+    // or the SDK version you need
+
+/*    compileSdkVersion rootProject.ext.compileSdkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion*/
+
+    defaultConfig {
+        /*    minSdkVersion 14
+    //        targetSdkVersion rootProject.compileSdkVersion
+            versionCode 1
+            versionName PUBLISH_VERSION*/
+
+        minSdkVersion 14
+        targetSdkVersion 33 // or the SDK version you need
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_18
+        targetCompatibility JavaVersion.VERSION_18
+    }
+    lint {
+        abortOnError false
+    }
+}
+
+// This configuration is used to publish the library to a local repo while a being forked and modified.
+// It should really be set up so that the version are all in line, and set to be a SNAPSHOT.
+// The version listed here is a temp hack to allow me to keep working.
+android.libraryVariants
+publishing {
+    publications {
+        maven(MavenPublication) {
+
+            groupId PUBLISH_GROUP_ID
+            artifactId PUBLISH_ARTIFACT_ID
+            version PUBLISH_VERSION + '-SNAPSHOT'
+
+            //artifact bundleRelease
+        }
+    }
+}
+
+//apply from: 'https://raw.githubusercontent.com/blundell/release-android-library/master/android-release-aar.gradle'
+
+dependencies {
+    api "androidx.appcompat:appcompat:$androidXLibraryVersion"
+    implementation "androidx.exifinterface:exifinterface:$androidXLibraryVersion"
+}
+

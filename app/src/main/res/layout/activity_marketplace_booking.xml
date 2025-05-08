@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/parentLay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    tools:context=".ui.booking.MarketPlaceBookingActivity">
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/activity_toolbar" />
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/bottomLay"
+        app:layout_constraintTop_toBottomOf="@id/toolBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/size_15">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/PrimaryTextBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/activity_horizontal_margin"
+                android:layout_gravity="start"
+                android:layout_marginEnd="@dimen/size_0"
+                android:text="@string/categories"
+                android:textAlignment="textStart"
+                android:textSize="@dimen/text_medium_large" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtCategory"
+                style="@style/PrimaryTextBold"
+                android:textAlignment="textStart"
+                android:layout_gravity="start"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/activity_horizontal_margin"
+                android:layout_marginTop="@dimen/size_8"
+                android:layout_marginEnd="@dimen/size_0"
+                android:layout_marginBottom="@dimen/size_15" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/divider_small"
+                android:background="@color/colorDivider" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="onDateClicked"
+                android:paddingStart="@dimen/activity_horizontal_margin"
+                android:paddingTop="@dimen/size_12"
+                android:paddingEnd="@dimen/activity_horizontal_margin"
+                android:paddingBottom="@dimen/size_12">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="@string/date"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/txtDate"
+                    style="@style/PrimaryTextNormal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/size_0"
+                    android:layout_marginEnd="@dimen/size_10"
+                    android:layout_toStartOf="@+id/btnDate"
+                    android:textAlignment="viewEnd" />
+
+                <ImageView
+                    android:id="@+id/btnDate"
+                    android:layout_width="@dimen/size_18"
+                    android:layout_height="@dimen/size_18"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:adjustViewBounds="true"
+                    android:onClick="onDateClicked"
+                    android:scaleType="fitEnd"
+                    android:src="@drawable/calander" />
+
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/divider_small"
+                android:background="@color/colorDivider" />
+
+            <LinearLayout
+                android:id="@+id/locationLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="onLocationClicked"
+                    android:paddingStart="@dimen/activity_horizontal_margin"
+                    android:paddingTop="@dimen/size_15"
+                    android:paddingEnd="@dimen/activity_horizontal_margin"
+                    android:paddingBottom="@dimen/size_15">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        style="@style/PrimaryTextBold"
+                        android:layout_width="wrap_content"
+                        android:id="@+id/labelLocation"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:text="@string/location"
+                        android:textAlignment="viewStart"
+                        android:textSize="@dimen/text_medium_large" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/txtLocation"
+                        style="@style/PrimaryTextNormal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/size_5"
+                        android:layout_marginEnd="@dimen/size_10"
+                        android:layout_toEndOf="@+id/labelLocation"
+                        android:layout_toStartOf="@+id/btnLocation"
+                        android:onClick="onLocationClicked"
+                        android:textAlignment="viewEnd" />
+
+                    <ImageView
+                        android:id="@+id/btnLocation"
+                        android:layout_width="@dimen/icon_arrow_width"
+                        android:layout_height="@dimen/icon_arrow_height"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_gravity="center_vertical|end"
+                        android:onClick="onLocationClicked"
+                        android:src="@drawable/arrow" />
+
+                </RelativeLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/destLocationLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_small"
+                    android:background="@color/colorDivider" />
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/hoursLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/activity_horizontal_margin"
+                android:paddingTop="@dimen/activity_vertical_margin"
+                android:paddingEnd="@dimen/activity_horizontal_margin"
+                android:paddingBottom="@dimen/activity_vertical_margin">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="@string/hours"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium_large" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/quantityLay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true">
+
+                    <ImageView
+                        android:id="@+id/btnMinus"
+                        android:layout_width="@dimen/icon_very_small"
+                        android:layout_height="@dimen/icon_very_small"
+                        android:adjustViewBounds="true"
+                        android:onClick="onMinusClicked"
+                        android:scaleType="fitEnd"
+                        android:src="@drawable/minus"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/colorInActive" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/txtQuantity"
+                        style="@style/PrimaryTextBold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:paddingStart="@dimen/size_10"
+                        android:paddingEnd="@dimen/size_10"
+                        android:text="@string/_1"
+                        android:textAllCaps="true"
+                        android:textSize="@dimen/text_normal"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/btnAdd"
+                        app:layout_constraintStart_toEndOf="@+id/btnMinus"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/btnAdd"
+                        android:layout_width="@dimen/icon_very_small"
+                        android:layout_height="@dimen/icon_very_small"
+                        android:adjustViewBounds="true"
+                        android:onClick="onAddClicked"
+                        android:scaleType="fitEnd"
+                        android:src="@drawable/add"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/divider_small"
+                android:background="@color/colorDivider" />
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/PrimaryTextBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/activity_horizontal_margin"
+                android:layout_marginEnd="@dimen/size_0"
+                android:paddingTop="@dimen/size_15"
+                android:paddingBottom="@dimen/size_5"
+                android:text="@string/description"
+                android:textSize="@dimen/text_medium_large" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/activity_horizontal_margin"
+                android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                android:background="@null"
+                android:textAlignment="viewStart"
+                app:hintEnabled="false">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtDescription"
+                    style="@style/PrimaryEditTextNormal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:gravity="start|top"
+                    android:hint="@string/enter_the_details_of_your_task"
+                    android:imeOptions="actionDone"
+                    android:includeFontPadding="false"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="500"
+                    android:maxLines="20"
+                    android:minHeight="120dp"
+                    android:paddingTop="@dimen/size_10"
+                    android:paddingBottom="@dimen/size_10"
+                    android:textAlignment="viewStart" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/divider_small"
+                android:background="@color/colorDivider" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bottom_btn_left"
+            android:onClick="onCancelClicked"
+            android:textColor="@color/colorWhite"
+            android:paddingStart="10dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp"
+            android:text="@string/cancel"
+            android:textAppearance="@style/TextAppearanceBold"
+            app:backgroundTint="@color/colorPrimaryDark" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHire"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bottom_btn_right"
+            android:onClick="onBookNowClicked"
+            android:paddingStart="10dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp"
+            android:text="@string/hire"
+            android:textAppearance="@style/TextAppearanceBold"
+            android:textColor="@color/colorWhite"
+            app:backgroundTint="@color/colorPrimary" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

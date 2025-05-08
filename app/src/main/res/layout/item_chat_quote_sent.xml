@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/chat_item_start_margin"
+    android:layout_marginTop="@dimen/chat_item_top_margin"
+    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+    android:layout_marginBottom="@dimen/chat_item_bottom_margin">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/chatLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/chatReceiverBG"
+        app:cardElevation="@dimen/card_elevation_small"
+        app:cardUseCompatPadding="true"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/size_10">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtTitle"
+                style="@style/PrimaryTextBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/request_quoted"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/text_normal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_10"
+                android:layout_marginBottom="@dimen/size_10"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/itemImage"
+                    android:layout_width="@dimen/square_image_width_small"
+                    android:layout_height="@dimen/square_image_height_small"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    app:riv_corner_radius="@dimen/size_5"
+                    app:riv_oval="false" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/txtName"
+                    style="@style/PrimaryTextNormal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:paddingStart="@dimen/size_10"
+                    android:textColor="@color/colorTextChat"
+                    android:paddingEnd="@dimen/size_5"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_medium" />
+
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/priceLay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_solid_5dp"
+                android:backgroundTint="@color/chatSenderPriceBG"
+                android:paddingTop="@dimen/size_10"
+                android:paddingBottom="@dimen/size_10">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:paddingStart="@dimen/size_10"
+                    android:textColor="@color/colorTextChat"
+                    android:paddingEnd="@dimen/size_5"
+                    android:text="@string/price"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_normal" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/txtPrice"
+                    style="@style/PrimaryTextBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end|center_vertical"
+                    android:paddingStart="@dimen/size_5"
+                    android:paddingEnd="@dimen/size_10"
+                    android:text="@string/price"
+                    android:textAlignment="viewEnd"
+                    android:textColor="@color/colorPrimary" />
+
+            </FrameLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtDescription"
+                style="@style/PrimaryTextNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
+                android:paddingTop="@dimen/size_5"
+                android:paddingBottom="@dimen/size_8"
+                android:textAlignment="viewStart"
+                android:textSize="@dimen/text_normal" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtTime"
+        style="@style/PrimaryTextNormal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="@dimen/size_0"
+        android:layout_marginEnd="@dimen/size_10"
+        android:textAlignment="viewStart"
+        android:textSize="@dimen/text_small"
+        app:layout_constraintEnd_toEndOf="@id/chatLay"
+        app:layout_constraintTop_toBottomOf="@id/chatLay" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "147587016825",
+    "firebase_url": "https://modular-bucksaw-421523-default-rtdb.firebaseio.com",
+    "project_id": "modular-bucksaw-421523",
+    "storage_bucket": "modular-bucksaw-421523.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:147587016825:android:2b7756a0a5bb21388f8ca8",
+        "android_client_info": {
+          "package_name": "com.app.tudoayuda"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAj3cKMjgzag97MBQkUnt2zVMbJ2rzHBq4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

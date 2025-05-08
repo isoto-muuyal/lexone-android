@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/itemLay"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/itemImage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:scaleType="centerCrop"
+        app:layout_constraintTop_toTopOf="parent"
+        app:riv_corner_radius="5dp"
+        app:riv_mutate_background="true"
+        app:riv_oval="false" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtTitle"
+        style="@style/PrimaryTextNormal"
+        android:layout_width="@dimen/size_0"
+        android:layout_height="wrap_content"
+        android:gravity="start"
+        android:paddingTop="@dimen/size_5"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingBottom="@dimen/size_5"
+        android:textAlignment="viewStart"
+        app:layout_constraintStart_toStartOf="@id/itemImage"
+        app:layout_constraintEnd_toEndOf="@id/itemImage"
+        app:layout_constraintTop_toBottomOf="@id/itemImage" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
