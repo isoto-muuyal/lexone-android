@@ -304,7 +304,10 @@
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:hint="@string/location"
-                        android:textAlignment="viewEnd" />
+                        android:textAlignment="viewEnd"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:textColor="@color/quantum_googblue200"/>
 
                 </RelativeLayout>
 

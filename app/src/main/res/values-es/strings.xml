@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name" translatable="false">WorkTasker</string>
-    <string name="admin_team" translatable="false">WorkTasker Team</string>
+    <string name="app_name" translatable="false">WorkTrabajador</string>
+    <string name="admin_team" translatable="false">WorkTrabajador Team</string>
     <string name="facebook_app_id" translatable="false">1599505850388683</string>
     <string name="fb_login_protocol_scheme" translatable="false">fb1599505850388683</string>
     <string name="facebook_client_token" translatable="false">aa21f67c59c401bb8be46b6088114e9e</string>
@@ -61,8 +61,8 @@
     <string name="update_message">Actualiza la aplicacion</string>
     <string name="app_update_updated">Actualizacion actualizada</string>
     <string name="app_update_started">Iniciando actualizacion</string>
-    <string name="user">Usuario</string>
-    <string name="tasker">Tasker</string>
+    <string name="user">Cliente</string>
+    <string name="tasker">Trabajador</string>
     <string name="mobile">Telefono</string>
     <string name="enter_mobile_number">Ingresa tu numero</string>
     <string name="search_your_location">Busca tu ubicacion</string>
@@ -78,7 +78,7 @@
     <string name="profile">Perfil</string>
     <string name="chat">Buzon</string>
     <string name="category">Categoria</string>
-    <string name="invalid_email_or_password">Usuario o contraseña invalidos</string>
+    <string name="invalid_email_or_password">Cliente o contraseña invalidos</string>
     <string name="edit_profile">Editar perfil</string>
     <string name="edit_your_profile">Edita tu perfil</string>
     <string name="my_account_settings">Ajustes de tu cuenta</string>
@@ -144,8 +144,8 @@
     <string name="weekly">Semanales</string>
     <string name="picker_image_title">Seleccionar imagen</string>
     <string name="invalid_url">Url invalido</string>
-    <string name="become_tasker">Conviertete en un Tasker</string>
-    <string name="become_user">Conviertete en usuario</string>
+    <string name="become_tasker">Conviertete en un Trabajador</string>
+    <string name="become_user">Conviertete en cliente</string>
     <string name="how_it_works">Como funciona?</string>
     <string name="about">Acerca de</string>
     <string name="reviews">Reseñas</string>
@@ -162,12 +162,12 @@
     <string name="your_account_was_disabled">Tu cuenta fue deshabilitada</string>
     <string name="no_item_found">No se encontró ningún elemento</string>
     <string name="fb_account_not_have_email">Tu cuenta no tiene una dirección de correo electrónico válida</string>
-    <string name="review_to_tasker">Reseña al Tasker</string>
+    <string name="review_to_tasker">Reseña al Trabajador</string>
     <string name="amount">Monto</string>
     <string name="enter_amount">Ingresa el monto</string>
     <string name="pay">Pagar</string>
     <string name="reward">Recompensa</string>
-    <string name="your_review_will_publicly_on_the_task">Tu reseña aparecerá públicamente en el perfil del tasker</string>
+    <string name="your_review_will_publicly_on_the_task">Tu reseña aparecerá públicamente en el perfil del trabajador</string>
     <string name="rate">Calificar</string>
     <string name="review_hint">Comparte detalles de tu experiencia en este lugar</string>
     <string name="rate_and_review">Calificar y Reseñar</string>
@@ -183,7 +183,7 @@
     <string name="accept">Aceptar</string>
     <string name="quote_price">Cotizar Precio</string>
     <string name="tasks">Tareas</string>
-    <string name="reward_to_tasker">Recompensa al Tasker</string>
+    <string name="reward_to_tasker">Recompensa al Trabajador</string>
     <string name="quote_your_price">Cotiza tu Precio</string>
     <string name="ask_price">Precio Solicitado:</string>
     <string name="your_offer_price">Tu Precio de Oferta</string>
@@ -194,9 +194,9 @@
     <string name="email_address">Dirección de Correo Electrónico</string>
     <string name="or">O</string>
     <string name="signup_to_join">Regístrate para\nUnirte</string>
-    <string name="login_with_tasker">Inicia sesión como\nTasker</string>
-    <string name="login_with_user">Inicia sesión como\nUsuario</string>
-    <string name="signup_with_tasker">Regístrate como\nTasker</string>
+    <string name="login_with_tasker">Inicia sesión como\nTrabajador</string>
+    <string name="login_with_user">Inicia sesión como\nCliente</string>
+    <string name="signup_with_tasker">Regístrate como\nTrabajador</string>
     <string name="select_your_services">Selecciona tus Servicios</string>
     <string name="next">Siguiente</string>
     <string name="my_bio">Mi Biografía</string>
@@ -256,7 +256,7 @@
     <string name="current_password">Contraseña actual</string>
     <string name="re_enter_the_new_password">Reingresa la nueva contraseña</string>
     <string name="search_location">Buscar ubicación</string>
-    <string name="user_login">Inicio de sesión de usuario</string>
+    <string name="user_login">Inicio de sesión de cliente</string>
     <string name="disable_your_account">Desactivar tu cuenta</string>
     <string name="notification_settings">Configuración de notificaciones</string>
     <string name="booking">Reserva</string>
@@ -268,7 +268,7 @@
 <string name="my_verification">Mi verificación</string>
 <string name="category_not_available">Categoría no disponible</string>
 <string name="service_not_available">Servicio no disponible</string>
-<string name="tasker_not_available">Tasker no disponible</string>
+<string name="tasker_not_available">Trabajador no disponible</string>
 <string name="tasker_signup_description">Debes subir la información de servicio, certificado y portafolio en el perfil</string>
 <string name="alert">Alerta</string>
 <string name="categories">Categorías</string>
@@ -289,7 +289,7 @@
 <string name="jobs">Trabajos</string>
 <string name="your_bio">Tu biografía</string>
 <string name="price_should_not_be_zero">El precio no debe ser cero</string>
-<string name="no_taskers_found">No se encontraron taskers</string>
+<string name="no_taskers_found">No se encontraron trabajadores</string>
 <string name="ratings">Calificaciones</string>
 <string name="no_bookings_found">No se encontraron reservas</string>
 <string name="ongoing">En progreso</string>
@@ -316,7 +316,7 @@
 <string name="started">Iniciado</string>
 <string name="cancelled">Cancelado</string>
 <string name="enter_otp">Ingresa el OTP</string>
-<string name="user_not_paid_yet">El usuario aún no ha pagado</string>
+<string name="user_not_paid_yet">El cliente aún no ha pagado</string>
 <string name="write_something">Escribe algo…</string>
 <string name="messages">Mensajes</string>
 <string name="no_chats_found">No se encontraron chats</string>
@@ -335,7 +335,7 @@
 <string name="edit">Editar</string>
 <string name="delete">Eliminar</string>
 <string name="no_needs_found">No se encontraron trabajos</string>
-<string name="user_needs">Trabajos de usuario</string>
+<string name="user_needs">Trabajos de cliente</string>
 <string name="search_for_needs">Buscar trabajos</string>
 <string name="no_notifications_found">No se encontraron notificaciones</string>
 <string name="notification">Notificación</string>
@@ -346,7 +346,7 @@
 <string name="message_sent_successfully">Mensaje enviado con éxito</string>
 <string name="select_location">Seleccionar ubicación</string>
 <string name="admin">Administrador</string>
-<string name="tasker_login">Inicio de sesión de Tasker</string>
+<string name="tasker_login">🔧¿Eres Trabajador?</string>
 <string name="make_changes_to_your_profile">Realiza cambios en tu perfil</string>
 <string name="amend_your_bookings">Modificar tus reservas</string>
 <string name="modify_your_services">Modificar tus servicios</string>
@@ -443,7 +443,7 @@
 <string name="share_to_your_friends">Comparte con tus amigos</string>
 <string name="share_app_description">Instala esta aplicación para contratar o trabajar en servicios</string>
 <string name="tasker_location_permission_description">El permiso de ubicación está deshabilitado. Actívalo para recibir nuevas reservas y acceder a la ubicación actual</string>
-<string name="pickup">Recoger</string>
+<string name="pickup">Dirección</string>
 <string name="drop">Dejar</string>
 <string name="select_pickup_location">Selecciona la ubicación de recogida</string>
 <string name="select_drop_location">Selecciona la ubicación de destino</string>
@@ -462,7 +462,7 @@
 <string name="termscondition">Términos y condiciones</string>
 <string name="pickup_drop_cant_be_same">Las ubicaciones de recogida y destino no pueden ser las mismas</string>
 <string name="allow_pop_up_tecno">Aplicaciones protegidas</string>
-<string name="pop_up_permission_tecno">WorkTasker necesita estar habilitada en Aplicaciones protegidas para funcionar correctamente en segundo plano.</string>
+<string name="pop_up_permission_tecno">WorkTrabajador necesita estar habilitada en Aplicaciones protegidas para funcionar correctamente en segundo plano.</string>
 <string name="allow">Permitir</string>
 <string name="deny">Denegar</string>
 <string name="don_t_ask_again">No volver a preguntar</string>
@@ -486,8 +486,8 @@
 <string name="statuscode" translatable="false">no puedes eliminar tu cuenta ahora debido a tareas incompletas</string>
 <string name="account_delete" translatable="false">Esta cuenta ha sido eliminada</string>
 <string name="deleted">Cuenta eliminada con éxito</string>
-<string name="mobile_number_already_used">Número de móvil ya utilizado por otro usuario</string>
-<string name="email_already_used">Correo electrónico ya utilizado por otro usuario</string>
+<string name="mobile_number_already_used">Número de móvil ya utilizado por otro cliente</string>
+<string name="email_already_used">Correo electrónico ya utilizado por otro cliente</string>
 
 
 </resources>

@@ -3,6 +3,7 @@ package com.app.tudoayuda.ui.booking
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -11,7 +12,6 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.firebase.ui.auth.AuthUI
 import com.firebase.ui.auth.IdpResponse
-import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.datepicker.*
@@ -31,14 +31,9 @@ import com.app.tudoayuda.model.ProfileResponse
 import com.app.tudoayuda.model.ServiceResponse
 import com.app.tudoayuda.ui.DialogLoadingProgress
 import com.app.tudoayuda.ui.account.SignupActivity
-import com.app.tudoayuda.ui.location.LocationHelper
 import com.app.tudoayuda.ui.location.MapsActivity
 import com.app.tudoayuda.ui.location.SelectLocationActivity
 import com.app.tudoayuda.utils.*
-import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.async
-import kotlinx.coroutines.runBlocking
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -120,7 +115,7 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
         val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
         calendar.timeInMillis = MaterialDatePicker.todayInUtcMilliseconds()
         /*Add one day from the current date*/
-        calendar.add(Calendar.DAY_OF_MONTH, 1)
+        //calendar.add(Calendar.DAY_OF_MONTH, 1)
         today = calendar.timeInMillis
         selectedDateInMillis = today
         /*Set end date one month from current Date*/
@@ -139,7 +134,7 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
         calendar.set(Calendar.SECOND, 0)
         calendar.set(Calendar.MILLISECOND, 0)
         /*Add one day from the current date*/
-        calendar.add(Calendar.DAY_OF_MONTH, 1)
+        //calendar.add(Calendar.DAY_OF_MONTH, 1)
         today = calendar.timeInMillis
         selectedDateInMillis = today
         selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
@@ -160,7 +155,7 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
         if (LocaleManager.isRTL()) {
             binding.toolBar.btnBack.rotation = 180F
             binding.btnLocation.rotation = 180F
-            binding.btnDestLocation.rotation = 180F
+//            binding.btnDestLocation.rotation = 180F
             binding.btnHire.background =
                 ContextCompat.getDrawable(mContext, R.drawable.bottom_btn_left)
             binding.btnHire.backgroundTintList =
@@ -178,7 +173,7 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
         } else {
             binding.toolBar.btnBack.rotation = 0F
             binding.btnLocation.rotation = 0F
-            binding.btnDestLocation.rotation = 0F
+//            binding.btnDestLocation.rotation = 0F
             binding.btnCancel.background =
                 ContextCompat.getDrawable(mContext, R.drawable.bottom_btn_left)
             binding.btnCancel.backgroundTintList =
@@ -209,7 +204,7 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
                 binding.destLocationLay.visibility = View.VISIBLE
                 binding.labelLocation.text = getString(R.string.pickup)
                 if (location != null) binding.txtLocation.text = location
-                if (destLocation != null) binding.txtDestLocation.text = destLocation
+//                if (destLocation != null) binding.txtDestLocation.text = destLocation
             }
             else -> { // SealedClass.LocationType.Home
                 binding.locationLay.visibility = View.VISIBLE
@@ -228,45 +223,6 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
         showDatePicker()
     }
 
-    private fun getClearedUtc(): Calendar {
-        val utc: Calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
-        utc.clear()
-        return utc
-    }
-
-    private fun showCalendar() {
-        //Date Picker
-        val builder = MaterialDatePicker.Builder.datePicker()
-        val constraints = CalendarConstraints.Builder()
-        constraints.setStart(today)
-        val listValidators = ArrayList<CalendarConstraints.DateValidator>()
-        val dateValidatorMin: CalendarConstraints.DateValidator =
-            DateValidatorPointForward.from(today)
-        val dateValidatorMax: CalendarConstraints.DateValidator =
-            DateValidatorPointBackward.before(maxDate)
-        listValidators.add(MyDateValidator(today))
-        listValidators.add(dateValidatorMin)
-        listValidators.add(dateValidatorMax)
-        val validators = CompositeDateValidator.allOf(listValidators)
-        constraints.setValidator(validators)
-        builder.setCalendarConstraints(constraints.build())
-        builder.setSelection(selectedDateInMillis)
-        val picker = builder.build()
-        picker.show(supportFragmentManager, picker.toString())
-        picker.addOnCancelListener {
-
-        }
-        picker.addOnNegativeButtonClickListener {
-
-        }
-        picker.addOnPositiveButtonClickListener {
-            selectedDate = DateUtils.getInUTCFormat(it)
-            selectedDateInMillis = it
-            binding.txtDate.error = null
-            binding.txtDate.text = DateUtils.getDateInUIFormat(it)
-        }
-    }
-
     private fun showDatePicker() {
         Locale.setDefault(Locale.US)
         val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
@@ -282,9 +238,32 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
                 binding.txtDate.error = null
                 val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
                 calendar.set(year, monthOfYear, dayOfMonth, 0, 0, 0)
-                selectedDateInMillis = calendar.timeInMillis
-                selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
-                binding.txtDate.text = DateUtils.getDateInUIFormat(selectedDate.toString())
+
+                //set time
+                val hour = calendar.get(Calendar.HOUR_OF_DAY)
+                val minute = calendar.get(Calendar.MINUTE)
+
+                val tpd = TimePickerDialog(
+                    mContext,
+                    TimePickerDialog.OnTimeSetListener { view, hourOfDay, minute ->
+                        calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
+                        calendar.set(Calendar.MINUTE, minute)
+                        calendar.set(Calendar.SECOND, 0)
+                        calendar.set(Calendar.MILLISECOND, 0)
+
+                        selectedDateInMillis = calendar.timeInMillis
+                        selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
+                        binding.txtDate.text = DateUtils.getDateInUIFormat(selectedDate.toString())
+                    },
+                    hour,
+                    minute,
+                    true
+                )
+                tpd.show()
+
+//                selectedDateInMillis = calendar.timeInMillis
+//                selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
+//                binding.txtDate.text = DateUtils.getDateInUIFormat(selectedDate.toString())
 //                Timber.tag(TAG).d("showDatePicker: %s", selectedDate)
             },
             year,
@@ -340,19 +319,19 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
         if (com.app.tudoayuda.api.AdminData.LIVE_TRACKING) {
             val intent: Intent = Intent(mContext, MapsActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            if (!TextUtils.isEmpty(binding.txtDestLocation.text)) {
-                intent.putExtra(Constants.TAG_LOCATION, binding.txtDestLocation.text.toString())
-                intent.putExtra(Constants.TAG_LAT, destLat)
-                intent.putExtra(Constants.TAG_LON, destLng)
-            }
+//            if (!TextUtils.isEmpty(binding.txtDestLocation.text)) {
+//                intent.putExtra(Constants.TAG_LOCATION, binding.txtDestLocation.text.toString())
+//                intent.putExtra(Constants.TAG_LAT, destLat)
+//                intent.putExtra(Constants.TAG_LON, destLng)
+//            }
             intent.putExtra(Constants.TAG_FROM, Constants.TAG_BOOKING)
             startActivityForResult(intent, Constants.LOCATION_REQ_CODE)
         } else {
             val intent: Intent = Intent(mContext, SelectLocationActivity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            if (!TextUtils.isEmpty(binding.txtDestLocation.text)) {
-                intent.putExtra(Constants.TAG_LOCATION, binding.txtDestLocation.text.toString())
-            }
+//            if (!TextUtils.isEmpty(binding.txtDestLocation.text)) {
+//                intent.putExtra(Constants.TAG_LOCATION, binding.txtDestLocation.text.toString())
+//            }
             startActivityForResult(intent, Constants.LOCATION_REQ_CODE)
         }
     }
@@ -429,12 +408,12 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
                         binding.scrollView.scrollTo(0, binding.txtLocation.y.toInt())
                         false
                     }
-                    TextUtils.isEmpty(binding.txtDestLocation.text) -> {
-                        binding.txtLocation.error = null
-//                        binding.txtDestLocation.error = getString(R.string.select_drop_location)
-                        binding.scrollView.scrollTo(0, binding.txtDestLocation.y.toInt())
-                        false
-                    }
+//                    TextUtils.isEmpty(binding.txtDestLocation.text) -> {
+//                        binding.txtLocation.error = null
+////                        binding.txtDestLocation.error = getString(R.string.select_drop_location)
+//                        binding.scrollView.scrollTo(0, binding.txtDestLocation.y.toInt())
+//                        false
+//                    }
 //                    com.app.tudoayuda.api.AdminData.LIVE_TRACKING -> {
 //                        val distance = getDistance()
 //                        return when {
@@ -456,7 +435,7 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
 //                        }
 //                    }
                     else -> {
-                        binding.txtDestLocation.error = null
+//                        binding.txtDestLocation.error = null
                         true
                     }
                 }
@@ -473,32 +452,6 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
             }
         }
     }
-
-//    private fun getDistance(): String {
-//        val result: Deferred<String> = GlobalScope.async {
-//            LocationHelper.getDistanceBetweenLatLang(
-//                mContext,
-//                LatLng(lat, lng),
-//                LatLng(destLat, destLng)
-//            )
-//        }
-//        var differenceKm = ""
-//        runBlocking {
-//            val distanceValue = result.await()
-//            differenceKm = when {
-//                distanceValue.isNullOrEmpty() -> {
-//                    (0.0).toString()
-//                }
-//                distanceValue == LocationHelper.TAG_ZERO_RESULTS -> {
-//                    distanceValue
-//                }
-//                else -> {
-//                    distanceValue
-//                }
-//            }
-//        }
-//        return differenceKm
-//    }
 
     fun onBookNowClicked(view: View) {
         when {
@@ -547,10 +500,10 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
             }
             LocationType.Transport -> {
                 intent.putExtra(Constants.TAG_LOCATION, binding.txtLocation.text.toString())
-                intent.putExtra(
-                    Constants.TAG_DEST_LOCATION,
-                    binding.txtDestLocation.text.toString()
-                )
+//                intent.putExtra(
+//                    Constants.TAG_DEST_LOCATION,
+////                    binding.txtDestLocation.text.toString()
+//                )
                 if (com.app.tudoayuda.api.AdminData.LIVE_TRACKING) {
                     intent.putExtra(Constants.TAG_LAT, lat)
                     intent.putExtra(Constants.TAG_LON, lng)
@@ -685,8 +638,8 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
                         destLocation = data.getStringExtra(Constants.TAG_LOCATION)
                         destLat = data.getDoubleExtra(Constants.TAG_LAT, 0.0)
                         destLng = data.getDoubleExtra(Constants.TAG_LON, 0.0)
-                        binding.txtDestLocation.error = null
-                        binding.txtDestLocation.text = destLocation
+//                        binding.txtDestLocation.error = null
+//                        binding.txtDestLocation.text = destLocation
                         locationFrom = null
                     }
                 } else {
@@ -695,12 +648,13 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
                         binding.txtLocation.error = null
                         binding.txtLocation.text = location
                         locationFrom = null
-                    } else if (data != null && locationFrom == Constants.TAG_DESTINATION) {
-                        destLocation = data.getStringExtra(Constants.TAG_LOCATION)
-                        binding.txtDestLocation.error = null
-                        binding.txtDestLocation.text = destLocation
-                        locationFrom = null
                     }
+//                    else if (data != null && locationFrom == Constants.TAG_DESTINATION) {
+//                        destLocation = data.getStringExtra(Constants.TAG_LOCATION)
+//                        binding.txtDestLocation.error = null
+//                        binding.txtDestLocation.text = destLocation
+//                        locationFrom = null
+//                    }
                 }
             } else {
                 locationFrom = null
@@ -777,4 +731,44 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
         if (dialogLoading.isAdded)
             dialogLoading.dismissAllowingStateLoss()
     }
+
+    private fun getClearedUtc(): Calendar {
+        val utc: Calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+        utc.clear()
+        return utc
+    }
+
+    private fun showCalendar() {
+        //Date Picker
+        val builder = MaterialDatePicker.Builder.datePicker()
+        val constraints = CalendarConstraints.Builder()
+        constraints.setStart(today)
+        val listValidators = ArrayList<CalendarConstraints.DateValidator>()
+        val dateValidatorMin: CalendarConstraints.DateValidator =
+            DateValidatorPointForward.from(today)
+        val dateValidatorMax: CalendarConstraints.DateValidator =
+            DateValidatorPointBackward.before(maxDate)
+        listValidators.add(MyDateValidator(today))
+        listValidators.add(dateValidatorMin)
+        listValidators.add(dateValidatorMax)
+        val validators = CompositeDateValidator.allOf(listValidators)
+        constraints.setValidator(validators)
+        builder.setCalendarConstraints(constraints.build())
+        builder.setSelection(selectedDateInMillis)
+        val picker = builder.build()
+        picker.show(supportFragmentManager, picker.toString())
+        picker.addOnCancelListener {
+
+        }
+        picker.addOnNegativeButtonClickListener {
+
+        }
+        picker.addOnPositiveButtonClickListener {
+            selectedDate = DateUtils.getInUTCFormat(it)
+            selectedDateInMillis = it
+            binding.txtDate.error = null
+            binding.txtDate.text = DateUtils.getDateInUIFormat(it)
+        }
+    }
+
 }

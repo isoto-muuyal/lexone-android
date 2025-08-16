@@ -120,7 +120,7 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
         val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
         calendar.timeInMillis = MaterialDatePicker.todayInUtcMilliseconds()
         /*Add one day from the current date*/
-        calendar.add(Calendar.DAY_OF_MONTH, 1)
+        //calendar.add(Calendar.DAY_OF_MONTH, 1)
         today = calendar.timeInMillis
         selectedDateInMillis = today
         /*Set end date one month from current Date*/
@@ -139,7 +139,7 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
         calendar.set(Calendar.SECOND, 0)
         calendar.set(Calendar.MILLISECOND, 0)
         /*Add one day from the current date*/
-        calendar.add(Calendar.DAY_OF_MONTH, 1)
+        //calendar.add(Calendar.DAY_OF_MONTH, 1)
         today = calendar.timeInMillis
         selectedDateInMillis = today
         selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)

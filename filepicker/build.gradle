@@ -6,13 +6,14 @@ plugins {
 }
 
 android {
-    namespace 'droidninja.filepicker' // Correct namespace
+    namespace 'droidninja.filepicker'
+    compileSdk 35// Correct namespace
 
-    compileSdk 34 // Use the latest compileSdkVersion
+    // Use the latest compileSdkVersion
 
     defaultConfig {
         minSdk 22
-        targetSdk 34
+        targetSdk 35
         consumerProguardFiles 'proguard-rules.pro' // Corrected location
     }
     buildTypes {

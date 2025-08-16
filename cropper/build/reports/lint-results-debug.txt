@@ -61,7 +61,7 @@
 
    https://g.co/dev/packagevisibility
 
-/Users/isoto/workspace/TudoAndroid2/cropper/build.gradle:71: Warning: A newer version of androidx.appcompat:appcompat than 1.0.0 is available: 1.7.0 [GradleDependency]
+/Users/isoto/workspace/TudoAndroid2/cropper/build.gradle:71: Warning: A newer version of androidx.appcompat:appcompat than 1.0.0 is available: 1.7.1 [GradleDependency]
     api "androidx.appcompat:appcompat:$androidXLibraryVersion"
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 /Users/isoto/workspace/TudoAndroid2/cropper/build.gradle:72: Warning: A newer version of androidx.exifinterface:exifinterface than 1.0.0 is available: 1.4.1 [GradleDependency]

@@ -13,7 +13,7 @@ object DateUtils {
 
     val TAG = DateUtils::class.java.simpleName
     const val UTC_DATE_PATTERN = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
-    const val UI_DATE_PATTERN = "dd.MMM.yyyy"
+    const val UI_DATE_PATTERN = "dd.MMM.yyyy - HH:mm"
     const val UI_TIME_PATTERN = "hh:mm a"
 
     fun getInUTCFormat(timeInMillis: Long): String {

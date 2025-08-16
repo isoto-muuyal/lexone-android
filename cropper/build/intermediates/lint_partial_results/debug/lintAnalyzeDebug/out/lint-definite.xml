@@ -39,7 +39,7 @@
     <incident
         id="GradleDependency"
         severity="warning"
-        message="A newer version of androidx.appcompat:appcompat than 1.0.0 is available: 1.7.0">
+        message="A newer version of androidx.appcompat:appcompat than 1.0.0 is available: 1.7.1">
         <location
             file="${:cropper*projectDir}/build.gradle"
             line="71"

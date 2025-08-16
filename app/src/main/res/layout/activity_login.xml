@@ -86,7 +86,7 @@
                     android:paddingStart="@dimen/size_10"
                     android:paddingEnd="@dimen/size_5"
                     android:text="@string/tasker_login"
-                    android:textColor="@color/colorPrimary" />
+                    android:textColor="@color/chatColorRed" />
 
                 <ImageView
                     android:layout_width="@dimen/icon_arrow_width"

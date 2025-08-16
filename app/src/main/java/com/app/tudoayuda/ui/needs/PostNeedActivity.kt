@@ -2,6 +2,7 @@ package com.app.tudoayuda.ui.needs
 
 import android.app.Activity
 import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -66,13 +67,13 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
     private var subCategoryId: String? = null
     private var serviceId: String? = null
     private var location: String? = null
-    private var destLocation: String? = null
+//    private var destLocation: String? = null
     private var locationType: String? = null
     private var locationFrom: String? = null
     private var lat: Double = 0.0
     private var lng: Double = 0.0
-    private var destLat: Double = 0.0
-    private var destLng: Double = 0.0
+//    private var destLat: Double = 0.0
+//    private var destLng: Double = 0.0
     private var selectedDate: String? = null
     private var selectedDateInMillis: Long = 0
     private var today: Long = 0
@@ -110,7 +111,7 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
         val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
         calendar.timeInMillis = MaterialDatePicker.todayInUtcMilliseconds()
         /*Add one day from the current date*/
-        calendar.add(Calendar.DAY_OF_MONTH, 1)
+        calendar.add(Calendar.DAY_OF_MONTH, 0)
         today = calendar.timeInMillis
         selectedDateInMillis = today
         /*Set end date one month from current Date*/
@@ -129,7 +130,8 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
         calendar.set(Calendar.SECOND, 0)
         calendar.set(Calendar.MILLISECOND, 0)
         /*Add one day from the current date*/
-        calendar.add(Calendar.DAY_OF_MONTH, 1)
+        // Disabling adding one day since it's not restricted any more
+        calendar.add(Calendar.DAY_OF_MONTH, 0)
         today = calendar.timeInMillis
         selectedDateInMillis = today
         selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
@@ -147,7 +149,7 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
         if (LocaleManager.isRTL()) {
             binding.toolBar.btnBack.rotation = 180F
             binding.btnLocation.rotation = 180F
-            binding.btnDestLocation.rotation = 180F
+//            binding.btnDestLocation.rotation = 180F
             binding.btnCategory.rotation = 180F
             binding.btnPost.background =
                 ContextCompat.getDrawable(mContext, R.drawable.bottom_btn_left)
@@ -166,7 +168,7 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
         } else {
             binding.toolBar.btnBack.rotation = 0F
             binding.btnLocation.rotation = 0F
-            binding.btnDestLocation.rotation = 0F
+//            binding.btnDestLocation.rotation = 0F
             binding.btnCategory.rotation = 0F
             binding.btnCancel.background =
                 ContextCompat.getDrawable(mContext, R.drawable.bottom_btn_left)
@@ -212,8 +214,8 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
         binding.txtLocation.setOnClickListener(this)
         binding.btnLocation.setOnClickListener(this)
         binding.destLocationLay.setOnClickListener(this)
-        binding.txtDestLocation.setOnClickListener(this)
-        binding.btnDestLocation.setOnClickListener(this)
+//        binding.txtDestLocation.setOnClickListener(this)
+//        binding.btnDestLocation.setOnClickListener(this)
         binding.btnCancel.setOnClickListener(this)
         binding.btnPost.setOnClickListener(this)
     }
@@ -238,16 +240,16 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                 binding.locationLay.visibility = View.VISIBLE
                 binding.destLocationLay.visibility = View.VISIBLE
                 binding.labelLocation.text = getString(R.string.pickup)
-                binding.labelDestLocation.text = getString(R.string.drop)
+//                binding.labelDestLocation.text = getString(R.string.drop)
                 location = needs?.location
-                destLocation = needs?.destLocation
+//                destLocation = needs?.destLocation
                 if (location != null) binding.txtLocation.text = location
-                if (destLocation != null) binding.txtDestLocation.text = destLocation
+//                if (destLocation != null) binding.txtDestLocation.text = destLocation
                 try {
                     lat = needs?.lat!!
                     lng = needs?.lng!!
-                    destLat = needs?.destLat!!
-                    destLng = needs?.destLng!!
+//                    destLat = needs?.destLat!!
+//                    destLng = needs?.destLng!!
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -262,7 +264,7 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                     e.printStackTrace()
                 }
                 if (location != null) binding.txtLocation.text = location
-                binding.destLocationLay.visibility = View.GONE
+//                binding.destLocationLay.visibility = View.GONE
             }
         }
     }
@@ -283,9 +285,9 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
             R.id.locationLay, R.id.btnLocation, R.id.txtLocation -> {
                 onLocationClicked()
             }
-            R.id.destLocationLay, R.id.btnDestLocation, R.id.txtDestLocation -> {
-                onDestLocationClicked()
-            }
+//            R.id.destLocationLay, R.id.btnDestLocation, R.id.txtDestLocation -> {
+//                onDestLocationClicked()
+//            }
             R.id.btnCancel -> {
                 onCancelClicked()
             }
@@ -350,10 +352,28 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                 binding.txtDate.error = null
                 val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
                 calendar.set(year, monthOfYear, dayOfMonth, 0, 0, 0)
-                selectedDateInMillis = calendar.timeInMillis
-                selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
-                binding.txtDate.text = DateUtils.getDateInUIFormat(selectedDate.toString())
-//                Timber.tag(TAG).d("showDatePicker: %s", selectedDate)
+
+                //set time
+                val hour = calendar.get(Calendar.HOUR_OF_DAY)
+                val minute = calendar.get(Calendar.MINUTE)
+
+                val tpd = TimePickerDialog(
+                    mContext,
+                    TimePickerDialog.OnTimeSetListener { view, hourOfDay, minute ->
+                        calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
+                        calendar.set(Calendar.MINUTE, minute)
+                        calendar.set(Calendar.SECOND, 0)
+                        calendar.set(Calendar.MILLISECOND, 0)
+
+                        selectedDateInMillis = calendar.timeInMillis
+                        selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
+                        binding.txtDate.text = DateUtils.getDateInUIFormat(selectedDate.toString())
+                    },
+                    hour,
+                    minute,
+                    true
+                )
+                tpd.show()
             },
             year,
             month,
@@ -401,29 +421,29 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
-    fun onDestLocationClicked() {
-        locationFrom = Constants.TAG_DESTINATION
-        if (com.app.tudoayuda.api.AdminData.LIVE_TRACKING) {
-            val intent: Intent = Intent(mContext, MapsActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            intent.putExtra(Constants.TAG_FROM, Constants.TAG_NEED)
-            if (!destLocation.isNullOrEmpty()) {
-                intent.putExtra(Constants.TAG_LOCATION, destLocation.toString().toLowerCase())
-            }
-            intent.putExtra(Constants.TAG_LAT, destLat)
-            intent.putExtra(Constants.TAG_LON, destLng)
-            intent.putExtra(Constants.TAG_FROM, Constants.TAG_BOOKING)
-            startActivityForResult(intent, Constants.LOCATION_REQ_CODE)
-        } else {
-            val intent: Intent = Intent(mContext, SelectLocationActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            intent.putExtra(Constants.TAG_FROM, Constants.TAG_NEED)
-            if (!destLocation.isNullOrEmpty()) {
-                intent.putExtra(Constants.TAG_LOCATION, destLocation.toString().toLowerCase())
-            }
-            startActivityForResult(intent, Constants.LOCATION_REQ_CODE)
-        }
-    }
+//    fun onDestLocationClicked() {
+//        locationFrom = Constants.TAG_DESTINATION
+//        if (com.app.tudoayuda.api.AdminData.LIVE_TRACKING) {
+//            val intent: Intent = Intent(mContext, MapsActivity::class.java)
+//            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+//            intent.putExtra(Constants.TAG_FROM, Constants.TAG_NEED)
+//            if (!destLocation.isNullOrEmpty()) {
+//                intent.putExtra(Constants.TAG_LOCATION, destLocation.toString().toLowerCase())
+//            }
+//            intent.putExtra(Constants.TAG_LAT, destLat)
+//            intent.putExtra(Constants.TAG_LON, destLng)
+//            intent.putExtra(Constants.TAG_FROM, Constants.TAG_BOOKING)
+//            startActivityForResult(intent, Constants.LOCATION_REQ_CODE)
+//        } else {
+//            val intent: Intent = Intent(mContext, SelectLocationActivity::class.java)
+//            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+//            intent.putExtra(Constants.TAG_FROM, Constants.TAG_NEED)
+//            if (!destLocation.isNullOrEmpty()) {
+//                intent.putExtra(Constants.TAG_LOCATION, destLocation.toString().toLowerCase())
+//            }
+//            startActivityForResult(intent, Constants.LOCATION_REQ_CODE)
+//        }
+//    }
 
     fun onPostClicked() {
         when {
@@ -442,9 +462,9 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                 binding.txtDate.error = getString(R.string.select_date)
             }
 
-            !validateLocation() -> {
-
-            }
+//            !validateLocation() -> {
+//
+//            }
             binding.edtPrice.text.toString().isEmpty() -> {
                 binding.scrollView.scrollTo(0, binding.edtPrice.y.toInt())
                 binding.edtPrice.error = getString(R.string.enter_your_price)
@@ -487,34 +507,35 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                         binding.scrollView.scrollTo(0, binding.txtLocation.y.toInt())
                         false
                     }
-                    TextUtils.isEmpty(binding.txtDestLocation.text) -> {
-                        binding.txtLocation.error = null
-                        binding.txtDestLocation.error = getString(R.string.select_drop_location)
-                        binding.scrollView.scrollTo(0, binding.txtDestLocation.y.toInt())
-                        false
-                    }
+//                    TextUtils.isEmpty(binding.txtDestLocation.text) -> {
+//                        binding.txtLocation.error = null
+////                        binding.txtDestLocation.error = getString(R.string.select_drop_location)
+//                        binding.scrollView.scrollTo(0, binding.txtDestLocation.y.toInt())
+//                        false
+//                    }
                     com.app.tudoayuda.api.AdminData.LIVE_TRACKING -> {
-                        val distance = getDistance()
-                        return when {
-                            !distance.isNullOrEmpty() && distance == LocationHelper.TAG_ZERO_RESULTS -> {
-                                AppUtils.makeToast(mContext.getString(R.string.service_distance_exceeded))
-                                false
-                            }
-                            !distance.isNullOrEmpty() && distance.toDouble() == 0.0 -> {
-                                AppUtils.makeToast(getString(R.string.pickup_drop_cant_be_same))
-                                false
-                            }
-                            !distance.isNullOrEmpty() && (distance.toDouble() / 1000) > com.app.tudoayuda.api.AdminData.maxRideDistance -> {
-                                AppUtils.makeToast(mContext.getString(R.string.service_distance_exceeded))
-                                false
-                            }
-                            else -> {
-                                true
-                            }
-                        }
+//                        val distance = getDistance()
+                        return true
+//                        return when {
+////                            !distance.isNullOrEmpty() && distance == LocationHelper.TAG_ZERO_RESULTS -> {
+////                                AppUtils.makeToast(mContext.getString(R.string.service_distance_exceeded))
+////                                false
+////                            }
+////                            !distance.isNullOrEmpty() && distance.toDouble() == 0.0 -> {
+////                                AppUtils.makeToast(getString(R.string.pickup_drop_cant_be_same))
+////                                false
+////                            }
+////                            !distance.isNullOrEmpty() && (distance.toDouble() / 1000) > com.app.tudoayuda.api.AdminData.maxRideDistance -> {
+////                                AppUtils.makeToast(mContext.getString(R.string.service_distance_exceeded))
+////                                false
+////                            }
+////                            else -> {
+////                                true
+////                            }
+//                        }
                     }
                     else -> {
-                        binding.txtDestLocation.error = null
+//                        binding.txtDestLocation.error = null
                         true
                     }
                 }
@@ -532,31 +553,31 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
-    private fun getDistance(): String {
-        val result: Deferred<String> = GlobalScope.async {
-            LocationHelper.getDistanceBetweenLatLang(
-                mContext,
-                LatLng(lat, lng),
-                LatLng(destLat, destLng)
-            )
-        }
-        var differenceKm = ""
-        runBlocking {
-            val distanceValue = result.await()
-            differenceKm = when {
-                distanceValue.isNullOrEmpty() -> {
-                    (0.0).toString()
-                }
-                distanceValue == LocationHelper.TAG_ZERO_RESULTS -> {
-                    distanceValue
-                }
-                else -> {
-                    distanceValue
-                }
-            }
-        }
-        return differenceKm
-    }
+//    private fun getDistance(): String {
+//        val result: Deferred<String> = GlobalScope.async {
+//            LocationHelper.getDistanceBetweenLatLang(
+//                mContext,
+//                LatLng(lat, lng),
+//                LatLng(destLat, destLng)
+//            )
+//        }
+//        var differenceKm = ""
+//        runBlocking {
+//            val distanceValue = result.await()
+//            differenceKm = when {
+//                distanceValue.isNullOrEmpty() -> {
+//                    (0.0).toString()
+//                }
+//                distanceValue == LocationHelper.TAG_ZERO_RESULTS -> {
+//                    distanceValue
+//                }
+//                else -> {
+//                    distanceValue
+//                }
+//            }
+//        }
+//        return differenceKm
+//    }
 
     private fun postNeed() {
         if (NetworkStatus.isConnected) {
@@ -585,13 +606,12 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                 }
                 LocationType.Transport -> {
                     requestMap[Constants.TAG_SOURCE_LOCATION] = binding.txtLocation.text.toString()
-                    requestMap[Constants.TAG_DEST_LOCATION] =
-                        binding.txtDestLocation.text.toString()
+                    requestMap[Constants.TAG_DEST_LOCATION] = binding.txtLocation.text.toString()
                     if (com.app.tudoayuda.api.AdminData.LIVE_TRACKING) {
                         requestMap[Constants.TAG_SOURCE_LAT] = lat.toString()
                         requestMap[Constants.TAG_SOURCE_LON] = lng.toString()
-                        requestMap[Constants.TAG_DEST_LAT] = destLat.toString()
-                        requestMap[Constants.TAG_DEST_LON] = destLng.toString()
+                        requestMap[Constants.TAG_DEST_LAT] = lat.toString()
+                        requestMap[Constants.TAG_DEST_LON] =  lng.toString()
                     }
                 }
                 else -> {
@@ -800,9 +820,9 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                     serviceId = bundle.getString(Constants.TAG_SERVICE_ID)
                     locationType = bundle.getString(Constants.TAG_LOCATION_TYPE)
                     binding.txtLocation.text = ""
-                    binding.txtDestLocation.text = ""
+//                    binding.txtDestLocation.text = ""
                     location = null
-                    destLocation = null
+//                    destLocation = null
                     setLocationView()
                     /*bundle.getString(Constants.TAG_CATEGORY_IMAGE)
                     bundle.getString(Constants.TAG_SUBCATEGORY_IMAGE)
@@ -820,11 +840,11 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                         binding.txtLocation.text = location
                         locationFrom = null
                     } else if (data != null && locationFrom == Constants.TAG_DESTINATION) {
-                        destLocation = data.getStringExtra(Constants.TAG_LOCATION)
-                        destLat = data.getDoubleExtra(Constants.TAG_LAT, 0.0)
-                        destLng = data.getDoubleExtra(Constants.TAG_LON, 0.0)
-                        binding.txtDestLocation.error = null
-                        binding.txtDestLocation.text = destLocation
+//                        destLocation = data.getStringExtra(Constants.TAG_LOCATION)
+//                        destLat = data.getDoubleExtra(Constants.TAG_LAT, 0.0)
+//                        destLng = data.getDoubleExtra(Constants.TAG_LON, 0.0)
+//                        binding.txtDestLocation.error = null
+//                        binding.txtDestLocation.text = destLocation
                         locationFrom = null
                     }
                 } else {
@@ -834,9 +854,9 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
                         binding.txtLocation.text = location
                         locationFrom = null
                     } else if (data != null && locationFrom == Constants.TAG_DESTINATION) {
-                        destLocation = data.getStringExtra(Constants.TAG_LOCATION)
-                        binding.txtDestLocation.error = null
-                        binding.txtDestLocation.text = destLocation
+//                        destLocation = data.getStringExtra(Constants.TAG_LOCATION)
+//                        binding.txtDestLocation.error = null
+//                        binding.txtDestLocation.text = destLocation
                         locationFrom = null
                     }
                 }

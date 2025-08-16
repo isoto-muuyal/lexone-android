@@ -13,13 +13,11 @@ buildscript {
         maven {
             url "https://jitpack.io"
         }
-        //jcenter() // Deprecated.  Remove.
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.10.0' // Use 8.2.2
+        classpath 'com.android.tools.build:gradle:8.10.0'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.google.gms:google-services:4.4.0' // Update
-        //classpath "com.jfrog.bintray.gradle:gradle-bintray-plugin:1.8.5" // Remove
+        classpath 'com.google.gms:google-services:4.4.0'
         classpath "com.google.android.libraries.mapsplatform.secrets-gradle-plugin:secrets-gradle-plugin:2.0.1" // Keep
     }
 }
@@ -36,7 +34,6 @@ allprojects {
         maven {
             url "https://jitpack.io"
         }
-        // jcenter() // Remove
     }
 }
 

@@ -12,6 +12,7 @@ import android.text.InputFilter
 import android.text.TextUtils
 import android.view.View
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -81,6 +82,26 @@ class TaskerBookingDetailsActivity : BaseActivity(), OnItemClicked {
         setContentView(binding.root)
         initValues()
         initView()
+        googleMapsLink()
+    }
+
+    private fun googleMapsLink() {
+        binding.txtLocation.setOnClickListener {
+            val address = binding.txtLocation.text.toString()
+            if (address.isNotBlank()) {
+                val gmmIntentUri = Uri.parse("geo:0,0?q=${Uri.encode(address)}")
+                val mapIntent = Intent(Intent.ACTION_VIEW, gmmIntentUri)
+                mapIntent.setPackage("com.google.android.apps.maps")
+
+                if (mapIntent.resolveActivity(packageManager) != null) {
+                    startActivity(mapIntent)
+                } else {
+                    Toast.makeText(this, "Google Maps app not found", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                Toast.makeText(this, "Address is empty", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun initValues() {
@@ -429,6 +450,9 @@ class TaskerBookingDetailsActivity : BaseActivity(), OnItemClicked {
 //                intent.putExtra(Constants.TAG_DEST_LOCATION, bookingResponse?.destLocation)
 //                intent.putExtra(Constants.TAG_DEST_LAT, bookingResponse?.destLat?.toDouble())
 //                intent.putExtra(Constants.TAG_DEST_LON, bookingResponse?.destLng?.toDouble())
+                intent.putExtra(Constants.TAG_DEST_LOCATION, bookingResponse?.sourceLocation)
+                intent.putExtra(Constants.TAG_DEST_LAT, bookingResponse?.sourceLat?.toDouble())
+                intent.putExtra(Constants.TAG_DEST_LON, bookingResponse?.sourceLng?.toDouble())
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
                 startActivity(intent)
             }
@@ -1146,4 +1170,5 @@ class TaskerBookingDetailsActivity : BaseActivity(), OnItemClicked {
     override fun onNetworkStateChanged(isConnected: Boolean) {
         AppUtils.showNoInternetSnack(this, binding.parentLay, isConnected)
     }
+
 }

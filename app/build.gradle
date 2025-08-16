@@ -12,25 +12,25 @@ android {
 
     signingConfigs {
         debug {
-            storeFile file('tudoayuda.jks')
-            storePassword 'tudoayuda'
-            keyAlias 'tudoayuda'
-            keyPassword 'tudoayuda'
+            storeFile file('tudofyCert.jks')
+            storePassword 'Todo#123'
+            keyAlias 'key0tudofy'
+            keyPassword 'Todo#123'
         }
         release {
-            storeFile file('tudoayuda.jks')
-            storePassword 'tudoayuda'
-            keyAlias 'tudoayuda'
-            keyPassword 'tudoayuda'
+            storeFile file('tudofyCert.jks')
+            storePassword 'Todo#123'
+            keyAlias 'key0tudofy'
+            keyPassword 'Todo#123'
         }
     }
 
     defaultConfig {
         applicationId "com.app.tudoayuda"
         minSdkVersion 24
-        targetSdkVersion 34
-        versionCode 4
-        versionName "1.1"
+        targetSdkVersion 35
+        versionCode 6
+        versionName "1.6"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.release
@@ -67,10 +67,11 @@ android {
         }
     }
     buildTypes {
-//        debug {
-//            signingConfig signingConfigs.debug
-//            buildConfigField("String", "API_KEY", API_KEY)
-//        }
+        debug {
+            signingConfig signingConfigs.debug
+            buildConfigField("String", "API_KEY", "\"API_KEY\"")
+            debuggable true
+        }
         release {
             signingConfig signingConfigs.release
             buildConfigField("String", "API_KEY", "\"API_KEY\"")

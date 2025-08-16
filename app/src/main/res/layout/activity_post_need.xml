@@ -239,39 +239,19 @@
                     android:paddingEnd="@dimen/activity_horizontal_margin"
                     android:paddingBottom="@dimen/size_15">
 
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/labelDestLocation"
-                        style="@style/PrimaryTextBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:text="@string/drop"
-                        android:textAlignment="viewStart"
-                        android:textSize="@dimen/text_medium_large" />
-
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/txtDestLocation"
-                        style="@style/PrimaryTextNormal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="@dimen/size_5"
-                        android:layout_marginEnd="@dimen/size_10"
-                        android:layout_toStartOf="@+id/btnDestLocation"
-                        android:layout_toEndOf="@+id/labelDestLocation"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:textAlignment="viewEnd" />
-
-                    <ImageView
-                        android:id="@+id/btnDestLocation"
-                        android:layout_width="@dimen/icon_arrow_width"
-                        android:layout_height="@dimen/icon_arrow_height"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center_vertical|end"
-                        android:src="@drawable/arrow" />
+<!--                    <com.google.android.material.textview.MaterialTextView-->
+<!--                        android:id="@+id/txtDestLocation"-->
+<!--                        style="@style/PrimaryTextNormal"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:layout_centerVertical="true"-->
+<!--                        android:layout_marginStart="@dimen/size_5"-->
+<!--                        android:layout_marginEnd="@dimen/size_10"-->
+<!--                        android:layout_toStartOf="@+id/btnDestLocation"-->
+<!--                        android:layout_toEndOf="@+id/labelDestLocation"-->
+<!--                        android:ellipsize="end"-->
+<!--                        android:maxLines="1"-->
+<!--                        android:textAlignment="viewEnd" />-->
 
                 </RelativeLayout>
 
@@ -436,6 +416,7 @@
                 android:paddingEnd="10dp"
                 android:paddingBottom="10dp"
                 android:text="@string/post"
+                android:enabled="true"
                 android:textAppearance="@style/TextAppearanceBold"
                 android:textColor="@color/colorWhite"
                 app:backgroundTint="@color/colorPrimary" />
