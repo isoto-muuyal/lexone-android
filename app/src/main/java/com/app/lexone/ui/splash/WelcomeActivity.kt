@@ -48,4 +48,10 @@ class WelcomeActivity : BaseActivity() {
         intent.putExtra(Constants.TAG_FROM, Constants.TAG_TASKER)
         startActivity(intent)
     }
+
+    fun onDespachoClicked(view: View) {
+        val intent = Intent(mContext, com.app.lexone.ui.account.LoginActivity::class.java)
+        intent.putExtra(Constants.TAG_FROM, Constants.TAG_DESPACHO)
+        startActivity(intent)
+    }
 }

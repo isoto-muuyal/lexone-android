@@ -30,7 +30,7 @@ class Constants {
     const val PATH_CALENDAR_REVENUE = "tasker/%s/revenue"
     const val PATH_AVAILABILITY = "tasker/%s/availability"
     const val PATH_CALENDAR_BLOCKS = "tasker/%s/calendar-blocks"
-    const val PATH_APPOINTMENTS = "tasker/appointments/%s"
+    const val PATH_APPOINTMENTS = "tasker/appointments"
     const val PATH_AVAILABLE_SLOTS = "lawyers/%s/available-slots"
     const val PATH_CREATE_APPOINTMENT = "lawyers/%s/appointments"
 

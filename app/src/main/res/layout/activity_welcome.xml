@@ -102,6 +102,22 @@
                 android:text="@string/tasker"
                 android:textAllCaps="false" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDespacho"
+                style="@style/ColoredButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:background="@null"
+                android:gravity="center"
+                android:onClick="onDespachoClicked"
+                android:paddingTop="15dp"
+                android:paddingBottom="15dp"
+                android:text="@string/i_am_legal_office"
+                android:textAllCaps="false" />
+
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

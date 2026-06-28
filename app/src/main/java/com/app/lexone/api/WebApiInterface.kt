@@ -80,4 +80,7 @@ interface WebApiInterface {
         @Part("doc_type") docType: RequestBody,
         @Part file: MultipartBody.Part
     ): Call<UploadDocumentResponse>
+
+    @GET(Constants.PATH_APPOINTMENTS + "/{tasker_id}")
+    fun getAppointments(@Path("tasker_id") taskerId: String): Call<AppointmentsResponse>
 }

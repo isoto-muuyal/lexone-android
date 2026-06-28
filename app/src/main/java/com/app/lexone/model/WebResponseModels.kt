@@ -102,3 +102,30 @@ data class UploadDocumentResponse(
     @SerializedName("status_code") val statusCode: Int,
     @SerializedName("document") val document: CaseDocument
 )
+
+data class AppointmentsResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("appointments") val appointments: List<Appointment>
+)
+
+data class Appointment(
+    @SerializedName("appointment_id") val appointmentId: String,
+    @SerializedName("title") val title: String,
+    @SerializedName("client_id") val clientId: String?,
+    @SerializedName("client_name") val clientName: String,
+    @SerializedName("case_id") val caseId: String?,
+    @SerializedName("reference_id") val referenceId: String?,
+    @SerializedName("start_at") val startAt: String,
+    @SerializedName("end_at") val endAt: String,
+    @SerializedName("timezone") val timezone: String,
+    @SerializedName("type") val type: String,
+    @SerializedName("link") val link: String?,
+    @SerializedName("location") val location: String?,
+    @SerializedName("notes") val notes: String,
+    @SerializedName("status") val status: String,
+    @SerializedName("payment_method") val paymentMethod: String,
+    @SerializedName("payment_status") val paymentStatus: String,
+    @SerializedName("price_amount") val priceAmount: Int,
+    @SerializedName("currency") val currency: String,
+    @SerializedName("paid_at") val paidAt: String?
+)

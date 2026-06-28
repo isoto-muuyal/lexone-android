@@ -43,6 +43,9 @@ import com.app.lexone.model.DashboardResponse
 import com.app.lexone.ui.booking.TaskerBookingDetailsActivity
 import com.app.lexone.ui.home.HomeActivity
 import com.app.lexone.ui.home.profile.SettingsActivity
+import com.app.lexone.ui.home.tasker.CalendarActivity
+import com.app.lexone.ui.home.tasker.CasesActivity
+import com.app.lexone.ui.home.tasker.ClientsActivity
 import com.app.lexone.ui.menu.PopupMenuAdapter
 import com.app.lexone.ui.mybookings.MyBookingsActivity
 import com.app.lexone.ui.notification.NotificationActivity
@@ -133,12 +136,21 @@ class DashboardFragment : Fragment(),
             startActivity(intent)
         })
 
+        binding.btnCalendar.setOnClickListener {
+            val intent = Intent(activity, CalendarActivity::class.java)
+            startActivity(intent)
+        }
+
         binding.txtViewAll.setOnClickListener(View.OnClickListener {
-            val intent = Intent(activity, MyBookingsActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            intent.putExtra(Constants.TAG_FROM, Constants.TAG_VIEW)
+            val intent = Intent(activity, CasesActivity::class.java)
             startActivity(intent)
         })
+
+        binding.txtClientsViewAll.setOnClickListener {
+            val intent = Intent(activity, ClientsActivity::class.java)
+            startActivity(intent)
+        }
+
         binding.nullLay.txtNull.text = getString(R.string.no_statistics_found)
         initStatistics()
     }
@@ -305,6 +317,9 @@ class DashboardFragment : Fragment(),
         upcomingList.addAll(dashboardResponse?.upcomingList!!)
         upcomingAdapter?.notifyDataSetChanged()
         setUpcomingLay()
+        
+        binding.clientsLay.visibility = View.VISIBLE
+
         if (binding.swipeRefreshLay.isRefreshing) {
             binding.swipeRefreshLay.isRefreshing = false
         }
