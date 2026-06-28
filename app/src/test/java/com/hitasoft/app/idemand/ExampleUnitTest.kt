@@ -1,4 +1,4 @@
-package com.app.tudoayuda
+package com.app.lexone
 
 import org.junit.Test
 

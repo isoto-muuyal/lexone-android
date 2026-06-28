@@ -6,7 +6,7 @@ apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
 android {
 
-    namespace 'com.app.tudoayuda'
+    namespace 'com.app.lexone'
 
     compileSdk 35
 
@@ -26,7 +26,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.app.tudoayuda"
+        applicationId "com.app.lexone"
         minSdkVersion 24
         targetSdkVersion 35
         versionCode 6
@@ -84,7 +84,7 @@ android {
         checkReleaseBuilds false
         abortOnError false
     }
-    namespace 'com.app.tudoayuda'
+    namespace 'com.app.lexone'
 
     buildFeatures {
         compose = true

@@ -15,7 +15,7 @@
         android:id="@+id/chatLay"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/chatSenderBG"
+        app:cardBackgroundColor="@color/chatSenderTextBG"
         app:cardElevation="@dimen/card_elevation_small"
         app:cardUseCompatPadding="true"
         app:layout_constraintEnd_toEndOf="parent"
@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="start"
                 android:textAlignment="viewStart"
-                android:textColor="@color/colorTextChat" />
+                android:textColor="@color/colorTextChatSender" />
 
         </LinearLayout>
 

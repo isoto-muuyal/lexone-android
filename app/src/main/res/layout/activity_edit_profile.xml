@@ -331,7 +331,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/size_10"
                             android:layout_marginBottom="@dimen/size_5"
-                            android:text="@string/location"
+                            android:text="@string/office_address"
                             android:textAlignment="viewStart"
                             android:visibility="visible" />
 
@@ -358,7 +358,7 @@
                                     android:background="@null"
                                     android:focusable="false"
                                     android:cursorVisible="false"
-                                    android:hint="@string/location"
+                                    android:hint="@string/office_address_hint"
                                     android:imeOptions="actionNone"
                                     android:inputType="text"
                                     android:maxLines="1"
@@ -433,6 +433,32 @@
                                 android:textAlignment="viewStart" />
 
                         </com.google.android.material.textfield.TextInputLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/deleteAccountLay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/size_30"
+                        android:layout_marginBottom="@dimen/size_20"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/divider_normal"
+                            android:background="@color/colorDivider" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/btnDeleteAccount"
+                            style="@style/PrimaryTextNormal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="@dimen/size_15"
+                            android:text="@string/delete_account"
+                            android:textColor="@color/chatColorRed" />
 
                     </LinearLayout>
 

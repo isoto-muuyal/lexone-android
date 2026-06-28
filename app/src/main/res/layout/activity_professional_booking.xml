@@ -105,11 +105,13 @@
                 android:layout_height="@dimen/divider_small"
                 android:background="@color/colorDivider" />
 
+            <!-- LexOne: client-supplied address is hidden; payload uses placeholder. -->
             <LinearLayout
                 android:id="@+id/locationLay"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -169,7 +171,8 @@
                 android:id="@+id/destLocationLay"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <RelativeLayout
                     android:layout_width="match_parent"

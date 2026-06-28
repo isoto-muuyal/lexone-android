@@ -13,9 +13,11 @@
         android:layout_height="0dp"
         android:overScrollMode="never"
         android:scrollbars="none"
+        android:fillViewport="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"> <!-- Fixed: Added bottom constraint -->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -29,41 +31,17 @@
                 android:background="@drawable/header_background"
                 android:elevation="4dp"
                 android:paddingTop="@dimen/size_30"
-                android:paddingBottom="@dimen/size_30"
-                app:layout_constraintTop_toTopOf="parent">
+                android:paddingBottom="@dimen/size_30"> <!-- Removed invalid app:layout_constraintTop -->
 
                 <ImageView
                     android:layout_width="100dp"
                     android:layout_height="70dp"
                     android:layout_gravity="center"
-
-                    android:src="@drawable/header_logo"
-                    />
+                    android:src="@drawable/lexone_wordmark" />
 
             </FrameLayout>
 
-                <!--<com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="175dp"
-                   android:background="@color/colorBackground1"
-                    android:layout_marginTop="-10dp"
-                    app:cardElevation="4dp"
-                    app:cardCornerRadius="20dp"
-                    app:layout_constraintTop_toTopOf="parent"
-                >
-
-                <ImageView
-                    android:layout_width="@dimen/header_logo_width"
-                    android:layout_height="@dimen/header_logo_height"
-                    android:layout_marginTop="3dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/header" />
-
-            </com.google.android.material.card.MaterialCardView>-->
-
-
-
-        <LinearLayout
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
@@ -89,11 +67,11 @@
                     android:textColor="@color/chatColorRed" />
 
                 <ImageView
+                    android:id="@+id/btnUserType"
                     android:layout_width="@dimen/icon_arrow_width"
                     android:layout_height="@dimen/icon_arrow_height"
                     android:layout_gravity="center"
                     android:src="@drawable/arrow"
-                    android:id="@+id/btnUserType"
                     app:tint="@color/colorPrimary" />
 
             </LinearLayout>
@@ -208,25 +186,6 @@
                     android:text="@string/login"
                     android:textAllCaps="false" />
 
-                <!--Uncomment to addons mobilelogin-->
-            <!--    <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/loginwithmobile"
-                    style="@style/PrimaryTextBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:onClick="onMobileClicked"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginStart="@dimen/size_5"
-                    android:layout_marginEnd="@dimen/size_0"
-                    android:gravity="center"
-                    android:text="@string/loginwithphone"
-                    android:textColor="@color/colorPrimary"
-                    android:textColorLink="@color/colorPrimary"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />-->
-
                 <LinearLayout
                     android:id="@+id/socialLay"
                     android:layout_width="match_parent"
@@ -237,14 +196,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/size_5"
-                        android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <View
                             android:layout_width="0dp"
                             android:layout_height="@dimen/size_1"
-                            android:layout_marginStart="@dimen/size_0"
-                            android:layout_marginEnd="@dimen/size_10"
                             android:background="@color/colorDivider"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/txtOr"
@@ -267,8 +223,6 @@
                         <View
                             android:layout_width="0dp"
                             android:layout_height="@dimen/size_1"
-                            android:layout_marginStart="@dimen/size_10"
-                            android:layout_marginEnd="@dimen/size_0"
                             android:background="@color/colorDivider"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -289,7 +243,6 @@
                             android:id="@+id/btnFacebook"
                             android:layout_width="@dimen/toolbar_btn_size"
                             android:layout_height="@dimen/toolbar_btn_size"
-                            android:layout_marginStart="0dp"
                             android:layout_marginEnd="10dp"
                             android:visibility="gone"
                             android:onClick="onFaceBookClicked"
@@ -300,15 +253,11 @@
                             android:layout_width="@dimen/toolbar_btn_size"
                             android:layout_height="@dimen/toolbar_btn_size"
                             android:layout_marginStart="10dp"
-                            android:layout_marginEnd="0dp"
                             android:background="@null"
                             android:onClick="onGoogleClicked"
                             android:src="@drawable/google" />
-
                     </LinearLayout>
-
                 </LinearLayout>
-
             </LinearLayout>
 
             <LinearLayout
@@ -325,12 +274,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:gravity="center"
-                    android:text="@string/have_not_an_account"
-                    android:textColorLink="@color/colorPrimary"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
-
+                    android:text="@string/have_not_an_account" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/txtSignup"
@@ -339,19 +283,10 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginStart="@dimen/size_5"
-                    android:layout_marginEnd="@dimen/size_0"
                     android:gravity="center"
                     android:text="@string/signup"
-                    android:textColor="@color/colorPrimary"
-                    android:textColorLink="@color/colorPrimary"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
-
+                    android:textColor="@color/colorPrimary" />
             </LinearLayout>
-
         </LinearLayout>
-
     </ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

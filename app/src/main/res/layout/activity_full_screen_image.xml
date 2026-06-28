@@ -8,7 +8,7 @@
     android:background="@color/colorBlack"
     tools:context=".ui.image.FullScreenImageActivity">
 
-    <com.app.tudoayuda.external.imageutils.TouchImageView
+    <com.app.lexone.external.imageutils.TouchImageView
         android:id="@+id/touchImageView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

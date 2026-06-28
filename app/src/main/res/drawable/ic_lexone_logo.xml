@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Shield Outline (Dark Navy) -->
+    <path
+        android:strokeColor="#0A1931"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M15,22 C15,22 50,12 85,22 C85,22 85,60 50,88 C15,60 15,22 15,22 Z" />
+
+    <!-- Pillar Top Bar (Gold) -->
+    <path
+        android:fillColor="#AD9C1C"
+        android:pathData="M32,30 h36 v3 h-36 z" />
+
+    <!-- Pillar Capitals -->
+    <path
+        android:fillColor="#AD9C1C"
+        android:pathData="M32,33 a2,2 0 0 1 4,0 M64,33 a2,2 0 0 1 4,0" />
+
+    <!-- Pillar Left Vertical -->
+    <path
+        android:fillColor="#AD9C1C"
+        android:pathData="M38,36 h4 v32 h-4 z" />
+
+    <!-- Pillar Right Vertical -->
+    <path
+        android:fillColor="#AD9C1C"
+        android:pathData="M58,36 h4 v32 h-4 z" />
+
+    <!-- Pillar Center Vertical with Arrow -->
+    <path
+        android:fillColor="#AD9C1C"
+        android:pathData="M48,36 h4 v35 h-4 z" />
+    <path
+        android:fillColor="#AD9C1C"
+        android:pathData="M50,80 l-6,-8 h12 z" />
+
+</vector>

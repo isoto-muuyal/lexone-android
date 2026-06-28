@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.app.tudoayuda">
+    package="com.app.lexone">
 
 
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
@@ -39,7 +39,7 @@
 
 
     <application
-        android:name=".app.App"
+        android:name="com.app.lexone.app.App"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
@@ -52,7 +52,7 @@
         tools:targetApi="TIRAMISU">
 
         <service
-            android:name="com.app.tudoayuda.helper.location.ForegroundOnlyLocationService"
+            android:name="com.app.lexone.helper.location.ForegroundOnlyLocationService"
             android:enabled="true"
             android:exported="true"
             android:foregroundServiceType="location" />
@@ -70,17 +70,17 @@
             android:value="@string/ad_mob_id" />
 
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.ChooseCountryActivity"
+            android:name="com.app.lexone.ui.home.profile.ChooseCountryActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.LanguageActivity"
+            android:name="com.app.lexone.ui.home.profile.LanguageActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.notification.NotificationActivity"
+            android:name="com.app.lexone.ui.notification.NotificationActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
@@ -93,7 +93,7 @@
             android:value="AIzaSyCzjAg3-EaZC9AUwmfn1uxJ2rptBHBYhIU"/>
 
         <activity
-            android:name="com.app.tudoayuda.ui.location.MapsActivity"
+            android:name="com.app.lexone.ui.location.MapsActivity"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
             android:exported="true"
             android:resizeableActivity="true"
@@ -101,59 +101,59 @@
             android:supportsPictureInPicture="true"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.chat.ChatActivity"
+            android:name="com.app.lexone.ui.home.chat.ChatActivity"
             android:exported="true"
-            android:parentActivityName="com.app.tudoayuda.ui.home.HomeActivity"
+            android:parentActivityName="com.app.lexone.ui.home.HomeActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.app.tudoayuda.ui.home.HomeActivity" />
+                android:value="com.app.lexone.ui.home.HomeActivity" />
         </activity>
         <activity
-            android:name="com.app.tudoayuda.ui.payment.AddCardActivity"
+            android:name="com.app.lexone.ui.payment.AddCardActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
 
         <activity
-            android:name="com.app.tudoayuda.ui.payment.AddCardAct"
+            android:name="com.app.lexone.ui.payment.AddCardAct"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
 
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.tasker.StripeKeyActivity"
+            android:name="com.app.lexone.ui.home.profile.tasker.StripeKeyActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.booking.HireListActivity"
+            android:name="com.app.lexone.ui.booking.HireListActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.booking.BookingDetailsActivity"
+            android:name="com.app.lexone.ui.booking.BookingDetailsActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.booking.TaskerBookingDetailsActivity"
+            android:name="com.app.lexone.ui.booking.TaskerBookingDetailsActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.booking.ProfessionalBookingActivity"
+            android:name="com.app.lexone.ui.booking.ProfessionalBookingActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.booking.MarketPlaceBookingActivity"
+            android:name="com.app.lexone.ui.booking.MarketPlaceBookingActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.splash.SplashActivity"
+            android:name="com.app.lexone.ui.splash.SplashActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/SplashTheme">
@@ -164,120 +164,120 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.app.tudoayuda.ui.needs.PostNeedActivity"
+            android:name="com.app.lexone.ui.needs.PostNeedActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
-            android:name="com.app.tudoayuda.ui.taskerservices.TaskerServicesActivity"
+            android:name="com.app.lexone.ui.taskerservices.TaskerServicesActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.taskerservices.MyServicesActivity"
+            android:name="com.app.lexone.ui.taskerservices.MyServicesActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.taskerservices.AddPriceActivity"
+            android:name="com.app.lexone.ui.taskerservices.AddPriceActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.SettingsActivity"
+            android:name="com.app.lexone.ui.home.profile.SettingsActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.search.SearchActivity"
+            android:name="com.app.lexone.ui.search.SearchActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="stateVisible" />
         <activity
-            android:name="com.app.tudoayuda.ui.taskerservices.SelectCategoryActivity"
+            android:name="com.app.lexone.ui.taskerservices.SelectCategoryActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.tasker.PortfolioActivity"
+            android:name="com.app.lexone.ui.home.profile.tasker.PortfolioActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.tasker.VerificationActivity"
+            android:name="com.app.lexone.ui.home.profile.tasker.VerificationActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.tasker.AboutActivity"
+            android:name="com.app.lexone.ui.home.profile.tasker.AboutActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.taskerservices.MyCategoryActivity"
+            android:name="com.app.lexone.ui.taskerservices.MyCategoryActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.account.ForgotPasswordActivity"
+            android:name="com.app.lexone.ui.account.ForgotPasswordActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.image.MultiImageActivity"
+            android:name="com.app.lexone.ui.image.MultiImageActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.tasker.ViewTaskerActivity"
+            android:name="com.app.lexone.ui.home.profile.tasker.ViewTaskerActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.review.ReviewsActivity"
+            android:name="com.app.lexone.ui.review.ReviewsActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.needs.MyNeedsActivity"
+            android:name="com.app.lexone.ui.needs.MyNeedsActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.review.RatingActivity"
+            android:name="com.app.lexone.ui.review.RatingActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.app.tudoayuda.ui.mybookings.MyBookingsActivity"
+            android:name="com.app.lexone.ui.mybookings.MyBookingsActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.category.UserServicesActivity"
+            android:name="com.app.lexone.ui.home.category.UserServicesActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.category.SubCategoryActivity"
+            android:name="com.app.lexone.ui.home.category.SubCategoryActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.image.ImageCropActivity"
+            android:name="com.app.lexone.ui.image.ImageCropActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.help.ContactUsActivity"
+            android:name="com.app.lexone.ui.help.ContactUsActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.help.HelpActivity"
+            android:name="com.app.lexone.ui.help.HelpActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
@@ -293,54 +293,64 @@
         </provider>
 
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.ChangePasswordActivity"
+            android:name="com.app.lexone.ui.home.profile.ChangePasswordActivity"
             android:exported="true"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.profile.EditProfileActivity"
-            android:exported="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name="com.app.tudoayuda.ui.splash.WelcomeActivity"
+            android:name="com.app.lexone.ui.home.profile.EditProfileActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.account.SignupActivity"
+            android:name="com.app.lexone.ui.splash.WelcomeActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.account.LoginActivity"
+            android:name="com.app.lexone.ui.splash.RoleSelectionActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name="com.app.lexone.ui.account.SignupActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name="com.app.lexone.ui.account.OfficeStaffActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name="com.app.lexone.ui.account.LoginActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name="com.app.tudoayuda.ui.webview.WebViewActivity"
+            android:name="com.app.lexone.ui.webview.WebViewActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.location.SelectLocationActivity"
+            android:name="com.app.lexone.ui.location.SelectLocationActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="stateHidden" />
         <activity
-            android:name="com.app.tudoayuda.ui.account.TaskerSignupActivity"
+            android:name="com.app.lexone.ui.account.TaskerSignupActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name="com.app.tudoayuda.ui.home.HomeActivity"
+            android:name="com.app.lexone.ui.home.HomeActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustNothing" />
         <activity
-            android:name="com.app.tudoayuda.ui.image.FullScreenImageActivity"
+            android:name="com.app.lexone.ui.image.FullScreenImageActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
@@ -352,7 +362,7 @@
             android:theme="@style/AppTheme" />
 
         <service
-            android:name="com.app.tudoayuda.helper.MyFirebaseMessagingService"
+            android:name="com.app.lexone.helper.MyFirebaseMessagingService"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

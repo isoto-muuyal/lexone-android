@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  LexOne dark mode brand palette (Ad-ons).
+  Overrides teal TUDO legacy colors with LexOne blue/gold.
+-->
 <resources>
 
-    <color name="colorPrimary">#10AB81</color>
-    <color name="colorPrimaryDark">#484848</color>
-    <color name="colorAccent">@color/colorPrimary</color>
-    <color name="colorToolbar">@color/colorPrimary</color>
+    <color name="colorPrimary">#0313FC</color>
+    <color name="colorPrimaryDark">#000000</color>
+    <color name="colorAccent">#AD9C1C</color>
+    <color name="colorToolbar">#121212</color>
     <color name="colorToolbar2">#000000</color>
     <color name="colorToolbar1">#363636</color>
     <color name="colorPrimaryText">#FFFFFF</color>
     <color name="colorSecondaryText">#CCCCCC</color>
     <color name="colorGreenText">#1DBC3C</color>
     <color name="colorPending">#3DACF7</color>
-    <color name="colorDivider">#D5D5D5</color>
+    <color name="colorDivider">#333333</color>
     <color name="colorHeader">#353535</color>
     <color name="colorActive">#FFFFFF</color>
     <color name="colorInActive">#878787</color>
 
     <color name="colorBackground">#121212</color>
-    <color name="colorBackground1">#10AB81</color>
+    <color name="colorBackground1">#0313FC</color>
     <color name="colorBottomDialog">#222222</color>
     <color name="colorMenuBG">#222222</color>
     <color name="colorText">@color/colorPrimaryText</color>
@@ -32,20 +36,20 @@
     <color name="colorTextChat">#121212</color>
     <color name="colorHint">#808080</color>
 
-    <color name="colorSearchBg">#ECECEC</color>
-    <color name="colorSearchText">#000000</color>
+    <color name="colorSearchBg">#333333</color>
+    <color name="colorSearchText">#FFFFFF</color>
 
     <color name="colorWhite">#FFFFFF</color>
     <color name="colorBlack">#000000</color>
-    <color name="colorGray">#F0F0F0</color>
+    <color name="colorGray">#222222</color>
     <color name="colorTransparent">#99000000</color>
     <color name="colorYellow">#FFEB3B</color>
-    <color name="shimmerBackgroundColor">#b1b1b1</color>
+    <color name="shimmerBackgroundColor">#333333</color>
     <color name="colorWhiteTransparent">#E6FFFFFF</color>
-    <color name="colorRatingActive">@color/colorPrimary</color>
+    <color name="colorRatingActive">@color/colorAccent</color>
     <color name="colorRatingInActive">#FFFFFF</color>
-    <color name="endcolor">#10AB81</color>
-    <color name="startcolor">#10AB81</color>
+    <color name="endcolor">#0313FC</color>
+    <color name="startcolor">#0313FC</color>
     <color name="blackwhite">#FFFFFF</color>
 
 </resources>
