@@ -8,8 +8,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.TextUtils
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
 import com.firebase.ui.auth.AuthUI
 import com.firebase.ui.auth.IdpResponse
 import com.google.android.gms.maps.model.LatLng
@@ -20,23 +23,24 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.app.lexone.R
+import com.app.lexone.api.ApiClient
 import com.app.lexone.api.ApiConstants
 import com.app.lexone.api.ApiInterface
+import com.app.lexone.api.WebApiInterface
 import com.app.lexone.app.BaseActivity
 import com.app.lexone.databinding.ActivityProfessionalBookingBinding
 import com.app.lexone.databinding.BottomAlertDialogBinding
+import com.app.lexone.databinding.ItemAvailabilitySlotBinding
 import com.app.lexone.helper.BookingServices
 import com.app.lexone.helper.EqualSpacingItemDecoration
 import com.app.lexone.helper.LocaleManager
 import com.app.lexone.helper.MyDateValidator
 import com.app.lexone.helper.callback.OnItemClicked
 import com.app.lexone.helper.connectivity.NetworkStatus
-import com.app.lexone.model.BookingResponse
-import com.app.lexone.model.LocationType
-import com.app.lexone.model.ProfileResponse
-import com.app.lexone.model.ServiceResponse
+import com.app.lexone.model.*
 import com.app.lexone.ui.DialogLoadingProgress
 import com.app.lexone.ui.account.SignupActivity
+import com.app.lexone.ui.home.tasker.EditAvailabilityActivity
 import com.app.lexone.ui.location.LocationHelper
 import com.app.lexone.ui.location.MapsActivity
 import com.app.lexone.ui.location.SelectLocationActivity
@@ -49,7 +53,6 @@ import retrofit2.Response
 import timber.log.Timber
 import java.util.*
 import kotlin.collections.HashMap
-
 
 class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
     companion object {
@@ -67,8 +70,11 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
     private var subCategoryName: String? = null
     private var subCategoryImage: String? = null
     private var selectedDate: String? = null
+    private var selectedSlot: TimeSlot? = null
+    private var taskerId: String? = null
     private var serviceList: MutableList<ServiceResponse.Service> = ArrayList()
     private var servicesAdapter: BookingServicesAdapter? = null
+    private var slotsAdapter: SlotsAdapter? = null
     private var serviceTotal: Double = 0.0
     private var commissionTotal: Double = 0.0
     private var taxTotal: Double = 0.0
@@ -90,7 +96,9 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
         super.onCreate(savedInstanceState)
         binding = ActivityProfessionalBookingBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        Log.e("professionla","- progress"+ com.app.lexone.api.AdminData.currencyCode)
+        
+        taskerId = intent.getStringExtra(Constants.TAG_TASKER_ID)
+        
         initValues()
         initView()
     }
@@ -98,7 +106,6 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
     private fun initValues() {
         mContext = this
         apiInterface = com.app.lexone.api.ApiClient.createService(ApiInterface::class.java)
-        //        initMaterialDatePickerValues()
         initDatePickerValues()
         if (intent.hasExtra(Constants.TAG_CATEGORY_ID)) {
             categoryId = intent.getStringExtra(Constants.TAG_CATEGORY_ID)
@@ -115,39 +122,18 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
         serviceTotal = intent.getDoubleExtra(Constants.TAG_SERVICE_TOTAL, 0.0)
     }
 
-    private fun initMaterialDatePickerValues() {
-        val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
-        calendar.timeInMillis = MaterialDatePicker.todayInUtcMilliseconds()
-        /*Add one day from the current date*/
-        //calendar.add(Calendar.DAY_OF_MONTH, 1)
-        today = calendar.timeInMillis
-        selectedDateInMillis = today
-        /*Set end date one month from current Date*/
-        calendar.add(Calendar.MONTH, 1)
-        calendar.set(Calendar.HOUR, 0)
-        calendar.set(Calendar.MINUTE, 0)
-        calendar.set(Calendar.SECOND, 0)
-        calendar.set(Calendar.MILLISECOND, 0)
-        maxDate = calendar.timeInMillis
-    }
-
     private fun initDatePickerValues() {
         val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
         calendar.set(Calendar.HOUR_OF_DAY, 0)
         calendar.set(Calendar.MINUTE, 0)
         calendar.set(Calendar.SECOND, 0)
         calendar.set(Calendar.MILLISECOND, 0)
-        /*Add one day from the current date*/
-        //calendar.add(Calendar.DAY_OF_MONTH, 1)
         today = calendar.timeInMillis
         selectedDateInMillis = today
         selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
-        /*Set end date one month from current Date*/
+        
+        // Material Date Picker logic for max date (1 month forward)
         calendar.add(Calendar.MONTH, 1)
-        calendar.set(Calendar.HOUR, 0)
-        calendar.set(Calendar.MINUTE, 0)
-        calendar.set(Calendar.SECOND, 0)
-        calendar.set(Calendar.MILLISECOND, 0)
         maxDate = calendar.timeInMillis
     }
 
@@ -155,53 +141,12 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
     private fun initView() {
         dialogLoading = DialogLoadingProgress()
         binding.toolBar.txtTitle.text = getString(R.string.booking)
-        // LexOne: location wrappers are hidden. Pre-populate the (hidden)
-        // txtLocation and txtDestLocation with the placeholder office address so
-        // TextUtils.isEmpty(...) validations pass without backend changes.
         binding.txtLocation.text = Constants.PLACEHOLDER_OFFICE_ADDRESS
         binding.txtDestLocation.text = Constants.PLACEHOLDER_OFFICE_ADDRESS
-        if (LocaleManager.isRTL()) {
-            binding.toolBar.btnBack.rotation = 180F
-            binding.btnLocation.rotation = 180F
-            binding.btnDestLocation.rotation = 180F
-            binding.btnBook.background =
-                ContextCompat.getDrawable(mContext, R.drawable.bottom_btn_left)
-            binding.btnBook.backgroundTintList =
-                ContextCompat.getColorStateList(
-                    this@ProfessionalBookingActivity,
-                    R.color.colorPrimary
-                )
-            binding.btnCancel.background =
-                ContextCompat.getDrawable(mContext, R.drawable.bottom_btn_right)
-            binding.btnCancel.backgroundTintList =
-                ContextCompat.getColorStateList(
-                    this@ProfessionalBookingActivity,
-                    R.color.colorPrimaryDark
-                )
-        } else {
-            binding.toolBar.btnBack.rotation = 0F
-            binding.btnLocation.rotation = 0F
-            binding.btnDestLocation.rotation = 0F
-            binding.btnCancel.background =
-                ContextCompat.getDrawable(mContext, R.drawable.bottom_btn_left)
-            binding.btnCancel.backgroundTintList =
-                ContextCompat.getColorStateList(
-                    this@ProfessionalBookingActivity,
-                    R.color.colorPrimaryDark
-                )
-            binding.btnBook.background =
-                ContextCompat.getDrawable(mContext, R.drawable.bottom_btn_right)
-            binding.btnBook.backgroundTintList =
-                ContextCompat.getColorStateList(
-                    this@ProfessionalBookingActivity,
-                    R.color.colorPrimary
-                )
-        }
+        
         binding.toolBar.btnBack.setOnClickListener(View.OnClickListener { onBackPressed() })
         binding.txtCategory.text = "$categoryName - $subCategoryName"
-        serviceList = ArrayList()
-
-        setLocationView()
+        
         serviceList = try {
             if (BookingServices.getBookingServices() != null) {
                 BookingServices.getBookingServices()!!
@@ -211,105 +156,83 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
         } catch (e: Exception) {
             ArrayList()
         }
-//        serviceList = intent.getSerializableExtra(Constants.TAG_DATA) as MutableList<ServiceResponse.Service>
         BookingServices.setBookingServices(null)
 
-        servicesAdapter =
-            BookingServicesAdapter(this, serviceList, this, "")
-        binding.rvServices.addItemDecoration(
-            EqualSpacingItemDecoration(
-                MetricsUtils.dpToPx(this, 20F).toInt(),
-                EqualSpacingItemDecoration.VERTICAL
-            )
-        )
+        servicesAdapter = BookingServicesAdapter(this, serviceList, this, "")
         binding.rvServices.adapter = servicesAdapter
-        servicesAdapter?.notifyDataSetChanged()
+        
+        if (taskerId != null) {
+            binding.timeSlotsLay.visibility = View.VISIBLE
+            loadAvailableSlots()
+        } else {
+            binding.timeSlotsLay.visibility = View.GONE
+        }
+        
         setPriceUI()
     }
 
-    private fun setLocationView() {
-        when (locationType) {
-            LocationType.Remote -> {
-                binding.locationLay.visibility = View.GONE
-                binding.destLocationLay.visibility = View.GONE
+    private fun loadAvailableSlots() {
+        val tasker = taskerId ?: return
+        val date = selectedDate ?: return
+        
+        ApiClient.createWebService(WebApiInterface::class.java)
+            .getAvailableSlots(tasker, date, date)
+            .enqueue(object : Callback<AvailableSlotsResponse> {
+                override fun onResponse(call: Call<AvailableSlotsResponse>, response: Response<AvailableSlotsResponse>) {
+                    if (response.isSuccessful && response.body() != null) {
+                        renderSlots(response.body()!!.slots)
+                    }
+                }
+                override fun onFailure(call: Call<AvailableSlotsResponse>, t: Throwable) {
+                    AppUtils.makeToast(getString(R.string.something_went_wrong))
+                }
+            })
+    }
+
+    private fun renderSlots(apiSlots: List<TimeSlot>) {
+        val displaySlots = mutableListOf<EditAvailabilityActivity.TimeSlot>()
+        // Generate potential slots from 8:00 to 20:00 (30 min intervals)
+        for (h in 8..20) {
+            for (m in listOf(0, 30)) {
+                val timeStr = String.format(Locale.US, "%02d:%02d", h, m)
+                val isAvailable = apiSlots.any { it.localStartTime == timeStr }
+                displaySlots.add(EditAvailabilityActivity.TimeSlot(timeStr, isAvailable, !isAvailable))
             }
-            LocationType.Transport -> {
-                binding.locationLay.visibility = View.VISIBLE
-                binding.destLocationLay.visibility = View.VISIBLE
-                binding.labelLocation.text = getString(R.string.pickup)
-                binding.labelDestLocation.text = getString(R.string.drop)
-                if (location != null) binding.txtLocation.text = location
-                if (destLocation != null) binding.txtDestLocation.text = destLocation
+        }
+        
+        slotsAdapter = SlotsAdapter(displaySlots) { slot ->
+            // Selection logic: Update UI with selected slot
+            binding.toolBar.txtTitle.text = getString(R.string.booking) + " at " + slot.time
+        }
+        binding.rvTimeSlots.adapter = slotsAdapter
+    }
+
+    inner class SlotsAdapter(
+        private val list: List<EditAvailabilityActivity.TimeSlot>,
+        private val onClick: (EditAvailabilityActivity.TimeSlot) -> Unit
+    ) : RecyclerView.Adapter<SlotsAdapter.ViewHolder>() {
+
+        inner class ViewHolder(val itemBinding: ItemAvailabilitySlotBinding) :
+            RecyclerView.ViewHolder(itemBinding.root)
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            return ViewHolder(ItemAvailabilitySlotBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        }
+
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            val item = list[position]
+            holder.itemBinding.txtTime.text = item.time
+            if (item.isEnabled) {
+                holder.itemBinding.txtTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorBlack))
+                holder.itemBinding.root.setCardBackgroundColor(ContextCompat.getColor(mContext, R.color.colorWhite))
+            } else {
+                holder.itemBinding.txtTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorSecondaryText))
+                holder.itemBinding.root.setCardBackgroundColor(ContextCompat.getColor(mContext, R.color.colorGray))
             }
-            else -> { // SealedClass.LocationType.Home
-                binding.locationLay.visibility = View.VISIBLE
-                if (location != null) binding.txtLocation.text = location
-                binding.destLocationLay.visibility = View.GONE
-            }
+            holder.itemBinding.root.setOnClickListener { if (item.isEnabled) onClick(item) }
         }
-    }
 
-    private fun setPriceUI() {
-        commissionTotal = serviceTotal * (com.app.lexone.api.AdminData.siteCommission / 100.toDouble())
-        taxTotal = serviceTotal * (com.app.lexone.api.AdminData.siteTax / 100.toDouble())
-        finalTotal = serviceTotal + commissionTotal + taxTotal
-        Log.e("beforeCheck","-after "+finalTotal+" tax "+taxTotal);
-        binding.txtBookingPrice.text =
-            com.app.lexone.api.AdminData.currencySymbol + " " + AppUtils.getNumberFormat()?.format(serviceTotal+taxTotal)
-        binding.txtCommission.text =
-            com.app.lexone.api.AdminData.currencySymbol + " " + AppUtils.getNumberFormat()?.format(commissionTotal)
-        binding.txtTax.text =
-            com.app.lexone.api.AdminData.currencySymbol + " " + AppUtils.getNumberFormat()?.format(taxTotal)
-        binding.txtTotalAmount.text =
-            com.app.lexone.api.AdminData.currencySymbol + " " + AppUtils.getNumberFormat()?.format(finalTotal)
-    }
-
-    override fun onNetworkStateChanged(isConnected: Boolean) {
-        AppUtils.showNoInternetSnack(this, binding.parentLay, isConnected)
-    }
-
-    fun onDateClicked(view: View) {
-//        showCalendar()
-        showDatePicker()
-    }
-
-    private fun getClearedUtc(): Calendar {
-        val utc: Calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
-        utc.clear()
-        return utc
-    }
-
-    private fun showCalendar() {
-        //Date Picker
-        val builder = MaterialDatePicker.Builder.datePicker()
-        val constraints = CalendarConstraints.Builder()
-        constraints.setStart(today)
-        val listValidators = java.util.ArrayList<CalendarConstraints.DateValidator>()
-        val dateValidatorMin: CalendarConstraints.DateValidator =
-            DateValidatorPointForward.from(today)
-        val dateValidatorMax: CalendarConstraints.DateValidator =
-            DateValidatorPointBackward.before(maxDate)
-        listValidators.add(MyDateValidator(today))
-        listValidators.add(dateValidatorMin)
-        listValidators.add(dateValidatorMax)
-        val validators = CompositeDateValidator.allOf(listValidators)
-        constraints.setValidator(validators)
-        builder.setCalendarConstraints(constraints.build())
-        builder.setSelection(selectedDateInMillis)
-        val picker = builder.build()
-        picker.show(supportFragmentManager, picker.toString())
-        picker.addOnCancelListener {
-
-        }
-        picker.addOnNegativeButtonClickListener {
-
-        }
-        picker.addOnPositiveButtonClickListener {
-            selectedDate = DateUtils.getInUTCFormat(it)
-            selectedDateInMillis = it
-            binding.txtDate.error = null
-            binding.txtDate.text = DateUtils.getDateInUIFormat(it)
-        }
+        override fun getItemCount(): Int = list.size
     }
 
     private fun showDatePicker() {
@@ -323,34 +246,21 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
 
         val dpd = DatePickerDialog(
             mContext,
-            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+            DatePickerDialog.OnDateSetListener { _, y, m, d ->
                 binding.txtDate.error = null
-                val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
-                calendar.set(year, monthOfYear, dayOfMonth, 0, 0, 0)
-                selectedDateInMillis = calendar.timeInMillis
+                val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+                cal.set(y, m, d, 0, 0, 0)
+                selectedDateInMillis = cal.timeInMillis
                 selectedDate = DateUtils.getInUTCFormat(selectedDateInMillis)
                 binding.txtDate.text = DateUtils.getDateInUIFormat(selectedDate.toString())
-//                Timber.tag(TAG).d("showDatePicker: %s", selectedDate)
+                if (taskerId != null) loadAvailableSlots()
             },
             year,
             month,
             day
         )
-
-        dpd.setOnDismissListener {
-            dpd.datePicker.resources.configuration.setLocale(
-                Locale(
-                    AppPref.getString(
-                        Constants.TAG_LANGUAGE_CODE,
-                        Constants.DEFAULT_LANGUAGE_CODE
-                    ).toString()
-                )
-            )
-        }
-
         dpd.datePicker.minDate = today
         dpd.datePicker.maxDate = maxDate
-        dpd.datePicker.resources.configuration.setLocale(Locale.US)
         dpd.show()
     }
 
@@ -559,12 +469,6 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
 
                 }
             }
-            /*var tempList: MutableList<ServiceResponse.Service> = ArrayList()
-            for (service in serviceList) {
-                service.serviceTotalPrice =
-                    (decimalFormat.format(service.servicePrice.toDouble() * service.quantity.toDouble())).toString()
-                tempList.add(service)
-            }*/
 
             val gson = Gson()
             val element =
@@ -588,7 +492,20 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
                             hideLoading()
                             if (response.body()?.availability.toString() == "true") {
                                 val bookingId = response.body()?.bookingId
+                                
+                                // LexOne: Skip payment screen for end users in the new subscription model.
+                                // The backend will handle the booking as confirmed immediately.
                                 val intent = Intent(
+                                    this@ProfessionalBookingActivity,
+                                    com.app.lexone.ui.booking.BookingDetailsActivity::class.java
+                                )
+                                intent.putExtra(Constants.TAG_FROM, Constants.TAG_HOME)
+                                intent.putExtra(Constants.TAG_BOOKING_ID, bookingId)
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                                startActivity(intent)
+                                finish()
+                                
+                                /*val intent = Intent(
                                     this@ProfessionalBookingActivity,
                                     AddCardAct::class.java
                                 )
@@ -603,7 +520,7 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
                                     AppUtils.getNumberFormat()?.format(finalTotal)
                                 )
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-                                startActivity(intent)
+                                startActivity(intent)*/
                             } else {
                                 AppUtils.makeToast(
                                     response.body()?.message.toString()
@@ -645,6 +562,29 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
         } else {
             onNetworkStateChanged(false)
         }
+    }
+
+    private fun setPriceUI() {
+        commissionTotal = serviceTotal * (com.app.lexone.api.AdminData.siteCommission / 100.toDouble())
+        taxTotal = serviceTotal * (com.app.lexone.api.AdminData.siteTax / 100.toDouble())
+        finalTotal = serviceTotal + commissionTotal + taxTotal
+        Log.e("beforeCheck","-after "+finalTotal+" tax "+taxTotal)
+        binding.txtBookingPrice.text =
+            com.app.lexone.api.AdminData.currencySymbol + " " + AppUtils.getNumberFormat()?.format(serviceTotal+taxTotal)
+        binding.txtCommission.text =
+            com.app.lexone.api.AdminData.currencySymbol + " " + AppUtils.getNumberFormat()?.format(commissionTotal)
+        binding.txtTax.text =
+            com.app.lexone.api.AdminData.currencySymbol + " " + AppUtils.getNumberFormat()?.format(taxTotal)
+        binding.txtTotalAmount.text =
+            com.app.lexone.api.AdminData.currencySymbol + " " + AppUtils.getNumberFormat()?.format(finalTotal)
+    }
+
+    override fun onNetworkStateChanged(isConnected: Boolean) {
+        AppUtils.showNoInternetSnack(this, binding.parentLay, isConnected)
+    }
+
+    fun onDateClicked(view: View) {
+        showDatePicker()
     }
 
     private fun showMobileAlertDialog(title: String, message: String) {

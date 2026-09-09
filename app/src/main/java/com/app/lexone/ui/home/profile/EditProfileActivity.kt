@@ -38,6 +38,8 @@ import com.app.lexone.R
 import com.app.lexone.api.ApiConstants
 import com.app.lexone.api.ApiInterface
 import com.app.lexone.app.BaseActivity
+import com.app.lexone.api.ApiClient
+import com.app.lexone.api.WebApiInterface
 import com.app.lexone.databinding.ActivityEditProfileBinding
 import com.app.lexone.databinding.BottomDialogLogoutBinding
 import com.app.lexone.external.imageutils.ImagePicker
@@ -226,15 +228,13 @@ class EditProfileActivity : BaseActivity(), View.OnClickListener {
             binding.iconEdit.translationX = 8F
         }
         binding.toolBar.txtTitle.text = getString(R.string.edit_profile)
-        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
-                .equals(Constants.TAG_USER)
-        ) {
+        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "") == Constants.TAG_USER) {
             binding.bioLay.visibility = View.GONE
             binding.locationLay.visibility = View.GONE
         } else {
             binding.bioLay.visibility = View.VISIBLE
             binding.locationLay.visibility = View.VISIBLE
-            if (com.app.lexone.api.AdminData.LIVE_TRACKING) {
+            if (PrefUtils.getString(Constants.TAG_USER_TYPE, "") == Constants.TAG_TASKER && com.app.lexone.api.AdminData.LIVE_TRACKING) {
                 binding.locationLay.isEnabled = false
             }
         }
@@ -446,9 +446,7 @@ class EditProfileActivity : BaseActivity(), View.OnClickListener {
             binding.edtMobile.text = Editable.Factory.getInstance()
                 .newEditable(AppUtils.getFormattedPhoneNumber(GetSet.getMobile()))
         binding.edtLocation.text = Editable.Factory.getInstance().newEditable(GetSet.getLocation())
-        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
-                .equals(Constants.TAG_TASKER)
-        ) {
+        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "") != Constants.TAG_USER) {
             binding.edtBio.text = if (GetSet.getAbout().isNullOrEmpty())
                 Editable.Factory.getInstance().newEditable("")
             else Editable.Factory.getInstance().newEditable(GetSet.getAbout())
@@ -958,23 +956,24 @@ class EditProfileActivity : BaseActivity(), View.OnClickListener {
             requestMap[Constants.TAG_NAME] = binding.edtName.text.toString()
             requestMap[Constants.TAG_MOBILE] =
                 AppUtils.getApiPhoneNumber(binding.edtMobile.text.toString())
-            if (!TextUtils.isEmpty(binding.edtLocation.text)) {
-                requestMap[Constants.TAG_LOCATION] = binding.edtLocation.text.toString()
-            }
+            
             if (com.app.lexone.api.AdminData.LIVE_TRACKING) {
+                if (!TextUtils.isEmpty(binding.edtLocation.text)) {
+                    requestMap[Constants.TAG_LOCATION] = binding.edtLocation.text.toString()
+                }
                 requestMap[Constants.TAG_LAT] = lat.toString()
                 requestMap[Constants.TAG_LON] = lng.toString()
             }
+
             if (!TextUtils.isEmpty(binding.edtBio.text)) {
                 requestMap[Constants.TAG_ABOUT] = binding.edtBio.text.toString()
             }
             Timber.tag(TAG).d("saveProfile: %s", Gson().toJson(requestMap))
-            val call: Call<ProfileResponse> = if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
-                    .equals(Constants.TAG_USER)
-            ) {
-                apiInterface.userProfile(requestMap)
-            } else {
-                apiInterface.getTaskerProfile(requestMap)
+            
+            val call: Call<ProfileResponse> = when (PrefUtils.getString(Constants.TAG_USER_TYPE, "")) {
+                Constants.TAG_USER -> apiInterface.userProfile(requestMap)
+                Constants.TAG_DESPACHO -> ApiClient.createWebService(WebApiInterface::class.java).updateDespachoProfile(requestMap)
+                else -> apiInterface.getTaskerProfile(requestMap)
             }
 
             call.enqueue(object : Callback<ProfileResponse> {

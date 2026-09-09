@@ -21,5 +21,5 @@ object AdminData {
     var minimumPaymentPrice: Float = 0F
     var inviteLink: String? = null
     var maxRideDistance: Double = 5.0
-    var LIVE_TRACKING = true
+    var LIVE_TRACKING = false
 }

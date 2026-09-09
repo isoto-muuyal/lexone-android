@@ -93,7 +93,8 @@ class AddCardActivity : BaseActivity() {
     }
 
     private fun onRetrievedKey(stripePublishableKey: String) {
-        // Configure the SDK with your Stripe publishable key so that it can make requests to the Stripe API
+        // LexOne: Stripe is disabled for now.
+        /*// Configure the SDK with your Stripe publishable key so that it can make requests to the Stripe API
         val applicationContext = mContext.applicationContext
         uiCustomization = Stripe3ds2UiCustomization.Builder()
             .setLabelCustomization(
@@ -116,7 +117,9 @@ class AddCardActivity : BaseActivity() {
         stripe = Stripe(
             applicationContext,
             PaymentConfiguration.getInstance(applicationContext).publishableKey
-        )
+        )*/
+        AppUtils.makeToast("Stripe disabled. Using PayPal instead.")
+        finish()
     }
 
     override fun onNetworkStateChanged(isConnected: Boolean) {

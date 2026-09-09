@@ -49,25 +49,26 @@ class StripeKeyActivity : BaseActivity() {
         } else {
             binding.toolBar.btnBack.rotation = 0F
         }
-        binding.toolBar.txtTitle.text = getString(R.string.payment_settings)
+        binding.toolBar.txtTitle.text = getString(R.string.paypal_settings)
         binding.toolBar.txtTitle.visibility = View.VISIBLE
         binding.toolBar.btnBack.setOnClickListener(
             View.OnClickListener {
                 onBackPressed()
             }
         )
+        // LexOne: Use PayPal email for now. Stripe keys are pre-filled but hidden in layout.
+        binding.edtPayPalEmail.text = Editable.Factory.getInstance().newEditable(GetSet.getEmail())
         binding.edtPublicKey.text = Editable.Factory.getInstance().newEditable(GetSet.getStripePublicKey())
         binding.edtPrivateKey.text = Editable.Factory.getInstance().newEditable(GetSet.getStripePrivateKey())
     }
 
     fun onSaveClicked(view: View) {
         when {
-            TextUtils.isEmpty(binding.edtPublicKey.text) -> {
-                binding.edtPublicKey.error = getString(R.string.enter_public_key)
+            TextUtils.isEmpty(binding.edtPayPalEmail.text) -> {
+                binding.edtPayPalEmail.error = getString(R.string.enter_paypal_email)
             }
-            TextUtils.isEmpty(binding.edtPrivateKey.text) -> {
-                binding.edtPrivateKey.error =
-                    getString(R.string.enter_private_key)
+            !AppUtils.isValidEmail(binding.edtPayPalEmail.text.toString()) -> {
+                binding.edtPayPalEmail.error = getString(R.string.enter_valid_email)
             }
             else -> {
                 saveProfile()

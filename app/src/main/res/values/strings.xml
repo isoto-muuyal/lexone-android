@@ -9,10 +9,9 @@
     <string name="fb_login_protocol_scheme" translatable="false">fb378524860212015</string>
     <string name="facebook_client_token" translatable="false">f7f8d61f45c15819c09556ae1ce61a3a</string>-->
 
-    <string name="default_notification_channel_id" translatable="false">tudoayuda_notification_channel_id</string>
-    <string name="file_provider" translatable="false">com.app.tudoayuda.provider</string>
+    <string name="default_notification_channel_id" translatable="false">lexone_notification_channel_id</string>
     <string name="layout_direction">0</string>
-    <string name="notification_channel_id" translatable="false">tudoayuda_notification_channel</string>
+    <string name="notification_channel_id" translatable="false">lexone_notification_channel</string>
 
     <string name="ad_mob_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
 <!--    <string name="banner_ad_id" translatable="false">ca-app-pub-3940256099942544/6300978111</string>-->
@@ -305,6 +304,11 @@
     <string name="payment_settings">Payment settings</string>
     <string name="add_your_payment_settings">Add your payment settings</string>
     <string name="modify_your_payment_settings">Modify your payment settings</string>
+    <string name="paypal_email">PayPal Email</string>
+    <string name="enter_paypal_email">Enter your PayPal email address</string>
+    <string name="paypal_settings">PayPal Settings</string>
+    <string name="modify_your_paypal_settings">Modify your PayPal settings</string>
+    <string name="pay_with_paypal">Pay with PayPal</string>
     <string name="stripe_public_key">Stripe public key</string>
     <string name="stripe_private_key">Stripe private key</string>
     <string name="enter_public_key">Enter public key</string>
@@ -503,4 +507,10 @@
     <string name="already_have_account">Already have an account?</string>
     <string name="lexone">LEXONE</string>
     <string name="pin">PIN</string>
+    <string name="mobile_number_already_used">Mobile number already used</string>
+    <string name="email_already_used">Email already used</string>
+    <string name="enter_task_name">Enter matter name</string>
+    <string name="quoted_price_for_service">quoted price for your consultation</string>
+    <string name="quoted_price_for_service1">quoted price %s for your consultation</string>
+    <string name="maintenance_message">We\'re sorry, LexOne is under maintenance to help you better, try again later.</string>
 </resources>

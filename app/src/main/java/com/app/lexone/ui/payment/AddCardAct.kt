@@ -88,15 +88,18 @@ class AddCardAct  : AppCompatActivity() {
 
     private fun initStripe(){
         dialogLoading = DialogLoadingProgress()
-
-        PaymentConfiguration.init(this, stripePublishableKey)
+        
+        // LexOne: Stripe is disabled for now.
+        /*PaymentConfiguration.init(this, stripePublishableKey)
 
         paymentSheet =
             PaymentSheet(this) { result: PaymentSheetResult -> onPaymentSheetResult(result) }
 
         roundOfAmount()
 
-        fetchInitData()
+        fetchInitData()*/
+        AppUtils.makeToast("Stripe disabled. Using PayPal instead.")
+        finish()
     }
 
     private fun roundOfAmount(){

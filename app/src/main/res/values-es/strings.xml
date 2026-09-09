@@ -9,10 +9,10 @@
     <string name="fb_login_protocol_scheme" translatable="false">fb378524860212015</string>
     <string name="facebook_client_token" translatable="false">f7f8d61f45c15819c09556ae1ce61a3a</string>-->
 
-    <string name="default_notification_channel_id" translatable="false">idemand_notification_channel_id</string>
+    <string name="default_notification_channel_id" translatable="false">lexone_notification_channel_id</string>
 
     <string name="layout_direction">0</string>
-    <string name="notification_channel_id" translatable="false">idemand_notification_channel</string>
+    <string name="notification_channel_id" translatable="false">lexone_notification_channel</string>
 
     <string name="ad_mob_id" translatable="false">ca-app-pub-3367306019940956~7265794031</string>
     <string name="banner_ad_id" translatable="false">ca-app-pub-3367306019940956/9204727514</string>
@@ -508,4 +508,10 @@
     <string name="already_have_account">¿Ya tienes una cuenta?</string>
     <string name="lexone">LEXONE</string>
     <string name="pin">PIN</string>
+    <string name="maintenance_message">Lo sentimos, LexOne está en mantenimiento para ayudarte mejor, inténtalo de nuevo más tarde.</string>
+    <string name="paypal_email">Correo de PayPal</string>
+    <string name="enter_paypal_email">Introduce tu correo de PayPal</string>
+    <string name="paypal_settings">Ajustes de PayPal</string>
+    <string name="modify_your_paypal_settings">Modifica tus ajustes de PayPal</string>
+    <string name="pay_with_paypal">Pagar con PayPal</string>
 </resources>

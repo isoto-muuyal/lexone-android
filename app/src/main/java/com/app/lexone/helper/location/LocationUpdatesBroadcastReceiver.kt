@@ -85,7 +85,7 @@ class LocationUpdatesBroadcastReceiver : BroadcastReceiver() {
         val TAG = LocationUpdatesBroadcastReceiver::class.java.simpleName
 
         const val ACTION_PROCESS_UPDATES =
-            "com.app.tudoayuda.helper.location.action." +
+            "com.app.lexone.helper.location.action." +
                     "PROCESS_UPDATES"
     }
 }

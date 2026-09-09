@@ -126,13 +126,10 @@ class HomeFragment : Fragment(),
         }
         )
         binding.nullLay.txtNull.text = getString(R.string.no_data_found)
-        binding.appBar.btnSearch.setOnClickListener(View.OnClickListener {
-            val intent: Intent = Intent(activity, SearchActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            intent.putExtra(Constants.TAG_FROM, Constants.TAG_CATEGORY)
-            intent.putExtra(Constants.TAG_TYPE, Constants.TAG_VIEW)
-            startActivity(intent)
-        })
+        
+        binding.appBar.searchBar.setOnClickListener {
+            activity.setFindLawyerFragment()
+        }
 
         binding.appBar.btnNotification.setOnClickListener(View.OnClickListener {
             val intent = Intent(activity, NotificationActivity::class.java)

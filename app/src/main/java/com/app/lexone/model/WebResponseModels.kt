@@ -70,7 +70,9 @@ data class Case(
     @SerializedName("created_date") val createdDate: String,
     @SerializedName("documents") val documents: List<CaseDocument>,
     @SerializedName("tasker_id") val taskerId: String,
-    @SerializedName("assigned_tasker_ids") val assignedTaskerIds: List<String>? = null
+    @SerializedName("assigned_tasker_ids") val assignedTaskerIds: List<String>? = null,
+    @SerializedName("settlement_notes") val settlementNotes: String? = null,
+    @SerializedName("closed_at") val closedAt: String? = null
 )
 
 data class CaseDocument(
@@ -87,6 +89,24 @@ data class CaseDetailResponse(
     @SerializedName("case") val case: Case
 )
 
+data class CaseActivitiesResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("activities") val activities: List<CaseActivity>
+)
+
+data class CaseActivityResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("activity") val activity: CaseActivity
+)
+
+data class CaseActivity(
+    @SerializedName("activity_id") val activityId: String,
+    @SerializedName("description") val description: String,
+    @SerializedName("date") val date: String,
+    @SerializedName("status") val status: String,
+    @SerializedName("created_at") val createdAt: String
+)
+
 data class ColleaguesResponse(
     @SerializedName("status_code") val statusCode: Int,
     @SerializedName("colleagues") val colleagues: List<Colleague>
@@ -101,6 +121,64 @@ data class ColleaguesResponse(
 data class UploadDocumentResponse(
     @SerializedName("status_code") val statusCode: Int,
     @SerializedName("document") val document: CaseDocument
+)
+
+data class PlanResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("plan") val plan: String,
+    @SerializedName("trial_ends_at") val trialEndsAt: String?,
+    @SerializedName("trial_days_remaining") val trialDaysRemaining: Int?,
+    @SerializedName("storage_used_mb") val storageUsedMb: Int,
+    @SerializedName("storage_limit_mb") val storageLimitMb: Int
+)
+
+data class SearchLawyersResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("lawyers") val lawyers: List<Lawyer>
+)
+
+data class Lawyer(
+    @SerializedName("user_id") val userId: String,
+    @SerializedName("name") val name: String,
+    @SerializedName("about") val about: String,
+    @SerializedName("rating") val rating: Double?,
+    @SerializedName("location") val location: String,
+    @SerializedName("user_image") val userImage: String?,
+    @SerializedName("plan") val plan: String
+)
+
+data class AvailableSlotsResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("timezone") val timezone: String,
+    @SerializedName("slots") val slots: List<TimeSlot>
+)
+
+data class TimeSlot(
+    @SerializedName("start_at") val startAt: String, // ISO date
+    @SerializedName("end_at") val endAt: String,
+    @SerializedName("local_date") val localDate: String,
+    @SerializedName("local_start_time") val localStartTime: String,
+    @SerializedName("local_end_time") val localEndTime: String,
+    @SerializedName("status") val status: String? = null // available, busy, unavailable
+)
+
+data class AvailabilityResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("availability") val availability: LawyerAvailability
+)
+
+data class LawyerAvailability(
+    @SerializedName("tasker_id") val taskerId: String,
+    @SerializedName("timezone") val timezone: String,
+    @SerializedName("slot_duration_minutes") val slotDuration: Int,
+    @SerializedName("weekly_windows") val weeklyWindows: List<AvailabilityWindow>
+)
+
+data class AvailabilityWindow(
+    @SerializedName("day_of_week") val dayOfWeek: Int, // 0 Sunday, 6 Saturday
+    @SerializedName("start_time") val startTime: String, // "HH:MM"
+    @SerializedName("end_time") val endTime: String,
+    @SerializedName("enabled") val enabled: Boolean
 )
 
 data class AppointmentsResponse(

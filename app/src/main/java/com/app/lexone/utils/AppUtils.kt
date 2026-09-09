@@ -21,6 +21,7 @@ import android.text.TextUtils
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
@@ -145,13 +146,16 @@ class AppUtils {
         fun showSoftKeyBoard(activity: Activity) {
             val imm: InputMethodManager =
                 activity.getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
-            //Find the currently focused view, so we can grab the correct window token from it.
             var view = activity.currentFocus
-            //If no view currently has focus, create a new one, just so we can grab a window token from it
             if (view == null) {
                 view = View(activity)
             }
-            imm.hideSoftInputFromWindow(view.windowToken, 0)
+            imm.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT)
+        }
+
+        fun showKeyboard(context: Context, view: View) {
+            val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT)
         }
 
         fun hideSoftKeyBoard(activity: Activity) {
@@ -423,6 +427,35 @@ class AppUtils {
         fun preventMultiClick(view: View) {
             view.isEnabled = false
             Handler().postDelayed(Runnable { view.isEnabled = true }, 500)
+        }
+
+        fun showMaintenanceDialog(activity: Activity) {
+            if (activity.isFinishing || activity.isDestroyed) return
+            
+            val display: android.view.Display = activity.windowManager.defaultDisplay
+            val dialog = Dialog(activity)
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog.window!!.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+            dialog.setContentView(R.layout.default_popup)
+            dialog.window!!.setLayout(display.width * 90 / 100, ViewGroup.LayoutParams.WRAP_CONTENT)
+            dialog.setCancelable(false)
+            
+            val title = dialog.findViewById<TextView>(R.id.title)
+            val yes = dialog.findViewById<TextView>(R.id.yes)
+            val no = dialog.findViewById<TextView>(R.id.no)
+            
+            title.text = activity.getString(R.string.maintenance_message)
+            no.text = activity.getString(R.string.ok)
+            yes.visibility = View.GONE
+            
+            no.setOnClickListener { 
+                dialog.dismiss()
+                activity.finishAffinity()
+            }
+            
+            if (!dialog.isShowing) {
+                dialog.show()
+            }
         }
 
         fun getFormattedPhoneNumber(phoneNumber: String): String {

@@ -22,7 +22,7 @@ ext {
     // gradlew clean build generateRelease
 }
 android {
-    //namespace 'com.app.tudoayuda'
+    //namespace 'com.app.lexone.cropper'
     namespace 'com.theartofdev.edmodo.cropper'
     compileSdk 35
     // or the SDK version you need

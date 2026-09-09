@@ -422,7 +422,7 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
 
 //    fun onDestLocationClicked() {
 //        locationFrom = Constants.TAG_DESTINATION
-//        if (com.app.tudoayuda.api.AdminData.LIVE_TRACKING) {
+//        if (com.app.lexone.api.AdminData.LIVE_TRACKING) {
 //            val intent: Intent = Intent(mContext, MapsActivity::class.java)
 //            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
 //            intent.putExtra(Constants.TAG_FROM, Constants.TAG_NEED)
@@ -524,7 +524,7 @@ class PostNeedActivity : BaseActivity(), View.OnClickListener {
 ////                                AppUtils.makeToast(getString(R.string.pickup_drop_cant_be_same))
 ////                                false
 ////                            }
-////                            !distance.isNullOrEmpty() && (distance.toDouble() / 1000) > com.app.tudoayuda.api.AdminData.maxRideDistance -> {
+////                            !distance.isNullOrEmpty() && (distance.toDouble() / 1000) > com.app.lexone.api.AdminData.maxRideDistance -> {
 ////                                AppUtils.makeToast(mContext.getString(R.string.service_distance_exceeded))
 ////                                false
 ////                            }

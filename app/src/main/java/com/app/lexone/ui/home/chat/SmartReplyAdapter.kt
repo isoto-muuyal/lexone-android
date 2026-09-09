@@ -1,13 +1,13 @@
 /*
-package com.app.freelancerme.ui.home.chat
+package com.app.lexone.ui.home.chat
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.google.mlkit.nl.smartreply.SmartReplySuggestion
-import com.app.freelancerme.R
-import com.app.freelancerme.databinding.ItemSmartReplyBinding
+import com.app.lexone.R
+import com.app.lexone.databinding.ItemSmartReplyBinding
 import java.util.*
 
 class SmartReplyAdapter(private val mListener: ClickListener) :

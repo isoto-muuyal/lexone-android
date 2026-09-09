@@ -58,6 +58,7 @@ data class ProfileResponse(
     var newAccount: Boolean,
     @SerializedName("stripe_url")
     var stripeUrl: String?,
-
+    @SerializedName("plan")
+    var plan: String?,
 ) {
 }

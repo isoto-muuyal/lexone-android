@@ -1,0 +1,20 @@
+default_platform(:android)
+
+platform :android do
+  desc "Deploy a new version to the Google Play Store"
+  lane :deploy do
+    # Create the service account file from the environment variable if it doesn't exist
+    if ENV['SERVICE_ACCOUNT_JSON']
+      File.open("../lexone-service-account.json", "w") do |f|
+        f.write(ENV['SERVICE_ACCOUNT_JSON'])
+      end
+    end
+
+    gradle(task: "bundle", build_type: "Release")
+
+    upload_to_play_store(
+      track: 'internal',
+      json_key: 'lexone-service-account.json'
+    )
+  end
+end

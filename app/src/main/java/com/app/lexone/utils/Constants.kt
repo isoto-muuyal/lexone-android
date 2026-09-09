@@ -4,7 +4,7 @@ class Constants {
     companion object {
         val TAG = Constants::class.java.simpleName
 
-//      private const val LIVE_URL = "https://tudoayuda.com"
+//      private const val LIVE_URL = "https://lex-one.online"
       private const val LIVE_URL = "https://api.lex-one.online"
         private const val LIVE_URL_IMAGE = "/api/v1/"
         private const val LIVE_URL_STRIPE = "https://api.lex-one.online"
@@ -62,6 +62,7 @@ class Constants {
         const val TAG_PROFILE = "profile"
         const val TAG_PROFILE_VERIFIED = "profile_verified"
         const val TAG_PAYMENT_VERIFIED = "payment_verified"
+        const val TAG_PLAN = "plan"
         const val TAG_STRIPE_URL = "stripe_url"
         const val TAG_PASSWORDLESS_LOGIN = "passwordless_login"
         const val TAG_WORK_MODE = "work_mode"

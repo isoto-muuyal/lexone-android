@@ -7,6 +7,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.app.lexone.R
+import androidx.appcompat.app.AlertDialog
+import com.app.lexone.databinding.DialogPinEntryBinding
 import com.app.lexone.api.ApiClient
 import com.app.lexone.api.WebApiInterface
 import com.app.lexone.app.BaseActivity
@@ -69,23 +71,65 @@ class OfficeStaffActivity : BaseActivity() {
         }
 
         binding.rvStaff.adapter = StaffAdapter(staffList) { member ->
-            if (member.isAssistant) {
-                // Assistant goes to home
-                val intent = Intent(this, HomeActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
-            } else {
-                // Show PIN prompt for lawyer login
-                showPinPrompt(member)
-            }
+            showPinDialog(member)
         }
     }
 
-    private fun showPinPrompt(member: StaffMember) {
-        // Simple mock PIN prompt logic for now
-        val pin = "1234" 
+    private fun showPinDialog(member: StaffMember) {
+        val dialogBinding = DialogPinEntryBinding.inflate(layoutInflater)
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogBinding.root)
+            .create()
+
+        dialogBinding.txtSubtitle.text = "Signing in as ${member.name}"
+
+        dialogBinding.btnSubmit.setOnClickListener {
+            val pin = dialogBinding.edtPin.text.toString()
+            if (pin.length != 4) return@setOnClickListener
+
+            if (member.isAssistant) {
+                callAssistantSignIn(pin, dialog)
+            } else {
+                callLawyerSignIn(member.id, pin, dialog)
+            }
+        }
+        dialog.show()
+    }
+
+    private fun callAssistantSignIn(pin: String, dialog: AlertDialog) {
         val params = HashMap<String, String>()
-        params["tasker_id"] = member.id
+        params["pin"] = pin
+        
+        ApiClient.createWebService(WebApiInterface::class.java).despachoAssistantSignIn(params)
+            .enqueue(object : Callback<com.app.lexone.model.ProfileResponse> {
+                override fun onResponse(
+                    call: Call<com.app.lexone.model.ProfileResponse>,
+                    response: Response<com.app.lexone.model.ProfileResponse>
+                ) {
+                    if (response.isSuccessful && response.body()?.statusCode == 200) {
+                        dialog.dismiss()
+                        val profile = response.body()!!
+                        com.app.lexone.utils.PrefUtils.save(Constants.TAG_USER_ID, profile.userId)
+                        com.app.lexone.utils.PrefUtils.save(com.app.lexone.api.ApiConstants.TAG_AUTHORIZATION, profile.accessToken)
+                        com.app.lexone.utils.PrefUtils.save(Constants.TAG_USER_TYPE, Constants.TAG_DESPACHO)
+                        
+                        val intent = Intent(this@OfficeStaffActivity, HomeActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
+                        startActivity(intent)
+                        finish()
+                    } else {
+                        AppUtils.makeToast("Invalid PIN")
+                    }
+                }
+                override fun onFailure(call: Call<com.app.lexone.model.ProfileResponse>, t: Throwable) {
+                    AppUtils.makeToast("Assistant signin failed")
+                }
+            })
+    }
+
+    private fun callLawyerSignIn(taskerId: String, pin: String, dialog: AlertDialog) {
+        val params = HashMap<String, String>()
+        params["tasker_id"] = taskerId
         params["pin"] = pin
         
         ApiClient.createWebService(WebApiInterface::class.java).despachoLawyerSignIn(params)
@@ -95,6 +139,7 @@ class OfficeStaffActivity : BaseActivity() {
                     response: Response<com.app.lexone.model.ProfileResponse>
                 ) {
                     if (response.isSuccessful && response.body()?.statusCode == 200) {
+                        dialog.dismiss()
                         val profile = response.body()!!
                         com.app.lexone.utils.PrefUtils.save(Constants.TAG_USER_ID, profile.userId)
                         com.app.lexone.utils.PrefUtils.save(com.app.lexone.api.ApiConstants.TAG_AUTHORIZATION, profile.accessToken)
@@ -104,6 +149,8 @@ class OfficeStaffActivity : BaseActivity() {
                         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
                         startActivity(intent)
                         finish()
+                    } else {
+                        AppUtils.makeToast("Invalid PIN")
                     }
                 }
 
@@ -112,8 +159,7 @@ class OfficeStaffActivity : BaseActivity() {
                 }
             })
     }
-
-    override fun onNetworkStateChanged(isConnected: Boolean) {}
+  override fun onNetworkStateChanged(isConnected: Boolean) {}
 
     inner class StaffAdapter(
         private val list: List<StaffMember>,

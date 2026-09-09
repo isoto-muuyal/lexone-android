@@ -541,7 +541,8 @@ class ChatAdapter internal constructor(
             binding.txtPrice.text = com.app.lexone.api.AdminData.currencySymbol + item.message.quotePrice
             binding.txtTime.text = DateUtils.getChatTime(item.date, activity)
 
-            binding.btnPay.isEnabled = true
+            binding.btnPay.visibility = View.GONE
+            /*binding.btnPay.isEnabled = true
             if (getBookingDetails().optString(Constants.TAG_STATUS) == BookingStatus.TAG_PAID ||
                 getBookingDetails().optString(Constants.TAG_STATUS) == BookingStatus.TAG_COMPLETED ||
                 getBookingDetails().optString(Constants.TAG_STATUS) == BookingStatus.TAG_STARTED
@@ -557,7 +558,7 @@ class ChatAdapter internal constructor(
                 } else {
                     binding.btnPay.visibility = View.GONE
                 }
-            }
+            }*/
 
             binding.btnPay.setOnClickListener(View.OnClickListener {
                 itemListener.onItemClicked(item, Constants.TAG_PAYMENT, adapterPosition)

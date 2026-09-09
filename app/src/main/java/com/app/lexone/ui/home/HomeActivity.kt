@@ -44,6 +44,7 @@ import com.app.lexone.ui.home.chat.ChatFragment
 import com.app.lexone.ui.home.profile.ProfileFragment
 import com.app.lexone.ui.home.tasker.BrowseTaskFragment
 import com.app.lexone.ui.home.tasker.DashboardFragment
+import com.app.lexone.ui.home.tasker.DespachoDashboardFragment
 import com.app.lexone.ui.home.user.FindLawyerFragment
 import com.app.lexone.ui.home.user.HomeFragment
 import com.app.lexone.ui.location.LocationHelper
@@ -262,19 +263,26 @@ class HomeActivity : BaseActivity() {
     }
 
     private fun setHomeFragment() {
-        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
-                .equals(Constants.TAG_USER)
-        ) {
-            changeFragment(
-                HomeFragment(),
-                HomeFragment::class.java.simpleName
-            )
-        } else {
-            changeFragment(
-                DashboardFragment(),
-                DashboardFragment::class.java.simpleName
-            )
-            EventBus.getDefault().post(ProfileVerifiedEvent(GetSet.getProfileVerified()))
+        when (PrefUtils.getString(Constants.TAG_USER_TYPE, "")) {
+            Constants.TAG_USER -> {
+                changeFragment(
+                    HomeFragment(),
+                    HomeFragment::class.java.simpleName
+                )
+            }
+            Constants.TAG_DESPACHO -> {
+                changeFragment(
+                    DespachoDashboardFragment(),
+                    DespachoDashboardFragment::class.java.simpleName
+                )
+            }
+            else -> {
+                changeFragment(
+                    DashboardFragment(),
+                    DashboardFragment::class.java.simpleName
+                )
+                EventBus.getDefault().post(ProfileVerifiedEvent(GetSet.getProfileVerified()))
+            }
         }
     }
 
@@ -469,12 +477,16 @@ class HomeActivity : BaseActivity() {
 
     override fun onStart() {
         super.onStart()
-        bindService()
+        if (com.app.lexone.api.AdminData.LIVE_TRACKING) {
+            bindService()
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        registerReceiver()
+        if (com.app.lexone.api.AdminData.LIVE_TRACKING) {
+            registerReceiver()
+        }
 
 
         if (checkOverLayPermission()) {
@@ -500,12 +512,16 @@ class HomeActivity : BaseActivity() {
     }
 
     override fun onPause() {
-        unregisterReceiver()
+        if (com.app.lexone.api.AdminData.LIVE_TRACKING) {
+            unregisterReceiver()
+        }
         super.onPause()
     }
 
     override fun onStop() {
-        unBindService()
+        if (com.app.lexone.api.AdminData.LIVE_TRACKING) {
+            unBindService()
+        }
         super.onStop()
     }
 
@@ -867,13 +883,13 @@ class HomeActivity : BaseActivity() {
                             GetSet.setProfileVerified(
                                 PrefUtils.getBoolean(Constants.TAG_PROFILE_VERIFIED, false)
                             )
-                            PrefUtils.save(
+                            /*PrefUtils.save(
                                 Constants.TAG_PAYMENT_VERIFIED,
                                 profileResponse.paymentVerified
                             )
                             GetSet.setPaymentVerified(
                                 PrefUtils.getBoolean(Constants.TAG_PAYMENT_VERIFIED, false)
-                            )
+                            )*/
                             PrefUtils.save(
                                 Constants.TAG_WORK_MODE,
                                 profileResponse.workMode
@@ -885,7 +901,12 @@ class HomeActivity : BaseActivity() {
                                 Constants.TAG_STRIPE_URL,
                                 profileResponse.stripeUrl.toString()
                             )
+                            PrefUtils.save(
+                                Constants.TAG_PLAN,
+                                profileResponse.plan ?: ""
+                            )
                             GetSet.setStripeUrl(profileResponse.stripeUrl.toString())
+                            GetSet.setPlan(profileResponse.plan ?: "")
                         }
                     } else if (profileResponse?.statusCode == ApiConstants.UNAUTHORIZED) {
                         AppUtils.makeToast(profileResponse.message)

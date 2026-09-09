@@ -134,9 +134,7 @@ class LoginActivity : BaseActivity() {
         initLoadingDialog()
 
         if (from == Constants.TAG_DESPACHO) {
-            binding.edtPassword.hint = getString(R.string.pin)
-            binding.edtPassword.inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD
-            binding.edtPassword.filters = arrayOf(InputFilter.LengthFilter(4))
+            binding.edtPassword.hint = getString(R.string.password)
             binding.txtForgotPassword.visibility = View.GONE
         }
 
@@ -274,7 +272,7 @@ class LoginActivity : BaseActivity() {
                 Constants.TAG_TASKER -> apiInterface.taskerSignIn(requestMap)
                 Constants.TAG_DESPACHO -> {
                     requestMap[Constants.TAG_EMAIL] = binding.edtEmail.text.toString()
-                    requestMap[Constants.TAG_PIN] = binding.edtPassword.text.toString()
+                    requestMap[Constants.TAG_PASSWORD] = binding.edtPassword.text.toString()
                     ApiClient.createWebService(WebApiInterface::class.java).despachoSignIn(requestMap)
                 }
                 else -> apiInterface.userSignIn(requestMap)
@@ -357,16 +355,21 @@ class LoginActivity : BaseActivity() {
                                         false
                                     )
                                 )
-                                PrefUtils.save(
+                                /*PrefUtils.save(
                                     Constants.TAG_PAYMENT_VERIFIED,
                                     profileResponse.paymentVerified
+                                )*/
+                                PrefUtils.save(
+                                    Constants.TAG_PLAN,
+                                    profileResponse.plan ?: ""
                                 )
-                                GetSet.setPaymentVerified(
+                                /*GetSet.setPaymentVerified(
                                     PrefUtils.getBoolean(
                                         Constants.TAG_PAYMENT_VERIFIED,
                                         false
                                     )
-                                )
+                                )*/
+                                GetSet.setPlan(profileResponse.plan ?: "")
                             }
 
                             GetSet.setUserId(
@@ -413,12 +416,19 @@ class LoginActivity : BaseActivity() {
                         } else {
                             AppUtils.makeToast(profileResponse?.message.toString())
                         }
+                    } else {
+                        if (response.code() == 502) {
+                            AppUtils.showMaintenanceDialog(this@LoginActivity)
+                        } else {
+                            AppUtils.makeToast(getString(R.string.something_went_wrong))
+                        }
                     }
                     hideLoading()
                 }
 
                 override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
                     hideLoading()
+                    AppUtils.showMaintenanceDialog(this@LoginActivity)
                 }
 
             })
@@ -512,15 +522,20 @@ class LoginActivity : BaseActivity() {
                         } else {
                             val msg: String = response.body()!!.message
                             Toast.makeText(applicationContext, msg, Toast.LENGTH_LONG).show()
-                            hideLoading()
                         }
                     } else {
-
+                        if (response.code() == 502) {
+                            AppUtils.showMaintenanceDialog(this@LoginActivity)
+                        } else {
+                            AppUtils.makeToast(getString(R.string.something_went_wrong))
+                        }
                     }
+                    hideLoading()
                 }
 
                 override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
                     hideLoading()
+                    AppUtils.showMaintenanceDialog(this@LoginActivity)
                 }
 
             })
@@ -752,16 +767,21 @@ class LoginActivity : BaseActivity() {
                                             false
                                         )
                                     )
-                                    PrefUtils.save(
+                                    /*PrefUtils.save(
                                         Constants.TAG_PAYMENT_VERIFIED,
                                         profileResponse.paymentVerified
+                                    )*/
+                                    PrefUtils.save(
+                                        Constants.TAG_PLAN,
+                                        profileResponse.plan ?: ""
                                     )
-                                    GetSet.setPaymentVerified(
+                                    /*GetSet.setPaymentVerified(
                                         PrefUtils.getBoolean(
                                             Constants.TAG_PAYMENT_VERIFIED,
                                             false
                                         )
-                                    )
+                                    )*/
+                                    GetSet.setPlan(profileResponse.plan ?: "")
                                 }
 
                                 GetSet.setUserId(
@@ -833,6 +853,12 @@ class LoginActivity : BaseActivity() {
                         } else {
                             AppUtils.makeToast(profileResponse?.message.toString())
                         }
+                    } else {
+                        if (response.code() == 502) {
+                            AppUtils.showMaintenanceDialog(this@LoginActivity)
+                        } else {
+                            AppUtils.makeToast(getString(R.string.something_went_wrong))
+                        }
                     }
                     hideLoading()
 
@@ -842,6 +868,7 @@ class LoginActivity : BaseActivity() {
                     call.cancel()
                     t.printStackTrace()
                     hideLoading()
+                    AppUtils.showMaintenanceDialog(this@LoginActivity)
                 }
 
             })

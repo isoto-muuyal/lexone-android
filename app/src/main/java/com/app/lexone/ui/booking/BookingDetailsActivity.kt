@@ -400,7 +400,8 @@ class BookingDetailsActivity : BaseActivity(), OnItemClicked {
         if (response != null) {
             when (response.bookingStatus) {
                 BookingStatus.TAG_REQUESTED -> {
-                    binding.txtBookingStatus.text = mContext.getString(R.string.payment_pending)
+                    // LexOne: Transition to 100% free model for end users.
+                    binding.txtBookingStatus.text = mContext.getString(R.string.requested)
                     binding.txtBookingStatus.setTextColor(
                         ContextCompat.getColor(
                             mContext,
@@ -413,7 +414,7 @@ class BookingDetailsActivity : BaseActivity(), OnItemClicked {
 
                     } else if (!from?.toString().equals(Constants.TAG_VIEW)) {
                         if (response.categoryType == Constants.TAG_PROFESSIONAL) {
-                            setOkayCancelButton(getString(R.string.cancel), getString(R.string.pay))
+                            setOkayCancelButton(getString(R.string.cancel), getString(R.string.chat))
                         } else if (response.categoryType == Constants.TAG_MARKETPLACE) {
                             setOkayCancelButton(
                                 getString(R.string.cancel),
@@ -434,13 +435,13 @@ class BookingDetailsActivity : BaseActivity(), OnItemClicked {
                         if (response.bookingType == Constants.TAG_USER_NEEDS) {
                             setOkayCancelButton(
                                 getString(R.string.chat),
-                                getString(R.string.pay)
+                                getString(R.string.pay_with_paypal)
                             )
                         } else {
                             if (response.categoryType == Constants.TAG_MARKETPLACE) {
                                 setOkayCancelButton(
                                     getString(R.string.chat),
-                                    getString(R.string.pay)
+                                    getString(R.string.pay_with_paypal)
                                 )
                             }
                         }
@@ -628,35 +629,28 @@ class BookingDetailsActivity : BaseActivity(), OnItemClicked {
     }
 
     fun onOkayClicked(view: View) {
-        when (binding.btnOkay.text.toString()) {
-            getString(R.string.pay) -> {
-                val intent = Intent(this, AddCardAct::class.java)
-                intent.putExtra(Constants.TAG_FROM, from)
-                intent.putExtra(Constants.TAG_PAYMENT_FOR, bookingResponse?.categoryType)
-                intent.putExtra(Constants.TAG_BOOKING_ID, bookingId)
-                intent.putExtra(
-                    Constants.TAG_AMOUNT, bookingResponse?.total.toString()
-                )
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-                startActivity(intent)
-            }
-            getString(R.string.tips) -> {
-                openRewardDialog()
-            }
-            getString(R.string.chat) -> {
-                when {
-                    from?.toString().equals(Constants.TAG_CHAT) -> {
-                        finish()
-                    }
-                    chatId.isNullOrEmpty() -> {
-                        createChat()
-                    }
-                    else -> {
-                        getChatInfo()
+        if (binding.btnOkay.text.toString() == getString(R.string.pay_with_paypal)) {
+            // LexOne: PayPal checkout placeholder
+            AppUtils.makeToast("PayPal checkout coming soon")
+        } else {
+            when (binding.btnOkay.text.toString()) {
+                getString(R.string.tips) -> {
+                    openRewardDialog()
+                }
+                getString(R.string.chat) -> {
+                    when {
+                        from?.toString().equals(Constants.TAG_CHAT) -> {
+                            finish()
+                        }
+                        chatId.isNullOrEmpty() -> {
+                            createChat()
+                        }
+                        else -> {
+                            getChatInfo()
+                        }
                     }
                 }
             }
-
         }
     }
 
@@ -1030,7 +1024,9 @@ class BookingDetailsActivity : BaseActivity(), OnItemClicked {
                         getString(R.string.minimum_price_description) + " (" + com.app.lexone.api.AdminData.currencySymbol + com.app.lexone.api.AdminData.minimumPaymentPrice + ")"
                 }
                 else -> {
-                    val intent = Intent(this, AddCardAct::class.java)
+                    // LexOne: Tip flow now uses PayPal (placeholder)
+                    AppUtils.makeToast("PayPal tips coming soon")
+                    /*val intent = Intent(this, AddCardAct::class.java)
                     intent.putExtra(Constants.TAG_FROM, Constants.TAG_REWARD)
                     intent.putExtra(Constants.TAG_PAYMENT_FOR, Constants.TAG_REWARD)
                     intent.putExtra(Constants.TAG_BOOKING_ID, bookingId)
@@ -1041,7 +1037,7 @@ class BookingDetailsActivity : BaseActivity(), OnItemClicked {
                             .toString()
                     )
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-                    startActivityForResult(intent, Constants.PAY_REWARD_REQ_CODE)
+                    startActivityForResult(intent, Constants.PAY_REWARD_REQ_CODE)*/
                     bottomRewardDialog.dismiss()
                 }
             }

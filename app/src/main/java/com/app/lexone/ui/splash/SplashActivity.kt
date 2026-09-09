@@ -167,7 +167,7 @@ class SplashActivity : BaseActivity() {
                         com.app.lexone.api.AdminData.stripePublicKey = response.body()?.stripePublicKey
                         com.app.lexone.api.AdminData.inviteLink = response.body()?.inviteLink
                         try {
-                            com.app.lexone.api.AdminData.LIVE_TRACKING = response.body()?.instantLocation!!
+                            com.app.lexone.api.AdminData.LIVE_TRACKING = false
                             com.app.lexone.api.AdminData.siteCommission = response.body()?.siteCommission!!
                             com.app.lexone.api.AdminData.siteTax = response.body()?.siteTax!!
                             com.app.lexone.api.AdminData.taskerDocLimit = response.body()?.taskerDocLimit!!
@@ -190,8 +190,12 @@ class SplashActivity : BaseActivity() {
                             checkedLoggedIn()
                         }
                     } else {
-                        AppUtils.makeToast(getString(R.string.something_went_wrong))
-                        checkedLoggedIn()
+                        if (response.code() == 502) {
+                            AppUtils.showMaintenanceDialog(this@SplashActivity)
+                        } else {
+                            AppUtils.makeToast(getString(R.string.something_went_wrong))
+                            checkedLoggedIn()
+                        }
                     }
                 }
             }
@@ -199,7 +203,7 @@ class SplashActivity : BaseActivity() {
             override fun onFailure(call: Call<AppDefaultResponse>, t: Throwable) {
                 call.cancel()
                 t.printStackTrace()
-                checkedLoggedIn()
+                AppUtils.showMaintenanceDialog(this@SplashActivity)
             }
 
         })
@@ -286,8 +290,16 @@ class SplashActivity : BaseActivity() {
                                 profileResponse.profileVerified
                             )
                             PrefUtils.save(
+                                Constants.TAG_PROFILE_VERIFIED,
+                                profileResponse.profileVerified
+                            )
+                            /*PrefUtils.save(
                                 Constants.TAG_PAYMENT_VERIFIED,
                                 profileResponse.paymentVerified
+                            )*/
+                            PrefUtils.save(
+                                Constants.TAG_PLAN,
+                                profileResponse.plan ?: ""
                             )
                             PrefUtils.save(
                                 Constants.TAG_WORK_MODE,
@@ -300,11 +312,17 @@ class SplashActivity : BaseActivity() {
                                     false
                                 )
                             )
-                            GetSet.setPaymentVerified(
+                            /*GetSet.setPaymentVerified(
                                 PrefUtils.getBoolean(
                                     Constants.TAG_PAYMENT_VERIFIED,
                                     false
                                 )
+                            )*/
+                            GetSet.setPlan(
+                                PrefUtils.getString(
+                                    Constants.TAG_PLAN,
+                                    ""
+                                ).toString()
                             )
                             GetSet.setWorkMode(
                                 PrefUtils.getBoolean(Constants.TAG_WORK_MODE, false)

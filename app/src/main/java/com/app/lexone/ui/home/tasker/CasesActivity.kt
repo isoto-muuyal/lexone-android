@@ -3,6 +3,8 @@ package com.app.lexone.ui.home.tasker
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,6 +30,7 @@ class CasesActivity : BaseActivity() {
     private lateinit var binding: ActivityCasesBinding
     lateinit var mContext: Context
     private var adapter: CasesAdapter? = null
+    private var allCases = mutableListOf<Case>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +40,11 @@ class CasesActivity : BaseActivity() {
 
         initView()
         loadCases()
+        
+        if (intent.getBooleanExtra("search_focus", false)) {
+            binding.edtSearch.requestFocus()
+            AppUtils.showKeyboard(this, binding.edtSearch)
+        }
     }
 
     private fun initView() {
@@ -52,6 +60,14 @@ class CasesActivity : BaseActivity() {
             val intent = Intent(this, CreateCaseActivity::class.java)
             startActivity(intent)
         }
+
+        binding.edtSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                filterCases(s.toString())
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
     }
 
     private fun loadCases() {
@@ -61,14 +77,14 @@ class CasesActivity : BaseActivity() {
                 override fun onResponse(call: Call<CasesResponse>, response: Response<CasesResponse>) {
                     binding.swipeRefresh.isRefreshing = false
                     if (response.isSuccessful && response.body() != null) {
-                        val cases = response.body()!!.cases
-                        if (cases.isEmpty()) {
+                        allCases = response.body()!!.cases.toMutableList()
+                        if (allCases.isEmpty()) {
                             binding.nullLay.parentLay.visibility = View.VISIBLE
                             binding.rvCases.visibility = View.GONE
                         } else {
                             binding.nullLay.parentLay.visibility = View.GONE
                             binding.rvCases.visibility = View.VISIBLE
-                            setupAdapter(cases)
+                            filterCases(binding.edtSearch.text.toString())
                         }
                     }
                 }
@@ -78,6 +94,22 @@ class CasesActivity : BaseActivity() {
                     AppUtils.makeToast(getString(R.string.something_went_wrong))
                 }
             })
+    }
+
+    private fun filterCases(query: String) {
+        val filtered = if (query.isEmpty()) {
+            allCases
+        } else {
+            val words = query.lowercase().split(" ").filter { it.isNotEmpty() }
+            allCases.filter { cas ->
+                words.any { word ->
+                    cas.referenceId.lowercase().contains(word) ||
+                    (cas.description?.lowercase()?.contains(word) ?: false) ||
+                    (cas.clientName?.lowercase()?.contains(word) ?: false)
+                }
+            }
+        }
+        setupAdapter(filtered)
     }
 
     private fun setupAdapter(cases: List<Case>) {

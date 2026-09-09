@@ -293,10 +293,13 @@ class ViewTaskerActivity : BaseActivity(), OnItemClicked {
 
     fun onChatClicked(view: View) {}
     fun onHireClicked(view: View) {
-        showBottomAlertDialog(
-            getString(R.string.hire),
-            getString(R.string.are_you_sure_want_to_hire_tasker)
-        )
+        val intent = Intent(this, com.app.lexone.ui.booking.ProfessionalBookingActivity::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        intent.putExtra(Constants.TAG_TASKER_ID, taskerId)
+        intent.putExtra(Constants.TAG_CATEGORY_ID, intent.getStringExtra(Constants.TAG_CATEGORY_ID))
+        intent.putExtra(Constants.TAG_SUBCATEGORY_ID, intent.getStringExtra(Constants.TAG_SUBCATEGORY_ID))
+        // Pass other necessary data
+        startActivity(intent)
     }
 
     fun onImageClicked(view: View) {}

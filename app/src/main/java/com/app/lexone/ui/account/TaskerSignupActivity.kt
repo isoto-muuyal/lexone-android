@@ -138,6 +138,8 @@ class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
                 AppUtils.EMAIL_FILTER
             )
 
+        binding.locationLay.visibility = if (com.app.lexone.api.AdminData.LIVE_TRACKING) View.VISIBLE else View.GONE
+        
         setTermsLink()
         setLoginLink()
         binding.txtUserType.setOnClickListener(this)
@@ -510,7 +512,7 @@ class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
             !AppUtils.isValidEmail(binding.edtEmail.text.toString()) -> {
                 binding.edtEmail.error = getString(R.string.enter_valid_email)
             }
-            TextUtils.isEmpty(binding.edtLocation.text) -> {
+            com.app.lexone.api.AdminData.LIVE_TRACKING && TextUtils.isEmpty(binding.edtLocation.text) -> {
                 binding.edtLocation.error = getString(R.string.select_your_location)
             }
             TextUtils.isEmpty(binding.edtMobile.text) -> {
@@ -548,11 +550,17 @@ class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
             val requestMap = HashMap<String, String>()
             requestMap[Constants.TAG_NAME] = binding.edtName.text.toString()
             requestMap[Constants.TAG_EMAIL] = binding.edtEmail.text.toString()
-            requestMap[Constants.TAG_LOCATION] = binding.edtLocation.text.toString()
+            
             if (com.app.lexone.api.AdminData.LIVE_TRACKING) {
+                requestMap[Constants.TAG_LOCATION] = binding.edtLocation.text.toString()
                 requestMap[Constants.TAG_LAT] = lat.toString()
                 requestMap[Constants.TAG_LON] = lng.toString()
+            } else {
+                requestMap[Constants.TAG_LOCATION] = Constants.PLACEHOLDER_OFFICE_ADDRESS
+                requestMap[Constants.TAG_LAT] = Constants.PLACEHOLDER_OFFICE_LAT
+                requestMap[Constants.TAG_LON] = Constants.PLACEHOLDER_OFFICE_LON
             }
+
             requestMap[Constants.TAG_MOBILE] =
                 AppUtils.getApiPhoneNumber(binding.edtMobile.text.toString())
             requestMap[Constants.TAG_PASSWORD] = binding.edtPassword.text.toString()
@@ -657,6 +665,12 @@ class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
                                     Constants.TAG_PAYMENT_VERIFIED,
                                     false
                                 )
+                            )
+                            GetSet.setPlan(
+                                PrefUtils.getString(
+                                    Constants.TAG_PLAN,
+                                    ""
+                                ).toString()
                             )
                             GetSet.setWorkMode(
                                 PrefUtils.getBoolean(

@@ -94,6 +94,7 @@ class ProfileFragment : Fragment() {
             binding.portfolioLay.visibility = View.VISIBLE
             binding.certificateLay.visibility = View.VISIBLE
             binding.clientsLay.visibility = View.VISIBLE
+            binding.planLay.visibility = View.VISIBLE
             binding.needsLay.visibility = View.GONE
             binding.txtBookings.text = getString(R.string.my_tasks)
             binding.txtBookingsHint.text = getString(R.string.amend_your_tasks)
@@ -144,7 +145,14 @@ class ProfileFragment : Fragment() {
 
         binding.clientsLay.setOnClickListener {
             AppUtils.preventMultiClick(binding.clientsLay)
-            AppUtils.makeToast("Clients CRM coming soon")
+            val intent = Intent(activity.mContext, com.app.lexone.ui.home.tasker.ClientsActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.planLay.setOnClickListener {
+            AppUtils.preventMultiClick(binding.planLay)
+            val intent = Intent(activity.mContext, com.app.lexone.ui.home.profile.tasker.AccountPlanActivity::class.java)
+            startActivity(intent)
         }
 
         binding.bookingLay.setOnClickListener(View.OnClickListener {
@@ -386,13 +394,13 @@ class ProfileFragment : Fragment() {
                             GetSet.setProfileVerified(
                                 PrefUtils.getBoolean(Constants.TAG_PROFILE_VERIFIED, false)
                             )
-                            PrefUtils.save(
+                            /*PrefUtils.save(
                                 Constants.TAG_PAYMENT_VERIFIED,
                                 profileResponse.paymentVerified
                             )
                             GetSet.setPaymentVerified(
                                 PrefUtils.getBoolean(Constants.TAG_PAYMENT_VERIFIED, false)
-                            )
+                            )*/
                             PrefUtils.save(
                                 Constants.TAG_WORK_MODE,
                                 profileResponse.workMode
@@ -404,7 +412,12 @@ class ProfileFragment : Fragment() {
                                 Constants.TAG_STRIPE_URL,
                                 profileResponse.stripeUrl.toString()
                             )
+                            PrefUtils.save(
+                                Constants.TAG_PLAN,
+                                profileResponse.plan ?: ""
+                            )
                             GetSet.setStripeUrl(profileResponse.stripeUrl.toString())
+                            GetSet.setPlan(profileResponse.plan ?: "")
                         }
                         setProfile()
                     } else if (profileResponse?.statusCode == ApiConstants.UNAUTHORIZED) {

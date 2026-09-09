@@ -79,6 +79,39 @@
                 app:icon="@drawable/upload" />
 
             <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="24dp"
+                android:background="@color/colorDivider" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Activities"
+                android:textColor="@color/colorDarkBlue"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvActivities"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_case_activity" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddActivity"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="+ Add Activity"
+                android:textAllCaps="false"
+                app:icon="@drawable/plus" />
+
+            <View
                 android:id="@+id/sharingDivider"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
@@ -111,6 +144,40 @@
                 android:text="Manage Sharing"
                 android:textAllCaps="false"
                 app:icon="@drawable/portfolio" />
+
+            <View
+                android:id="@+id/settleDivider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="24dp"
+                android:background="@color/colorDivider" />
+
+            <TextView
+                android:id="@+id/txtSettlementTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Settlement"
+                android:textColor="@color/colorDarkBlue"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtSettlementNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/colorSecondaryText"
+                tools:text="Settlement notes will appear here..." />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSettleCase"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Settle Case"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/colorAccent" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

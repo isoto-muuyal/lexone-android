@@ -23,6 +23,7 @@ import com.app.lexone.ui.account.LoginActivity
         private var authToken: String
         private var profileVerified: Boolean
         private var paymentVerified: Boolean
+        private var plan: String
         private var passwordlessLogin: Boolean
         private var lat: Double
         private var lng: Double
@@ -41,6 +42,7 @@ import com.app.lexone.ui.account.LoginActivity
         authToken = ""
         profileVerified = false
         paymentVerified = false
+        plan = ""
         stripePublicKey = ""
         stripePrivateKey = ""
         workMode = false
@@ -137,6 +139,14 @@ import com.app.lexone.ui.account.LoginActivity
         return paymentVerified
     }
 
+    fun setPlan(plan: String) {
+        this.plan = plan
+    }
+
+    fun getPlan(): String {
+        return plan
+    }
+
     fun setAbout(about: String) {
         this.about = about
     }
@@ -162,7 +172,7 @@ import com.app.lexone.ui.account.LoginActivity
     }
 
     fun setWorkMode(workMode: Boolean) {
-        this.workMode = GetSet.workMode
+        this.workMode = workMode
     }
 
     fun getStripePrivateKey(): String {

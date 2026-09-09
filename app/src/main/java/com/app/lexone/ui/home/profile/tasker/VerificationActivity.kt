@@ -820,7 +820,7 @@ initPermissionLauncher()
     }
     fun onUploadClicked(view: View) {
       /*  if (!isUploading) {
-            if (filesList.size < (com.app.tudoayuda.api.AdminData.taskerDocLimit)) {
+            if (filesList.size < (com.app.lexone.api.AdminData.taskerDocLimit)) {
 
                 var permissionStr: String ?= null
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

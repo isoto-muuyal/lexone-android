@@ -17,8 +17,16 @@ interface WebApiInterface {
     @POST(Constants.PATH_DESPACHO_SIGNIN)
     fun despachoSignIn(@FieldMap requestMap: HashMap<String, String>): Call<ProfileResponse>
 
+    @FormUrlEncoded
+    @PUT("despacho/profile")
+    fun updateDespachoProfile(@FieldMap params: HashMap<String, String>): Call<ProfileResponse>
+
     @GET(Constants.PATH_DESPACHO_ROSTER)
     fun getDespachoRoster(): Call<DespachoRosterResponse>
+
+    @FormUrlEncoded
+    @POST("despacho/assistantsignin")
+    fun despachoAssistantSignIn(@FieldMap requestMap: HashMap<String, String>): Call<ProfileResponse>
 
     @FormUrlEncoded
     @POST(Constants.PATH_DESPACHO_LAWYER_SIGNIN)
@@ -58,6 +66,13 @@ interface WebApiInterface {
     ): Call<CaseDetailResponse>
 
     @FormUrlEncoded
+    @PUT(Constants.PATH_CASES + "/{case_id}")
+    fun updateCase(
+        @Path("case_id") caseId: String,
+        @FieldMap params: HashMap<String, String>
+    ): Call<CaseDetailResponse>
+
+    @FormUrlEncoded
     @POST(Constants.PATH_CASES)
     fun createCase(@FieldMap params: HashMap<String, String>): Call<CaseDetailResponse>
 
@@ -81,6 +96,75 @@ interface WebApiInterface {
         @Part file: MultipartBody.Part
     ): Call<UploadDocumentResponse>
 
+    @GET("tasker/activities/{tasker_id}")
+    fun getGlobalActivities(
+        @Path("tasker_id") taskerId: String
+    ): Call<CaseActivitiesResponse>
+
+    @GET(Constants.PATH_CASES + "/{case_id}/activities")
+    fun getCaseActivities(
+        @Path("case_id") caseId: String,
+        @Query("tasker_id") taskerId: String
+    ): Call<CaseActivitiesResponse>
+
+    @FormUrlEncoded
+    @POST(Constants.PATH_CASES + "/{case_id}/activities")
+    fun createCaseActivity(
+        @Path("case_id") caseId: String,
+        @FieldMap params: HashMap<String, String>
+    ): Call<CaseActivityResponse>
+
+    @FormUrlEncoded
+    @PUT(Constants.PATH_CASES + "/{case_id}/activities/{activity_id}")
+    fun updateCaseActivity(
+        @Path("case_id") caseId: String,
+        @Path("activity_id") activityId: String,
+        @FieldMap params: HashMap<String, String>
+    ): Call<CaseActivityResponse>
+
+    @DELETE(Constants.PATH_CASES + "/{case_id}/activities/{activity_id}")
+    fun deleteCaseActivity(
+        @Path("case_id") caseId: String,
+        @Path("activity_id") activityId: String,
+        @Query("tasker_id") taskerId: String
+    ): Call<BaseResponse>
+
     @GET(Constants.PATH_APPOINTMENTS + "/{tasker_id}")
     fun getAppointments(@Path("tasker_id") taskerId: String): Call<AppointmentsResponse>
+
+    @GET("tasker/{tasker_id}/availability")
+    fun getAvailability(@Path("tasker_id") taskerId: String): Call<AvailabilityResponse>
+
+    @PUT("tasker/{tasker_id}/availability")
+    fun updateAvailability(
+        @Path("tasker_id") taskerId: String,
+        @Body availability: LawyerAvailability
+    ): Call<AvailabilityResponse>
+
+    @GET("lawyers/search")
+    fun searchLawyers(@Query("q") query: String? = null): Call<SearchLawyersResponse>
+
+    @GET("lawyers/{tasker_id}/available-slots")
+    fun getAvailableSlots(
+        @Path("tasker_id") taskerId: String,
+        @Query("from") from: String,
+        @Query("to") to: String,
+        @Query("type") type: String = "online"
+    ): Call<AvailableSlotsResponse>
+
+    @GET("tasker/plan/{tasker_id}")
+    fun getPlan(@Path("tasker_id") taskerId: String): Call<PlanResponse>
+
+    @GET("tasker/{tasker_id}/slots")
+    fun getDashboardSlots(
+        @Path("tasker_id") taskerId: String,
+        @Query("date") date: String
+    ): Call<AvailableSlotsResponse>
+
+    @FormUrlEncoded
+    @POST("tasker/plan/{tasker_id}")
+    fun updatePlan(
+        @Path("tasker_id") taskerId: String,
+        @Field("plan") plan: String
+    ): Call<PlanResponse>
 }

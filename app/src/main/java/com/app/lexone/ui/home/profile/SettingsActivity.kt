@@ -18,6 +18,7 @@ import com.app.lexone.R
 import com.app.lexone.api.ApiConstants
 import com.app.lexone.api.ApiInterface
 import com.app.lexone.app.BaseActivity
+import com.app.lexone.api.WebApiInterface
 import com.app.lexone.databinding.ActivitySettingsBinding
 import com.app.lexone.databinding.BottomAlertDialogBinding
 import com.app.lexone.helper.LocaleManager
@@ -77,6 +78,7 @@ class SettingsActivity : BaseActivity() {
         binding.toolBar.btnBack.rotation = if (LocaleManager.isRTL()) 180F else 0F
         binding.btnPayment.rotation = if (LocaleManager.isRTL()) 180F else 0F
         binding.toolBar.txtTitle.text = getString(R.string.my_account_settings)
+        binding.txtAddPayment.text = getString(R.string.modify_your_paypal_settings)
         binding.btnAvailability.isChecked = PrefUtils.getBoolean(Constants.TAG_WORK_MODE, false)
         binding.btnChatNotification.isChecked =
             PrefUtils.getBoolean(Constants.TAG_CHAT_NOTIFICATION, false)
@@ -84,23 +86,27 @@ class SettingsActivity : BaseActivity() {
             PrefUtils.getBoolean(Constants.TAG_BOOKING_NOTIFICATION, false)
         binding.btnBookingEmail.isChecked = PrefUtils.getBoolean(Constants.TAG_BOOKING_EMAIL, false)
         binding.btnPaymentEmail.isChecked = PrefUtils.getBoolean(Constants.TAG_PAYMENT_EMAIL, false)
-        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "") == Constants.TAG_TASKER) {
-            binding.availabilityLay.visibility = View.VISIBLE
+        binding.availabilityLay.visibility = if (PrefUtils.getString(Constants.TAG_USER_TYPE, "") != Constants.TAG_USER) {
+            View.VISIBLE
         } else {
-            binding.availabilityLay.visibility = View.GONE
+            View.GONE
         }
-        if (PrefUtils.getBoolean(Constants.TAG_PAYMENT_VERIFIED, false)) {
-            binding.txtAddPayment.text = getString(R.string.modify_your_payment_settings)
+        
+        // LexOne: Transition to PayPal onboarding. 
+        // Stripe Connect is disabled for now.
+        binding.paymentLay.visibility = if (PrefUtils.getString(Constants.TAG_USER_TYPE, "") != Constants.TAG_USER) {
+            View.VISIBLE
         } else {
-            binding.txtAddPayment.text = getString(R.string.add_your_payment_settings)
+            View.GONE
         }
+
         binding.themeLay.visibility = if (Constants.DARK_THEME_ENABLED) View.VISIBLE else View.GONE
         //binding.themeLay.visibility = View.GONE
         initDeactivateDialog()
         initClickListener()
-        if (from.equals(Constants.TAG_HOME)) {
+        /*if (from.equals(Constants.TAG_HOME)) {
             binding.paymentLay.performClick()
-        }
+        }*/
     }
 
     private fun initClickListener() {
@@ -111,38 +117,16 @@ class SettingsActivity : BaseActivity() {
             if (!deactivateDialog.isShowing) deactivateDialog.show()
         })
 
-        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "").equals(Constants.TAG_TASKER)) {
+        /*if (PrefUtils.getString(Constants.TAG_USER_TYPE, "").equals(Constants.TAG_TASKER)) {
             binding.paymentLay.visibility = View.VISIBLE
         } else {
             binding.paymentLay.visibility = View.GONE
-        }
+        }*/
 
         binding.paymentLay.setOnClickListener(View.OnClickListener {
-            /*val intent = Intent(this, StripeKeyActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            startActivity(intent)*/
-            /*val intent = Intent(this, ChooseCountryActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            startActivity(intent)*/
-            getStripeUrl()
-/*
-            val stripeurl = "https://connect.stripe.com/express/oauth/authorize?redirect_uri=https://php8.hitasoft.in/idemandv1.2.1/web/&client_id=ca_IYcy30gRJSRll7LpVNQQ4oXgoryQHUUA"
-*/
-/*            val stripeurl = "https://connect.stripe.com/express/oauth/authorize?redirect_uri=https://tudoayuda.com/web/&client_id=ca_NzmCjmEXICZPw99A8KsdHRvdsrN77dRo"
-
-            val weakActivity = WeakReference<Activity>(this@SettingsActivity)
-            weakActivity.get()?.let {
-                val intentOpenUri =
-                    Intent(mContext, WebViewActivity::class.java)
-                intentOpenUri.putExtra(
-                    Constants.TAG_FROM,
-                    Constants.TAG_PAYMENT
-                )
-
-                intentOpenUri.putExtra(Constants.TAG_STRIPE_URL, stripeurl)
-                startActivity(intentOpenUri)
-            }*/
-
+            // LexOne: Open PayPal onboarding (placeholder for now)
+            AppUtils.makeToast("PayPal onboarding coming soon")
+            // getStripeUrl()
         })
         binding.btnPayment.setOnClickListener {
             binding.paymentLay.performClick()
@@ -307,12 +291,10 @@ class SettingsActivity : BaseActivity() {
     private fun saveProfile(requestMap: HashMap<String, String>) {
         if (NetworkStatus.isConnected) {
             Timber.tag(TAG).d("saveProfile: %s", Gson().toJson(requestMap))
-            val call: Call<ProfileResponse> = if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
-                    .equals(Constants.TAG_USER)
-            ) {
-                apiInterface.userProfile(requestMap)
-            } else {
-                apiInterface.getTaskerProfile(requestMap)
+            val call: Call<ProfileResponse> = when (PrefUtils.getString(Constants.TAG_USER_TYPE, "")) {
+                Constants.TAG_USER -> apiInterface.userProfile(requestMap)
+                Constants.TAG_DESPACHO -> com.app.lexone.api.ApiClient.createWebService(WebApiInterface::class.java).updateDespachoProfile(requestMap)
+                else -> apiInterface.getTaskerProfile(requestMap)
             }
 
             call.enqueue(object : Callback<ProfileResponse> {

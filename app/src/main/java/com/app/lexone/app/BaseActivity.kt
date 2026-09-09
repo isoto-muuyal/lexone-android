@@ -166,7 +166,7 @@ abstract class BaseActivity : AppCompatActivity(),
                         com.app.lexone.api.AdminData.stripePublicKey = response.body()?.stripePublicKey
                         com.app.lexone.api.AdminData.inviteLink = response.body()?.inviteLink
                         try {
-                            com.app.lexone.api.AdminData.LIVE_TRACKING = response.body()?.instantLocation!!
+                            com.app.lexone.api.AdminData.LIVE_TRACKING = false
                             com.app.lexone.api.AdminData.siteCommission = response.body()?.siteCommission!!
                             com.app.lexone.api.AdminData.siteTax = response.body()?.siteTax!!
                             com.app.lexone.api.AdminData.taskerDocLimit = response.body()?.taskerDocLimit!!
@@ -176,6 +176,10 @@ abstract class BaseActivity : AppCompatActivity(),
                         } catch (e: NullPointerException) {
                             Timber.tag(TAG).e("NullPointerException: %s", e.message)
                         }
+                    }
+                } else {
+                    if (response.code() == 502) {
+                        AppUtils.showMaintenanceDialog(this@BaseActivity)
                     }
                 }
             }

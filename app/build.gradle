@@ -12,16 +12,22 @@ android {
 
     signingConfigs {
         debug {
-            storeFile file('tudofyCert.jks')
-            storePassword 'Todo#123'
-            keyAlias 'key0tudofy'
-            keyPassword 'Todo#123'
+            def ksFile = file('lexoneCert.jks')
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword 'LexOne#123'
+                keyAlias 'key0lexone'
+                keyPassword 'LexOne#123'
+            }
         }
         release {
-            storeFile file('tudofyCert.jks')
-            storePassword 'Todo#123'
-            keyAlias 'key0tudofy'
-            keyPassword 'Todo#123'
+            def ksFile = file('lexoneCert.jks')
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword System.getenv("KEYSTORE_PASSWORD") ?: 'LexOne#123'
+                keyAlias System.getenv("KEY_ALIAS") ?: 'key0lexone'
+                keyPassword System.getenv("KEY_PASSWORD") ?: 'LexOne#123'
+            }
         }
     }
 
@@ -34,11 +40,12 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.release
+        resValue "string", "file_provider", "${applicationId}.provider"
     }
 
     applicationVariants.all { variant ->
         variant.outputs.all { output ->
-            def project = "TUDO"
+            def project = "LexOne"
             def newApkName = project
             if (variant.buildType.name == "release") {
                 newApkName += "-release.apk"
@@ -153,7 +160,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-auth:23.0.0'
 //    implementation "com.google.android.libraries.recaptcha:recaptcha:18.3.0"
     implementation 'com.firebaseui:firebase-ui-auth:8.0.2'
-    implementation 'com.google.android.gms:play-services-ads:21.1.0'
+    implementation 'com.google.android.gms:play-services-ads:25.4.0'
 //    implementation 'com.google.android.gms:play-services-safetynet:18.1.0'
 //    implementation 'com.google.auth:google-auth-library-oauth2-http:http:1.19.0'
 //    implementation 'com.google.auth:google-auth-library-oauth2-http:1.19.0'
@@ -188,7 +195,7 @@ dependencies {
     //Circle Indicator
     implementation 'me.relex:circleindicator:2.1.6'
     // EventBus
-    implementation 'org.greenrobot:eventbus:3.2.0'
+    implementation 'org.greenrobot:eventbus:3.3.1'
     // WebKit
     implementation "androidx.webkit:webkit:1.4.0"
 

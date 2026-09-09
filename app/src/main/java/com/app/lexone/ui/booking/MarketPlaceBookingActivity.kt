@@ -417,7 +417,7 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
 //                        binding.scrollView.scrollTo(0, binding.txtDestLocation.y.toInt())
 //                        false
 //                    }
-//                    com.app.tudoayuda.api.AdminData.LIVE_TRACKING -> {
+//                    com.app.lexone.api.AdminData.LIVE_TRACKING -> {
 //                        val distance = getDistance()
 //                        return when {
 //                            !distance.isNullOrEmpty() && distance == LocationHelper.TAG_ZERO_RESULTS -> {
@@ -428,7 +428,7 @@ class MarketPlaceBookingActivity : BaseActivity(), OnItemClicked {
 ////                                AppUtils.makeToast(getString(R.string.pickup_drop_cant_be_same))
 ////                                false
 ////                            }
-//                            !distance.isNullOrEmpty() && (distance.toDouble() / 1000) > com.app.tudoayuda.api.AdminData.maxRideDistance -> {
+//                            !distance.isNullOrEmpty() && (distance.toDouble() / 1000) > com.app.lexone.api.AdminData.maxRideDistance -> {
 //                                AppUtils.makeToast(mContext.getString(R.string.service_distance_exceeded))
 //                                false
 //                            }

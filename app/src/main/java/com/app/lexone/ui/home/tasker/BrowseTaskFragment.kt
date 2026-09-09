@@ -159,38 +159,27 @@ class BrowseTaskFragment : Fragment(),
     }
 
     private fun setApproveLay() {
-        if (GetSet.getPaymentVerified()) {
-            binding?.approveLay?.paymentLay?.visibility = View.GONE
-            if (GetSet.getProfileVerified()) {
-                binding?.swipeRefreshLay?.isEnabled = true
-                binding?.scrollView?.visibility = View.VISIBLE
-                binding?.approveLay?.parentLay?.visibility = View.GONE
-                binding?.approveLay?.profileVerifyLay?.visibility = View.GONE
-                setNullLay()
-            } else {
-                binding?.swipeRefreshLay?.isEnabled = false
-                binding?.scrollView?.visibility = View.GONE
-                binding?.approveLay?.parentLay?.visibility = View.VISIBLE
-                binding?.approveLay?.profileVerifyLay?.visibility = View.VISIBLE
-                binding?.nullLay?.parentLay?.visibility = View.GONE
-            }
-        } else {
+        if (GetSet.getPlan() == "expired") {
+            binding?.swipeRefreshLay?.isEnabled = false
+            binding?.scrollView?.visibility = View.GONE
             binding?.approveLay?.parentLay?.visibility = View.VISIBLE
-            binding?.approveLay?.paymentLay?.visibility = View.VISIBLE
             binding?.approveLay?.profileVerifyLay?.visibility = View.GONE
+            binding?.approveLay?.paymentLay?.visibility = View.GONE
+            binding?.approveLay?.planExpiredLay?.visibility = View.VISIBLE
+            binding?.nullLay?.parentLay?.visibility = View.GONE
+        } else {
+            binding?.swipeRefreshLay?.isEnabled = true
+            binding?.scrollView?.visibility = View.VISIBLE
+            binding?.approveLay?.parentLay?.visibility = View.GONE
+            binding?.approveLay?.profileVerifyLay?.visibility = View.GONE
+            binding?.approveLay?.planExpiredLay?.visibility = View.GONE
             setNullLay()
         }
 
-        if(!GetSet.getPaymentVerified() || !GetSet.getProfileVerified()){
-            binding?.scrollView?.visibility = View.GONE
-        }else binding?.scrollView?.visibility = View.VISIBLE
-
-        binding?.approveLay?.txtPaymentPending?.setOnClickListener(View.OnClickListener {
-            val intent = Intent(activity, SettingsActivity::class.java)
-            intent.putExtra(Constants.TAG_FROM, Constants.TAG_HOME)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        binding?.approveLay?.txtRenewPlan?.setOnClickListener {
+            val intent = Intent(activity, com.app.lexone.ui.home.profile.tasker.AccountPlanActivity::class.java)
             startActivity(intent)
-        })
+        }
     }
 
     private fun getMyNeeds() {
