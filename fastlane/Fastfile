@@ -31,10 +31,7 @@ platform :android do
 
     gradle(
       task: "bundle",
-      build_type: "Release",
-      properties: {
-        "versionCode" => new_version_code,
-      }
+      build_type: "Release"
     )
 
     upload_to_play_store(

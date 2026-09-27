@@ -12,8 +12,8 @@ android {
     // Use the latest compileSdkVersion
 
     defaultConfig {
-        minSdk 22
-        targetSdk 35
+        minSdkVersion 22
+        targetSdkVersion 35
         consumerProguardFiles 'proguard-rules.pro' // Corrected location
     }
     buildTypes {
