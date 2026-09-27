@@ -18,6 +18,7 @@ class ExampleInstrumentedTest {
     @Test
     fun useAppContext() {
         // Context of the app under test.
+        //basic test
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals("com.app.lexone", appContext.packageName)
     }

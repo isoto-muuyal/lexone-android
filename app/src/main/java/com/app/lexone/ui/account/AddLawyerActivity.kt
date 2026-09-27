@@ -37,7 +37,7 @@ class AddLawyerActivity : BaseActivity() {
         toolbarBinding.btnBack.setOnClickListener { onBackPressed() }
 
         binding.btnPickFiles.setOnClickListener {
-            AppUtils.makeToast("File picker coming soon")
+            AppUtils.makeToast("Proximamente")
         }
 
         binding.btnAdd.setOnClickListener { validateAndAdd() }
@@ -50,7 +50,7 @@ class AddLawyerActivity : BaseActivity() {
         val expertise = binding.edtExpertise.text.toString().trim()
 
         if (TextUtils.isEmpty(name) || TextUtils.isEmpty(email) || pin.length != 4) {
-            AppUtils.makeToast("Please fill all required fields correctly")
+            AppUtils.makeToast("Favor de llenar todos los campos correctamente")
             return
         }
 
