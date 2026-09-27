@@ -17,6 +17,9 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Create local.properties
+        run: touch local.properties
+
       - name: Decode Keystore
         run: echo "${{ secrets.BASE64_KEYSTORE }}" | base64 --decode > app/lexoneCert.jks
 
