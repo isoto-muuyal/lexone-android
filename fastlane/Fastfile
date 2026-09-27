@@ -33,7 +33,7 @@ platform :android do
       task: "bundle",
       build_type: "Release",
       properties: {
-        "android.injected.version.code" => new_version_code,
+        "versionCode" => new_version_code,
       }
     )
 

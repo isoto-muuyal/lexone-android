@@ -36,8 +36,8 @@ android {
             versionCode 1
             versionName PUBLISH_VERSION*/
 
-        minSdkVersion 14
-        targetSdkVersion 33 // or the SDK version you need
+        minSdkVersion 24
+        targetSdk 35
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_18
