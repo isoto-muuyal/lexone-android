@@ -26,7 +26,8 @@ platform :android do
       []
     end
 
-    new_version_code = ((current_version_codes || []).compact.max || 0) + 1
+    max_existing = (current_version_codes || []).compact.max
+    new_version_code = max_existing ? (max_existing + 1) : 6
 
     gradle(
       task: "bundle",
