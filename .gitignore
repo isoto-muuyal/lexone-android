@@ -15,6 +15,11 @@
 .cxx
 local.properties
 
+# Build outputs & binaries
+*.apk
+*.aab
+/app/release/
+
 # Signing keys — never commit
 *.jks
 *.keystore
