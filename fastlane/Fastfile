@@ -16,11 +16,17 @@ platform :android do
     # versionCode isn't strictly greater than the last one it has on this track,
     # so every deploy must bump it. Ask Play Console what it already has instead
     # of trusting local history (works even after a clean checkout / new runner).
-    current_version_codes = google_play_track_version_codes(
-      track: track,
-      json_key: 'lexone-service-account.json'
-    )
-    new_version_code = (current_version_codes.max || 0) + 1
+    current_version_codes = begin
+      google_play_track_version_codes(
+        track: track,
+        json_key: 'lexone-service-account.json'
+      )
+    rescue => e
+      UI.message("Could not fetch track version codes: #{e.message}. Using default version code.")
+      []
+    end
+
+    new_version_code = ((current_version_codes || []).compact.max || 0) + 1
 
     gradle(
       task: "bundle",
