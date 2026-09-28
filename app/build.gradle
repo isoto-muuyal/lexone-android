@@ -34,8 +34,8 @@ android {
     defaultConfig {
         applicationId "com.lexone.app"
         minSdkVersion 24
-        targetSdkVersion 35
-        versionCode 35
+        targetSdkVersion 36
+        versionCode 8
         versionName "1.6"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
