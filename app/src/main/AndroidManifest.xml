@@ -36,9 +36,8 @@
  <!--   <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />-->
 
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /> -->
+    <!-- <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" /> -->
 
 
     <application
@@ -54,11 +53,11 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="TIRAMISU">
 
-        <service
+        <!-- <service
             android:name="com.app.lexone.helper.location.ForegroundOnlyLocationService"
             android:enabled="true"
             android:exported="true"
-            android:foregroundServiceType="location" />
+            android:foregroundServiceType="location" /> -->
 
         <!--<receiver
             android:name=".helper.location.LocationUpdatesBroadcastReceiver"
