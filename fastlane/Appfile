@@ -1,2 +1,2 @@
 json_key_file("lexone-service-account.json")
-package_name("com.lexone.app")
+package_name("com.lexone.mobile")

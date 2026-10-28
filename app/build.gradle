@@ -32,7 +32,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.lexone.app"
+        applicationId "com.lexone.mobile"
         minSdkVersion 24
         targetSdkVersion 36
         versionCode 9

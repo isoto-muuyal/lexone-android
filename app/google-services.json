@@ -82,7 +82,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:147587016825:android:0eef9321a8a8b0238f8ca8",
         "android_client_info": {
-          "package_name": "com.lexone.app"
+          "package_name": "com.lexone.mobile"
         }
       },
       "oauth_client": [
