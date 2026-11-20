@@ -151,7 +151,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-auth:23.0.0'
 //    implementation "com.google.android.libraries.recaptcha:recaptcha:18.3.0"
     implementation 'com.firebaseui:firebase-ui-auth:8.0.2'
-    implementation 'com.google.android.gms:play-services-ads:22.6.0'
+//    implementation 'com.google.android.gms:play-services-ads:22.6.0'
 //    implementation 'com.google.android.gms:play-services-safetynet:18.1.0'
 //    implementation 'com.google.auth:google-auth-library-oauth2-http:http:1.19.0'
 //    implementation 'com.google.auth:google-auth-library-oauth2-http:1.19.0'

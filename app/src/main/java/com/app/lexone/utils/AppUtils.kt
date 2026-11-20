@@ -32,8 +32,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.android.datatransport.runtime.logging.Logging
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdView
+// AdMob imports removed for LexOne
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
@@ -45,8 +44,7 @@ import com.app.lexone.helper.callback.OnOkayCancelClicked
 import com.app.lexone.model.BookingStatus
 import com.app.lexone.model.LanguageModel
 import com.app.lexone.ui.home.HomeActivity
-import com.google.android.gms.ads.AdListener
-import com.google.android.gms.ads.LoadAdError
+// AdListener imports removed
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -734,57 +732,8 @@ class AppUtils {
             return translatedMsg
         }
 
-        public fun initAd(adView: AdView?) {
-            /*if (Constants.GOOGLE_AD_ENABLED && adView != null) {
-                Log.d(TAG, "initAd11111111111111111111: ")
-                adView.visibility = View.VISIBLE
-                val adRequest = AdRequest.Builder().build()
-                adView.loadAd(adRequest)
-            } else {
-                adView?.visibility = View.GONE
-            }*/
-            if (Constants.GOOGLE_AD_ENABLED && adView != null) {
-                Log.d(TAG, "Initializing Ad...")
-
-                // Make the ad view visible
-                adView.visibility = View.VISIBLE
-
-                // Create an ad request
-                val adRequest = AdRequest.Builder().build()
-
-                // Set an ad listener to handle ad loading events
-                adView.adListener = object : AdListener() {
-                    override fun onAdFailedToLoad(adError: LoadAdError) {
-                        // Log the error message to the console
-                        Log.e(TAG, "Ad failed to load: ${adError.message}")
-                    }
-
-                    override fun onAdLoaded() {
-                        // Ad successfully loaded
-                        Log.d(TAG, "Ad successfully loaded")
-                    }
-
-                    override fun onAdClosed() {
-                        Log.d(TAG, "Ad closed by user")
-                    }
-
-                    override fun onAdClicked() {
-                        Log.d(TAG, "Ad clicked")
-                    }
-
-                    override fun onAdOpened() {
-                        Log.d(TAG, "Ad opened")
-                    }
-                }
-
-                // Load the ad
-                adView.loadAd(adRequest)
-
-            } else {
-                // Hide the ad view if ads are disabled or adView is null
-                adView?.visibility = View.GONE
-                Log.d(TAG, "Ads are disabled or AdView is null")
-            }
+        public fun initAd(adView: Any?) {
+            // Google Mobile Ads removed for LexOne
         }
 
         public fun getThemePref(mContext: Context): SharedPreferences {
