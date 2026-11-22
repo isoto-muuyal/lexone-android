@@ -252,7 +252,6 @@ class AppUtils {
                 )
             )
             dialog.window?.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            dialog.window?.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
             val txtTitle = dialog.findViewById(R.id.txtTitle) as TextView
             val txtMessage = dialog.findViewById(R.id.txtMessage) as TextView
             val btnOk = dialog.findViewById(R.id.btnOk) as Button
@@ -297,7 +296,6 @@ class AppUtils {
                 )
             )
             dialog.window?.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            dialog.window?.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
             val txtTitle = dialog.findViewById(R.id.txtTitle) as TextView
             val txtMessage = dialog.findViewById(R.id.txtMessage) as TextView
             val btnOk = dialog.findViewById(R.id.btnOk) as Button

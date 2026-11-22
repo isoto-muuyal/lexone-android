@@ -1,21 +1,39 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# LexOne ProGuard / R8 Rules
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Preserve line numbers for crash reporting
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Suppress warnings for optional 3rd party library dependencies
+-dontwarn android.net.http.AndroidHttpClient
+-dontwarn org.apache.http.**
+-dontwarn com.github.nkzawa.**
+-dontwarn com.google.crypto.tink.**
+-dontwarn javax.naming.**
+-dontwarn org.bouncycastle.**
+-dontwarn com.nimbusds.**
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Preserve LexOne Data Models & API Data Classes
+-keep class com.app.lexone.model.** { *; }
+-keep class com.app.lexone.api.** { *; }
+-keep class com.app.lexone.eventbus.** { *; }
+
+# EventBus
+-keepattributes *Annotation*
+-keepclassmembers class * {
+    @org.greenrobot.eventbus.Subscribe <methods>;
+}
+-keep enum org.greenrobot.eventbus.ThreadMode { *; }
+
+# Retrofit & Gson
+-keepattributes Signature
+-keepattributes InnerClasses
+-keep class com.google.gson.** { *; }
+-keep class retrofit2.** { *; }
+
+# Glide
+-keep public class * extends com.bumptech.glide.module.AppGlideModule
+-keep class * implements com.bumptech.glide.module.GlideModule
+
+# Stripe
+-keep class com.stripe.** { *; }
