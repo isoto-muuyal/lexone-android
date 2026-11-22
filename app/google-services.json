@@ -82,7 +82,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:147587016825:android:0eef9321a8a8b0238f8ca8",
         "android_client_info": {
-          "package_name": "com.lexone.mobile"
+          "package_name": "com.lexone.app"
         }
       },
       "oauth_client": [
@@ -100,6 +100,14 @@
           "android_info": {
             "package_name": "com.lexone.app",
             "certificate_hash": "434729955dc8fa4b1df7abc702af652c264cb339"
+          }
+        },
+        {
+          "client_id": "147587016825-up144sdi2analcjedva0t2sjoerk65kn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lexone.app",
+            "certificate_hash": "8752a5231f5aa78357c490f5978449e63120b1bc"
           }
         },
         {
