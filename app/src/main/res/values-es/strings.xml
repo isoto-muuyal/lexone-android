@@ -26,6 +26,11 @@
     </array>
 
     <string name="no_internet_connection">Sin coneccion a internet</string>
+    <string name="paywall_upgrade_plan_title">Actualización de plan requerida</string>
+    <string name="paywall_upgrade_plan_message">Necesitas una suscripción activa para acceder a esta función.</string>
+    <string name="paywall_view_plans">Ver planes</string>
+    <string name="paywall_account_frozen_title">Cuenta inactiva</string>
+    <string name="paywall_account_frozen_message">Tu cuenta está inactiva o congelada. Por favor contacta al soporte.</string>
     <string name="name">Nombre</string>
     <string name="email">Correo</string>
     <string name="password">Contraseña</string>

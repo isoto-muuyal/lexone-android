@@ -4,7 +4,9 @@ import com.google.gson.annotations.SerializedName
 
 data class BaseResponse(
     @SerializedName("status_code") val statusCode: Int,
-    @SerializedName("message") val message: String? = null
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("authorized") val authorized: Boolean? = null,
+    @SerializedName("feature") val feature: String? = null
 )
 
 data class DespachoRosterResponse(

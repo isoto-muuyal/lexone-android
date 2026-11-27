@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">LexOne</string>
     <string name="admin_team" translatable="false">LexOne team</string>
     <string name="facebook_app_id" translatable="false">1599505850388683</string>
@@ -23,6 +23,11 @@
     </array>
 
     <string name="no_internet_connection">No internet connection</string>
+    <string name="paywall_upgrade_plan_title" tools:ignore="MissingTranslation">Plan Upgrade Required</string>
+    <string name="paywall_upgrade_plan_message" tools:ignore="MissingTranslation">You need an active subscription to access this feature.</string>
+    <string name="paywall_view_plans" tools:ignore="MissingTranslation">View Plans</string>
+    <string name="paywall_account_frozen_title" tools:ignore="MissingTranslation">Account Inactive</string>
+    <string name="paywall_account_frozen_message" tools:ignore="MissingTranslation">Your account is currently frozen or inactive. Please contact support.</string>
     <string name="name">Name</string>
     <string name="email">Email</string>
     <string name="password">Password</string>

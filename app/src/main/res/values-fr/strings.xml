@@ -1,6 +1,11 @@
 <resources>
     <string name="layout_direction">0</string>
     <string name="no_internet_connection">Pas de connexion Internet</string>
+    <string name="paywall_upgrade_plan_title">Mise à niveau requise</string>
+    <string name="paywall_upgrade_plan_message">Vous avez besoin d\'un abonnement actif pour accéder à cette fonctionnalité.</string>
+    <string name="paywall_view_plans">Voir les forfaits</string>
+    <string name="paywall_account_frozen_title">Compte inactif</string>
+    <string name="paywall_account_frozen_message">Votre compte est inactif ou suspendu. Veuillez contacter le support.</string>
     <string name="name">Nom</string>
     <string name="email">Email</string>
     <string name="password">Mot de passe</string>

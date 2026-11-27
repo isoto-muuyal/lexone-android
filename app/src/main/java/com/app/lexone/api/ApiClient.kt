@@ -29,6 +29,7 @@ object ApiClient {
     }
     private val okHttpClient: OkHttpClient = OkHttpClient().newBuilder()
         .addInterceptor(com.app.lexone.api.ApiClient.loggingInterceptor)
+        .addInterceptor(PaywallInterceptor())
         .addNetworkInterceptor(object : Interceptor {
             override fun intercept(chain: Interceptor.Chain): Response {
                 var request: Request? = null
