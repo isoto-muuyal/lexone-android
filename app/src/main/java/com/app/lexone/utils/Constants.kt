@@ -114,7 +114,7 @@ class Constants {
         const val TAG_CURRENT_PASSWORD = "current_password"
         const val TAG_NEW_PASSWORD = "new_password"
         const val TAG_IS_LOGGED_IN = "logged_in"
-        const val TAG_FACEBOOK = "facebook"
+        const val TAG_ID_TOKEN = "id_token"
         const val TAG_GOOGLE = "google"
         const val TAG_LOGIN_TYPE = "login_type"
         const val TAG_LOGIN_ID = "login_id"

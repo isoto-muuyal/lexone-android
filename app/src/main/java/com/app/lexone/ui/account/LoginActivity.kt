@@ -31,6 +31,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.auth.api.signin.GoogleSignInStatusCodes
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.tasks.Task
 import com.google.android.material.textfield.TextInputEditText
@@ -77,6 +78,7 @@ class LoginActivity : BaseActivity() {
     private var previousSate = true
 
     private lateinit var mGoogleSignInClient: GoogleSignInClient
+    private var socialIdToken: String? = null
     private var socialName: String? = null
     private var socialEmail: String? = null
     private var socialImage: String? = null
@@ -206,13 +208,11 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun initGoogleClient() {
-        // Configure sign-in to request the user's ID, email address, and basic
-        // profile. ID and basic profile are included in DEFAULT_SIGN_IN.
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(getString(R.string.default_web_client_id))
             .requestEmail()
             .build()
-        // Build a GoogleSignInClient with the options specified by gso.
-        mGoogleSignInClient = GoogleSignIn.getClient(this, gso);
+        mGoogleSignInClient = GoogleSignIn.getClient(this, gso)
     }
 
     override fun onNetworkStateChanged(isConnected: Boolean) {
@@ -255,6 +255,9 @@ class LoginActivity : BaseActivity() {
             }
             requestMap[Constants.TAG_LOGIN_TYPE] = loginType
             requestMap[Constants.TAG_LOGIN_ID] = loginId
+            if (isSocialLogin && !socialIdToken.isNullOrEmpty()) {
+                requestMap[Constants.TAG_ID_TOKEN] = socialIdToken!!
+            }
             requestMap[Constants.TAG_DEVICE_TOKEN] =
                 AppPref.getString(Constants.TAG_DEVICE_TOKEN, "").toString()
             requestMap[Constants.TAG_DEVICE_MODE] = Constants.ANDROID
@@ -446,6 +449,9 @@ class LoginActivity : BaseActivity() {
             requestMap[Constants.TAG_NAME] = socialName.toString()
             requestMap[Constants.TAG_LOGIN_TYPE] = loginType
             requestMap[Constants.TAG_LOGIN_ID] = loginId.toString()
+            if (!socialIdToken.isNullOrEmpty()) {
+                requestMap[Constants.TAG_ID_TOKEN] = socialIdToken!!
+            }
             requestMap[Constants.TAG_DEVICE_TOKEN] =
                 AppPref.getString(Constants.TAG_DEVICE_TOKEN, "").toString()
             requestMap[Constants.TAG_DEVICE_MODE] = Constants.ANDROID
@@ -645,8 +651,12 @@ class LoginActivity : BaseActivity() {
     private fun handleSignInResult(completedTask: Task<GoogleSignInAccount>) {
         try {
             val account = completedTask.getResult(ApiException::class.java)
-            // Signed in successfully, show authenticated UI.
-            Timber.tag(TAG).d("handleSignInResult %s", Gson().toJson(account))
+            val idToken = account?.idToken
+            if (idToken.isNullOrEmpty()) {
+                AppUtils.makeToast(getString(R.string.something_went_wrong))
+                return
+            }
+            socialIdToken = idToken
             socialEmail = account?.email.toString()
             socialName = account?.displayName.toString()
             if (account?.photoUrl != null) {
@@ -657,9 +667,11 @@ class LoginActivity : BaseActivity() {
             mGoogleSignInClient.signOut()
             callSocialLogin()
         } catch (e: ApiException) {
-            // The ApiException status code indicates the detailed failure reason.
-            // Please refer to the GoogleSignInStatusCodes class reference for more information.
             Timber.tag(TAG).e("signInResult:failed code= %d", e.statusCode)
+            if (e.statusCode != GoogleSignInStatusCodes.SIGN_IN_CANCELLED && e.statusCode != 12501) {
+                val errorMsg = e.localizedMessage ?: getString(R.string.something_went_wrong)
+                AppUtils.makeToast(errorMsg)
+            }
         }
     }
 

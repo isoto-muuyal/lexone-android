@@ -24,6 +24,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.auth.api.signin.GoogleSignInStatusCodes
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.tasks.Task
 import com.google.firebase.auth.FirebaseAuth
@@ -57,6 +58,7 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
     lateinit var mContext: Context
 
     private lateinit var mGoogleSignInClient: GoogleSignInClient
+    private var socialIdToken: String? = null
     private var socialName: String? = null
     private var socialEmail: String? = null
     private var socialImage: String? = null
@@ -167,7 +169,6 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
         binding.btnUserType.setOnClickListener(this)
         binding.edtMobile.setOnClickListener(this)
         binding.btnSignup.setOnClickListener(this)
-        binding.btnFacebook.setOnClickListener(this)
         binding.btnGoogle.setOnClickListener(this)
     }
 
@@ -233,13 +234,11 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun initGoogleClient() {
-        // Configure sign-in to request the user's ID, email address, and basic
-        // profile. ID and basic profile are included in DEFAULT_SIGN_IN.
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(getString(R.string.default_web_client_id))
             .requestEmail()
             .build()
-        // Build a GoogleSignInClient with the options specified by gso.
-        mGoogleSignInClient = GoogleSignIn.getClient(this, gso);
+        mGoogleSignInClient = GoogleSignIn.getClient(this, gso)
     }
 
     override fun onNetworkStateChanged(isConnected: Boolean) {
@@ -266,9 +265,6 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
             }
             R.id.btnGoogle -> {
                 onGoogleClicked()
-            }
-            R.id.btnFacebook -> {
-
             }
         }
     }
@@ -335,6 +331,9 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
 
             requestMap[Constants.TAG_LOGIN_TYPE] = loginType
             requestMap[Constants.TAG_LOGIN_ID] = loginId.toString()
+            if (!socialIdToken.isNullOrEmpty()) {
+                requestMap[Constants.TAG_ID_TOKEN] = socialIdToken!!
+            }
             requestMap[Constants.TAG_DEVICE_TOKEN] =
                 AppPref.getString(Constants.TAG_DEVICE_TOKEN, "").toString()
             requestMap[Constants.TAG_DEVICE_MODE] = Constants.ANDROID
@@ -496,6 +495,12 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
     private fun handleSignInResult(completedTask: Task<GoogleSignInAccount>) {
         try {
             val account = completedTask.getResult(ApiException::class.java)
+            val idToken = account?.idToken
+            if (idToken.isNullOrEmpty()) {
+                AppUtils.makeToast(getString(R.string.something_went_wrong))
+                return
+            }
+            socialIdToken = idToken
             socialName = account?.displayName.toString()
             socialEmail = account?.email.toString()
             loginType = Constants.TAG_GOOGLE
@@ -506,9 +511,11 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
             mGoogleSignInClient.signOut()
             callSocialLogin()
         } catch (e: ApiException) {
-            // The ApiException status code indicates the detailed failure reason.
-            // Please refer to the GoogleSignInStatusCodes class reference for more information.
             Timber.tag(TAG).e("signInResult:failed code= %s", e.message)
+            if (e.statusCode != GoogleSignInStatusCodes.SIGN_IN_CANCELLED && e.statusCode != 12501) {
+                val errorMsg = e.localizedMessage ?: getString(R.string.something_went_wrong)
+                AppUtils.makeToast(errorMsg)
+            }
         }
     }
 
@@ -521,6 +528,9 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
             requestMap[Constants.TAG_NAME] = socialName.toString()
             requestMap[Constants.TAG_LOGIN_TYPE] = loginType
             requestMap[Constants.TAG_LOGIN_ID] = loginId.toString()
+            if (!socialIdToken.isNullOrEmpty()) {
+                requestMap[Constants.TAG_ID_TOKEN] = socialIdToken!!
+            }
             requestMap[Constants.TAG_DEVICE_TOKEN] =
                 AppPref.getString(Constants.TAG_DEVICE_TOKEN, "").toString()
             requestMap[Constants.TAG_DEVICE_MODE] = Constants.ANDROID
@@ -600,15 +610,8 @@ class SignupActivity : BaseActivity(), View.OnClickListener {
                             binding.edtEmail.text = Editable.Factory.getInstance()
                                 .newEditable(if (socialEmail != null) socialEmail.toString() else "")
                             hideLoading()
-                            /*if (profileResponse?.statusCode == ApiConstants.INVALID_REQUEST) {
-                                if (profileResponse.message.equals(ApiConstants.INVALID_CREDENTIALS)) {
-                                    AppUtils.makeToast(getString(R.string.invalid_email_or_password))
-                                } else if (profileResponse.message == ApiConstants.EMAIL_ALREADY_EXISTS) {
-                                    AppUtils.makeToast(getString(R.string.email_already_exists))
-                                }
-                            } else if (profileResponse?.statusCode == ApiConstants.SERVER_ERROR) {
-                                AppUtils.makeToast(getString(R.string.something_went_wrong))
-                            }*/
+                            val msg = profileResponse?.message ?: response.body()?.message ?: getString(R.string.something_went_wrong)
+                            AppUtils.makeToast(msg)
                         }
                     }
                 }

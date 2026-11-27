@@ -147,7 +147,6 @@ class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
         binding.edtMobile.setOnClickListener(this)
 //        binding.edtLocation.setOnClickListener(this)
         binding.btnSignup.setOnClickListener(this)
-        binding.btnFacebook.setOnClickListener(this)
         binding.btnGoogle.setOnClickListener(this)
         binding.edtLocation.setOnTouchListener(object : View.OnTouchListener {
             @SuppressLint("ClickableViewAccessibility")
@@ -487,9 +486,6 @@ class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
                 checkLocation()
             }
             R.id.btnGoogle -> {
-
-            }
-            R.id.btnFacebook -> {
 
             }
             R.id.btnSignup -> {

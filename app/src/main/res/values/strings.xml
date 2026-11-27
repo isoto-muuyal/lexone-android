@@ -1,13 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">LexOne</string>
     <string name="admin_team" translatable="false">LexOne team</string>
-    <string name="facebook_app_id" translatable="false">1599505850388683</string>
-    <string name="fb_login_protocol_scheme" translatable="false">fb1599505850388683</string>
-    <string name="facebook_client_token" translatable="false">aa21f67c59c401bb8be46b6088114e9e</string>
-
-    <!--<string name="facebook_app_id" translatable="false">378524860212015</string>
-    <string name="fb_login_protocol_scheme" translatable="false">fb378524860212015</string>
-    <string name="facebook_client_token" translatable="false">f7f8d61f45c15819c09556ae1ce61a3a</string>-->
 
     <string name="default_notification_channel_id" translatable="false">lexone_notification_channel_id</string>
     <string name="layout_direction">0</string>
