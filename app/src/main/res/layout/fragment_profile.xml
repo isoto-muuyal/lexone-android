@@ -570,6 +570,116 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/casesLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="15dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/iconCases"
+                        android:layout_width="@dimen/icon_small"
+                        android:layout_height="@dimen/icon_small"
+                        android:layout_marginStart="@dimen/activity_horizontal_margin"
+                        android:layout_marginEnd="@dimen/size_0"
+                        android:padding="2dp"
+                        android:src="@drawable/portfolio"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/iconCases"
+                        app:layout_constraintTop_toTopOf="@id/iconCases">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/PrimaryTextBold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:includeFontPadding="false"
+                            android:text="@string/my_cases"
+                            android:textSize="@dimen/text_medium" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/SecondaryTextNormal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/size_5"
+                            android:layout_marginBottom="@dimen/size_0"
+                            android:text="@string/my_cases_hint"
+                            android:textSize="@dimen/text_normal" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/divider_small"
+                            android:layout_marginTop="15dp"
+                            android:background="@color/colorDivider" />
+
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/calendarLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="15dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/iconCalendar"
+                        android:layout_width="@dimen/icon_small"
+                        android:layout_height="@dimen/icon_small"
+                        android:layout_marginStart="@dimen/activity_horizontal_margin"
+                        android:layout_marginEnd="@dimen/size_0"
+                        android:padding="2dp"
+                        android:src="@drawable/calander"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/iconCalendar"
+                        app:layout_constraintTop_toTopOf="@id/iconCalendar">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/PrimaryTextBold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:includeFontPadding="false"
+                            android:text="@string/my_calendar"
+                            android:textSize="@dimen/text_medium" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/SecondaryTextNormal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/size_5"
+                            android:layout_marginBottom="@dimen/size_0"
+                            android:text="@string/my_calendar_hint"
+                            android:textSize="@dimen/text_normal" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/divider_small"
+                            android:layout_marginTop="15dp"
+                            android:background="@color/colorDivider" />
+
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/planLay"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

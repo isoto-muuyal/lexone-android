@@ -125,7 +125,33 @@ class PaywallInterceptorTest {
     }
 
     @Test
-    fun test403AccountFrozenResponse_TriggersHandler() {
+    fun testBare403Response_DoesNotTriggerPaywall() {
+        var wasTriggered = false
+        PaywallHandler.onPaywallTriggeredListener = { _, _, _, _ ->
+            wasTriggered = true
+        }
+
+        val jsonBare403 = """
+            {
+                "status_code": 403,
+                "authorized": true,
+                "message": "You cannot delete this account"
+            }
+        """.trimIndent()
+
+        val request = Request.Builder().url("https://lex-one.online/api/v1/user/account").build()
+        val chain = createChain(request = request, responseCode = 200, responseBodyJson = jsonBare403)
+
+        val interceptor = PaywallInterceptor(PaywallHandler)
+        val response = interceptor.intercept(chain)
+
+        assertNotNull(response)
+        assertFalse("Bare 403 without paywall denial must NOT trigger paywall", wasTriggered)
+        assertNull(PaywallHandler.getDeniedFeature())
+    }
+
+    @Test
+    fun test403AccountFrozenWithPaywallDenial_TriggersAccountFrozenHandler() {
         var triggeredStatusCode: Int? = null
         var triggeredMessage: String? = null
 
@@ -134,7 +160,7 @@ class PaywallInterceptorTest {
             triggeredMessage = message
         }
 
-        val json403 = """
+        val json403Frozen = """
             {
                 "status_code": 403,
                 "authorized": false,
@@ -143,7 +169,7 @@ class PaywallInterceptorTest {
         """.trimIndent()
 
         val request = Request.Builder().url("https://lex-one.online/api/v1/user/profile").build()
-        val chain = createChain(request = request, responseCode = 200, responseBodyJson = json403)
+        val chain = createChain(request = request, responseCode = 200, responseBodyJson = json403Frozen)
 
         val interceptor = PaywallInterceptor(PaywallHandler)
         val response = interceptor.intercept(chain)

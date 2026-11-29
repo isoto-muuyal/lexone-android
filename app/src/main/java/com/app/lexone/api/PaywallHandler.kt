@@ -55,7 +55,7 @@ object PaywallHandler {
 
         if (statusCode == 403) {
             showAccountFrozenDialog(activity, message)
-        } else if (statusCode == 402 || isDeniedHeader || statusCode == 200) {
+        } else {
             showUpgradePlanDialog(activity, message)
         }
     }

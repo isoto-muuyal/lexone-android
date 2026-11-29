@@ -1,10 +1,12 @@
 package com.app.lexone.ui.home.tasker
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.app.lexone.R
@@ -13,9 +15,9 @@ import com.app.lexone.api.WebApiInterface
 import com.app.lexone.app.BaseActivity
 import com.app.lexone.databinding.ActivityCalendarBinding
 import com.app.lexone.databinding.ActivityToolbarBinding
+import com.app.lexone.databinding.BottomSheetAppointmentDetailBinding
 import com.app.lexone.databinding.ItemAppointmentBinding
 import com.app.lexone.databinding.ItemAvailabilitySlotBinding
-import com.app.lexone.databinding.BottomSheetAppointmentDetailBinding
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.app.lexone.helper.LocaleManager
 import com.app.lexone.model.*
@@ -34,7 +36,7 @@ class CalendarActivity : BaseActivity() {
     private var selectedDayOfWeek: Int = 1
     private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
     private val displayFormat = SimpleDateFormat("MMMM dd, yyyy", Locale.US)
-    
+
     private var weeklyAvailability: LawyerAvailability? = null
     private val appointments = mutableListOf<Appointment>()
     private val serverSlots = mutableListOf<TimeSlot>()
@@ -55,7 +57,7 @@ class CalendarActivity : BaseActivity() {
 
     private fun initView() {
         val toolbarBinding = ActivityToolbarBinding.bind(binding.toolBar.root)
-        toolbarBinding.txtTitle.text = "Calendar"
+        toolbarBinding.txtTitle.text = getString(R.string.my_calendar)
         if (LocaleManager.isRTL()) toolbarBinding.btnBack.rotation = 180f
         toolbarBinding.btnBack.setOnClickListener { onBackPressed() }
 
@@ -102,16 +104,19 @@ class CalendarActivity : BaseActivity() {
                     if (response.isSuccessful && response.body() != null) {
                         appointments.clear()
                         appointments.addAll(response.body()!!.appointments)
-                        
-                        val filtered = appointments.filter { it.startAt.startsWith(selectedDate) }
+
+                        // Hide cancelled appointments from the active agenda list
+                        val filtered = appointments.filter {
+                            it.startAt.startsWith(selectedDate) &&
+                                    it.status != "cancelada" &&
+                                    it.status != "cancelled"
+                        }
                         renderAppointments(filtered)
                         updateSlots()
                     }
                 }
 
-                override fun onFailure(call: Call<AppointmentsResponse>, t: Throwable) {
-                    // Fail silently, maybe slots will load
-                }
+                override fun onFailure(call: Call<AppointmentsResponse>, t: Throwable) {}
             })
     }
 
@@ -131,34 +136,32 @@ class CalendarActivity : BaseActivity() {
     }
 
     private fun updateSlots() {
-        val slots = mutableListOf<EditAvailabilityActivity.TimeSlot>()
-        
+        val slots = mutableListOf<TimeSlotUIModel>()
+
         if (serverSlots.isNotEmpty()) {
-            // Use server provided slots with status (STORY-032)
             serverSlots.forEach { slot ->
                 val isBusy = slot.status == "busy"
                 val isEnabled = slot.status == "available"
-                slots.add(EditAvailabilityActivity.TimeSlot(slot.localStartTime, isEnabled, isBusy))
+                slots.add(TimeSlotUIModel(slot.localStartTime, isEnabled, isBusy))
             }
         } else {
-            // Fallback to manual calculation
             for (h in 8..20) {
                 for (m in listOf(0, 30)) {
                     val timeStr = String.format(Locale.US, "%02d:%02d", h, m)
-                    
-                    val isEnabled = weeklyAvailability?.weeklyWindows?.any { 
-                        it.dayOfWeek == selectedDayOfWeek && it.startTime <= timeStr && it.endTime > timeStr && it.enabled 
+
+                    val isEnabled = weeklyAvailability?.weeklyWindows?.any {
+                        it.dayOfWeek == selectedDayOfWeek && it.startTime <= timeStr && it.endTime > timeStr && it.enabled
                     } ?: false
-                    
-                    val isBusy = appointments.any { 
-                        it.startAt.startsWith(selectedDate) && it.startAt.contains(timeStr) && it.status != "cancelled" 
+
+                    val isBusy = appointments.any {
+                        it.startAt.startsWith(selectedDate) && it.startAt.contains(timeStr) && it.status != "cancelled" && it.status != "cancelada"
                     }
-                    
-                    slots.add(EditAvailabilityActivity.TimeSlot(timeStr, isEnabled, isBusy))
+
+                    slots.add(TimeSlotUIModel(timeStr, isEnabled, isBusy))
                 }
             }
         }
-        
+
         binding.rvSlots.adapter = SlotsAdapter(slots)
     }
 
@@ -171,12 +174,18 @@ class CalendarActivity : BaseActivity() {
         }
     }
 
+    data class TimeSlotUIModel(
+        val time: String,
+        val isEnabled: Boolean,
+        val isBusy: Boolean
+    )
+
     override fun onNetworkStateChanged(isConnected: Boolean) {}
 
-    inner class SlotsAdapter(private val list: List<EditAvailabilityActivity.TimeSlot>) : 
+    inner class SlotsAdapter(private val list: List<TimeSlotUIModel>) :
         RecyclerView.Adapter<SlotsAdapter.ViewHolder>() {
-        
-        inner class ViewHolder(val itemBinding: ItemAvailabilitySlotBinding) : 
+
+        inner class ViewHolder(val itemBinding: ItemAvailabilitySlotBinding) :
             RecyclerView.ViewHolder(itemBinding.root)
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -211,8 +220,8 @@ class CalendarActivity : BaseActivity() {
             val item = list[position]
             holder.itemBinding.txtTitle.text = item.title
             holder.itemBinding.txtClient.text = "Client: ${item.clientName}"
-            holder.itemBinding.txtStatus.text = item.paymentStatus.uppercase()
-            
+            holder.itemBinding.txtStatus.text = getStatusLabel(item.status)
+
             try {
                 val time = item.startAt.substring(11, 16)
                 holder.itemBinding.txtTime.text = time
@@ -228,22 +237,99 @@ class CalendarActivity : BaseActivity() {
         override fun getItemCount(): Int = list.size
     }
 
+    private fun getStatusLabel(status: String): String {
+        return when (status.lowercase()) {
+            "completada", "completed" -> getString(R.string.mark_completed)
+            "no_asistio", "no_show" -> getString(R.string.mark_no_show)
+            "cancelada", "cancelled" -> getString(R.string.cancel_appointment)
+            else -> status.uppercase()
+        }
+    }
+
     private fun showAppointmentDetail(appt: Appointment) {
         val sheetBinding = BottomSheetAppointmentDetailBinding.inflate(layoutInflater)
         val dialog = BottomSheetDialog(this, R.style.BottomSheetDialog)
         dialog.setContentView(sheetBinding.root)
 
         sheetBinding.txtTitle.text = appt.title
-        sheetBinding.txtDateTime.text = "${appt.startAt.substring(0, 10)} ${appt.startAt.substring(11, 16)}"
+        sheetBinding.txtDateTime.text = try {
+            "${appt.startAt.substring(0, 10)} ${appt.startAt.substring(11, 16)}"
+        } catch (e: Exception) {
+            appt.startAt
+        }
         sheetBinding.txtClient.text = appt.clientName
         sheetBinding.txtType.text = appt.type.replace("-", " ").replaceFirstChar { it.uppercase() }
-        sheetBinding.txtNotes.text = if (appt.notes.isEmpty()) "No notes" else appt.notes
+        sheetBinding.txtNotes.text = if (appt.notes.isBlank()) "No notes" else appt.notes
+        sheetBinding.txtStatus.text = getStatusLabel(appt.status)
 
-        sheetBinding.btnEdit.setOnClickListener {
-            // TODO: EditAppointmentActivity
-            AppUtils.makeToast("Edit feature coming soon")
+        // Set status badge color
+        when (appt.status.lowercase()) {
+            "completada", "completed" -> sheetBinding.txtStatus.setBackgroundColor(ContextCompat.getColor(this, R.color.colorGreenText))
+            "no_asistio", "no_show", "cancelada", "cancelled" -> sheetBinding.txtStatus.setBackgroundColor(ContextCompat.getColor(this, R.color.chatColorRed))
+            else -> sheetBinding.txtStatus.setBackgroundColor(ContextCompat.getColor(this, R.color.colorAccent))
+        }
+
+        // Action: Call Client
+        sheetBinding.btnCallClient.setOnClickListener {
+            dialog.dismiss()
+            val phone = if (appt.notes.contains("+")) {
+                appt.notes.filter { it.isDigit() || it == '+' }
+            } else ""
+            if (phone.isNotBlank()) {
+                val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
+                startActivity(intent)
+            } else {
+                AppUtils.makeToast("Client contact info unavailable")
+            }
+        }
+
+        // Action: Mark Completed
+        sheetBinding.btnMarkCompleted.setOnClickListener {
+            dialog.dismiss()
+            updateStatus(appt.appointmentId, "completada")
+        }
+
+        // Action: Mark No-Show
+        sheetBinding.btnMarkNoShow.setOnClickListener {
+            dialog.dismiss()
+            updateStatus(appt.appointmentId, "no_asistio")
+        }
+
+        // Action: Cancel Appointment with Confirmation
+        sheetBinding.btnCancel.setOnClickListener {
+            dialog.dismiss()
+            AlertDialog.Builder(this)
+                .setTitle(R.string.cancel_appointment)
+                .setMessage(R.string.confirm_cancel_appointment)
+                .setPositiveButton(android.R.string.ok) { confirmDialog, _ ->
+                    confirmDialog.dismiss()
+                    updateStatus(appt.appointmentId, "cancelada")
+                }
+                .setNegativeButton(android.R.string.cancel) { confirmDialog, _ ->
+                    confirmDialog.dismiss()
+                }
+                .show()
         }
 
         dialog.show()
+    }
+
+    private fun updateStatus(appointmentId: String, newStatus: String) {
+        ApiClient.createWebService(WebApiInterface::class.java)
+            .updateAppointmentStatus(appointmentId, newStatus)
+            .enqueue(object : Callback<BaseResponse> {
+                override fun onResponse(call: Call<BaseResponse>, response: Response<BaseResponse>) {
+                    if (response.isSuccessful) {
+                        AppUtils.makeToast(getString(R.string.saved_successfully))
+                        loadAppointments()
+                    } else {
+                        AppUtils.makeToast(getString(R.string.something_went_wrong))
+                    }
+                }
+
+                override fun onFailure(call: Call<BaseResponse>, t: Throwable) {
+                    AppUtils.makeToast(getString(R.string.something_went_wrong))
+                }
+            })
     }
 }

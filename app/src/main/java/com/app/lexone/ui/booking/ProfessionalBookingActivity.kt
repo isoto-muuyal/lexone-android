@@ -171,16 +171,22 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
         setPriceUI()
     }
 
+    private var selectedSlotTime: String? = null
+
     private fun loadAvailableSlots() {
         val tasker = taskerId ?: return
         val date = selectedDate ?: return
-        
+        val bookingType = "online"
+
         ApiClient.createWebService(WebApiInterface::class.java)
-            .getAvailableSlots(tasker, date, date)
+            .getAvailableSlots(tasker, date, date, bookingType, includeBooked = 1)
             .enqueue(object : Callback<AvailableSlotsResponse> {
                 override fun onResponse(call: Call<AvailableSlotsResponse>, response: Response<AvailableSlotsResponse>) {
                     if (response.isSuccessful && response.body() != null) {
                         renderSlots(response.body()!!.slots)
+                    } else if (response.code() == 409) {
+                        AppUtils.makeToast(getString(R.string.slot_conflict_error))
+                        loadAvailableSlots()
                     }
                 }
                 override fun onFailure(call: Call<AvailableSlotsResponse>, t: Throwable) {
@@ -190,26 +196,31 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
     }
 
     private fun renderSlots(apiSlots: List<TimeSlot>) {
-        val displaySlots = mutableListOf<EditAvailabilityActivity.TimeSlot>()
-        // Generate potential slots from 8:00 to 20:00 (30 min intervals)
-        for (h in 8..20) {
-            for (m in listOf(0, 30)) {
-                val timeStr = String.format(Locale.US, "%02d:%02d", h, m)
-                val isAvailable = apiSlots.any { it.localStartTime == timeStr }
-                displaySlots.add(EditAvailabilityActivity.TimeSlot(timeStr, isAvailable, !isAvailable))
-            }
+        val displaySlots = apiSlots.map { slot ->
+            SlotUIModel(
+                time = slot.localStartTime,
+                status = slot.status ?: "available",
+                isSelected = (selectedSlotTime == slot.localStartTime)
+            )
         }
-        
+
         slotsAdapter = SlotsAdapter(displaySlots) { slot ->
-            // Selection logic: Update UI with selected slot
+            selectedSlotTime = slot.time
+            renderSlots(apiSlots)
             binding.toolBar.txtTitle.text = getString(R.string.booking) + " at " + slot.time
         }
         binding.rvTimeSlots.adapter = slotsAdapter
     }
 
+    data class SlotUIModel(
+        val time: String,
+        val status: String,
+        val isSelected: Boolean
+    )
+
     inner class SlotsAdapter(
-        private val list: List<EditAvailabilityActivity.TimeSlot>,
-        private val onClick: (EditAvailabilityActivity.TimeSlot) -> Unit
+        private val list: List<SlotUIModel>,
+        private val onClick: (SlotUIModel) -> Unit
     ) : RecyclerView.Adapter<SlotsAdapter.ViewHolder>() {
 
         inner class ViewHolder(val itemBinding: ItemAvailabilitySlotBinding) :
@@ -222,14 +233,28 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val item = list[position]
             holder.itemBinding.txtTime.text = item.time
-            if (item.isEnabled) {
-                holder.itemBinding.txtTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorBlack))
-                holder.itemBinding.root.setCardBackgroundColor(ContextCompat.getColor(mContext, R.color.colorWhite))
-            } else {
-                holder.itemBinding.txtTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorSecondaryText))
-                holder.itemBinding.root.setCardBackgroundColor(ContextCompat.getColor(mContext, R.color.colorGray))
+
+            when {
+                item.isSelected -> {
+                    // Selected slot (Blue)
+                    holder.itemBinding.txtTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorWhite))
+                    holder.itemBinding.root.setCardBackgroundColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
+                }
+                item.status == "available" -> {
+                    // Available slot (Green)
+                    holder.itemBinding.txtTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorWhite))
+                    holder.itemBinding.root.setCardBackgroundColor(ContextCompat.getColor(mContext, R.color.colorGreenText))
+                }
+                else -> {
+                    // Busy or Unavailable slot (Grey)
+                    holder.itemBinding.txtTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorSecondaryText))
+                    holder.itemBinding.root.setCardBackgroundColor(ContextCompat.getColor(mContext, R.color.colorGray))
+                }
             }
-            holder.itemBinding.root.setOnClickListener { if (item.isEnabled) onClick(item) }
+
+            holder.itemBinding.root.setOnClickListener {
+                if (item.status == "available") onClick(item)
+            }
         }
 
         override fun getItemCount(): Int = list.size

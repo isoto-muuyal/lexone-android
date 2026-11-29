@@ -11,20 +11,28 @@ import com.app.lexone.api.ApiClient
 import com.app.lexone.api.WebApiInterface
 import com.app.lexone.databinding.FragmentFindLawyerBinding
 import com.app.lexone.helper.LocaleManager
-import com.app.lexone.model.SearchLawyersResponse
+import com.app.lexone.model.AgentChatMessage
+import com.app.lexone.model.AgentRequest
+import com.app.lexone.model.AgentResponse
 import com.app.lexone.ui.home.HomeActivity
 import com.app.lexone.ui.home.profile.tasker.ViewTaskerActivity
 import com.app.lexone.utils.AppUtils
 import com.app.lexone.utils.Constants
+import com.app.lexone.utils.GetSet
+import com.app.lexone.utils.PrefUtils
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import kotlin.random.Random
 
 class FindLawyerFragment : Fragment() {
 
     private lateinit var binding: FragmentFindLawyerBinding
     private lateinit var activity: HomeActivity
     private lateinit var adapter: FindLawyerAdapter
+
+    private val chatHistory = mutableListOf<AgentChatMessage>()
+    private var isFirstMessage = true
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -39,9 +47,9 @@ class FindLawyerFragment : Fragment() {
         activity = requireActivity() as HomeActivity
 
         initView()
-        
-        // Initial AI message
-        adapter.addMessage(ChatMessage("Hello! I am your LexOne legal assistant. How can I help you find the right lawyer today?", false))
+
+        // Initial AI greeting message
+        adapter.addMessage(ChatMessage("Hello! I am your LexOne legal assistant. How can I help you find the right lawyer today?", isUser = false))
     }
 
     private fun initView() {
@@ -52,45 +60,86 @@ class FindLawyerFragment : Fragment() {
         }
 
         adapter = FindLawyerAdapter { lawyer ->
-            val intent = Intent(activity, ViewTaskerActivity::class.java)
-            intent.putExtra(Constants.TAG_TASKER_ID, lawyer.userId)
-            startActivity(intent)
+            lawyer.userId?.let { userId ->
+                val intent = Intent(activity, ViewTaskerActivity::class.java)
+                intent.putExtra(Constants.TAG_TASKER_ID, userId)
+                startActivity(intent)
+            }
         }
         binding.rvChat.adapter = adapter
 
         binding.btnSend.setOnClickListener {
             val message = binding.edtMessage.text.toString().trim()
             if (message.isNotEmpty()) {
-                performSearch(message)
+                performAgentSearch(message)
             }
         }
     }
 
-    private fun performSearch(query: String) {
-        adapter.addMessage(ChatMessage(query, true))
+    private fun getTypingMessage(): String {
+        return if (isFirstMessage) {
+            getString(R.string.thinking_first_message)
+        } else {
+            if (Random.nextBoolean()) {
+                getString(R.string.thinking_subsequent_1)
+            } else {
+                getString(R.string.thinking_subsequent_2)
+            }
+        }
+    }
+
+    private fun performAgentSearch(userMessage: String) {
+        adapter.addMessage(ChatMessage(userMessage, isUser = true))
         binding.edtMessage.setText("")
         binding.rvChat.scrollToPosition(adapter.itemCount - 1)
 
+        val typingText = getTypingMessage()
+        adapter.addMessage(ChatMessage(typingText, isUser = false, isTyping = true))
+        binding.rvChat.scrollToPosition(adapter.itemCount - 1)
+
+        val userLocation = PrefUtils.getString(Constants.TAG_LOCATION, "")
+            ?.ifEmpty { GetSet.getLocation() } ?: ""
+
+        val request = AgentRequest(
+            message = userMessage,
+            history = chatHistory.toList(),
+            location = userLocation
+        )
+
         ApiClient.createWebService(WebApiInterface::class.java)
-            .searchLawyers(query)
-            .enqueue(object : Callback<SearchLawyersResponse> {
-                override fun onResponse(call: Call<SearchLawyersResponse>, response: Response<SearchLawyersResponse>) {
+            .sendAgentMessage(request)
+            .enqueue(object : Callback<AgentResponse> {
+                override fun onResponse(call: Call<AgentResponse>, response: Response<AgentResponse>) {
+                    adapter.removeTypingMessage()
+
                     if (response.isSuccessful && response.body() != null) {
-                        val lawyers = response.body()!!.lawyers
-                        if (lawyers.isEmpty()) {
-                            adapter.addMessage(ChatMessage("I couldn't find any lawyers matching your criteria. Try different keywords.", false))
+                        val agentResp = response.body()!!
+                        if (agentResp.statusCode == 200) {
+                            isFirstMessage = false
+
+                            val replyText = agentResp.reply
+                            if (!replyText.isNullOrBlank()) {
+                                adapter.addMessage(ChatMessage(replyText, isUser = false))
+                            }
+
+                            if (agentResp.type == "results" && !agentResp.lawyers.isNullOrEmpty()) {
+                                adapter.addMessage(ChatMessage("", isUser = false, lawyers = agentResp.lawyers))
+                            }
+
+                            chatHistory.add(AgentChatMessage(role = "user", text = userMessage))
+                            chatHistory.add(AgentChatMessage(role = "model", text = replyText ?: ""))
                         } else {
-                            adapter.addMessage(ChatMessage("I found ${lawyers.size} lawyers that might be able to help you:", false))
-                            adapter.addMessage(ChatMessage("", false, lawyers))
+                            adapter.addMessage(ChatMessage(getString(R.string.chat_error_try_again), isUser = false))
                         }
                     } else {
-                        adapter.addMessage(ChatMessage("Sorry, I'm having trouble connecting to the network. Please try again later.", false))
+                        adapter.addMessage(ChatMessage(getString(R.string.chat_error_try_again), isUser = false))
                     }
                     binding.rvChat.scrollToPosition(adapter.itemCount - 1)
                 }
 
-                override fun onFailure(call: Call<SearchLawyersResponse>, t: Throwable) {
-                    adapter.addMessage(ChatMessage("Something went wrong. Please check your connection.", false))
+                override fun onFailure(call: Call<AgentResponse>, t: Throwable) {
+                    adapter.removeTypingMessage()
+                    adapter.addMessage(ChatMessage(getString(R.string.chat_error_try_again), isUser = false))
                     binding.rvChat.scrollToPosition(adapter.itemCount - 1)
                 }
             })

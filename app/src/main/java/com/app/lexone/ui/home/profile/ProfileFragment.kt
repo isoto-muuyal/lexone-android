@@ -31,6 +31,8 @@ import com.app.lexone.ui.help.HelpActivity
 import com.app.lexone.ui.home.HomeActivity
 import com.app.lexone.ui.home.profile.tasker.PortfolioActivity
 import com.app.lexone.ui.home.profile.tasker.VerificationActivity
+import com.app.lexone.ui.home.tasker.CalendarActivity
+import com.app.lexone.ui.home.tasker.CasesActivity
 import com.app.lexone.ui.image.FullScreenImageActivity
 import com.app.lexone.ui.mybookings.MyBookingsActivity
 import com.app.lexone.ui.needs.MyNeedsActivity
@@ -94,6 +96,8 @@ class ProfileFragment : Fragment() {
             binding.portfolioLay.visibility = View.VISIBLE
             binding.certificateLay.visibility = View.VISIBLE
             binding.clientsLay.visibility = View.VISIBLE
+            binding.casesLay.visibility = View.VISIBLE
+            binding.calendarLay.visibility = View.VISIBLE
             binding.planLay.visibility = View.VISIBLE
             binding.needsLay.visibility = View.GONE
             binding.txtBookings.text = getString(R.string.my_tasks)
@@ -146,6 +150,18 @@ class ProfileFragment : Fragment() {
         binding.clientsLay.setOnClickListener {
             AppUtils.preventMultiClick(binding.clientsLay)
             val intent = Intent(activity.mContext, com.app.lexone.ui.home.tasker.ClientsActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.casesLay.setOnClickListener {
+            AppUtils.preventMultiClick(binding.casesLay)
+            val intent = Intent(activity.mContext, CasesActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.calendarLay.setOnClickListener {
+            AppUtils.preventMultiClick(binding.calendarLay)
+            val intent = Intent(activity.mContext, CalendarActivity::class.java)
             startActivity(intent)
         }
 

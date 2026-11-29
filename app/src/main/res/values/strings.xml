@@ -21,6 +21,33 @@
     <string name="paywall_view_plans" tools:ignore="MissingTranslation">View Plans</string>
     <string name="paywall_account_frozen_title" tools:ignore="MissingTranslation">Account Inactive</string>
     <string name="paywall_account_frozen_message" tools:ignore="MissingTranslation">Your account is currently frozen or inactive. Please contact support.</string>
+    <string name="thinking_first_message" tools:ignore="MissingTranslation">Thinking of the best option, please wait...</string>
+    <string name="thinking_subsequent_1" tools:ignore="MissingTranslation">Thinking...</string>
+    <string name="thinking_subsequent_2" tools:ignore="MissingTranslation">Searching...</string>
+    <string name="chat_error_try_again" tools:ignore="MissingTranslation">Something went wrong. Please try again.</string>
+    <string name="my_cases" tools:ignore="MissingTranslation">My Cases</string>
+    <string name="my_cases_hint" tools:ignore="MissingTranslation">View and manage my cases</string>
+    <string name="my_calendar" tools:ignore="MissingTranslation">My Calendar</string>
+    <string name="my_calendar_hint" tools:ignore="MissingTranslation">View and manage my appointments</string>
+    <string name="slot_duration" tools:ignore="MissingTranslation">Slot Duration</string>
+    <string name="use_device_timezone" tools:ignore="MissingTranslation">Use device time zone</string>
+    <string name="default_schedule_notice" tools:ignore="MissingTranslation">Default 9-5 schedule active. Save changes to set a custom schedule.</string>
+    <string name="invalid_time_range" tools:ignore="MissingTranslation">End time must be after start time for enabled days.</string>
+    <string name="mark_completed" tools:ignore="MissingTranslation">Mark Completed</string>
+    <string name="mark_no_show" tools:ignore="MissingTranslation">Mark No-Show</string>
+    <string name="cancel_appointment" tools:ignore="MissingTranslation">Cancel Appointment</string>
+    <string name="call_client" tools:ignore="MissingTranslation">Call Client</string>
+    <string name="confirm_cancel_appointment" tools:ignore="MissingTranslation">Are you sure you want to cancel this appointment?</string>
+    <string name="slot_conflict_error" tools:ignore="MissingTranslation">This time slot is no longer available. Re-loading slots.</string>
+    <string name="view_profile" tools:ignore="MissingTranslation">View Profile</string>
+    <string name="saved_successfully" tools:ignore="MissingTranslation">Saved successfully</string>
+    <string name="sunday" tools:ignore="MissingTranslation">Sunday</string>
+    <string name="monday" tools:ignore="MissingTranslation">Monday</string>
+    <string name="tuesday" tools:ignore="MissingTranslation">Tuesday</string>
+    <string name="wednesday" tools:ignore="MissingTranslation">Wednesday</string>
+    <string name="thursday" tools:ignore="MissingTranslation">Thursday</string>
+    <string name="friday" tools:ignore="MissingTranslation">Friday</string>
+    <string name="saturday" tools:ignore="MissingTranslation">Saturday</string>
     <string name="name">Name</string>
     <string name="email">Email</string>
     <string name="password">Password</string>

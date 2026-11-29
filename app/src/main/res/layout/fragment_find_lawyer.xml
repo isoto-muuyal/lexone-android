@@ -36,6 +36,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="Type your legal query..."
+            android:textColor="@color/colorBlack"
+            android:textColorHint="@color/colorSecondaryText"
             android:padding="12dp"
             android:background="@drawable/bg_chat_input"
             android:maxLines="4" />

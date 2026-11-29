@@ -132,6 +132,13 @@ interface WebApiInterface {
     @GET(Constants.PATH_APPOINTMENTS + "/{tasker_id}")
     fun getAppointments(@Path("tasker_id") taskerId: String): Call<AppointmentsResponse>
 
+    @FormUrlEncoded
+    @PUT("tasker/appointments/{appointment_id}")
+    fun updateAppointmentStatus(
+        @Path("appointment_id") appointmentId: String,
+        @Field("status") status: String
+    ): Call<BaseResponse>
+
     @GET("tasker/{tasker_id}/availability")
     fun getAvailability(@Path("tasker_id") taskerId: String): Call<AvailabilityResponse>
 
@@ -141,6 +148,9 @@ interface WebApiInterface {
         @Body availability: LawyerAvailability
     ): Call<AvailabilityResponse>
 
+    @POST("lawyers/agent")
+    fun sendAgentMessage(@Body request: AgentRequest): Call<AgentResponse>
+
     @GET("lawyers/search")
     fun searchLawyers(@Query("q") query: String? = null): Call<SearchLawyersResponse>
 
@@ -149,7 +159,8 @@ interface WebApiInterface {
         @Path("tasker_id") taskerId: String,
         @Query("from") from: String,
         @Query("to") to: String,
-        @Query("type") type: String = "online"
+        @Query("type") type: String = "online",
+        @Query("include_booked") includeBooked: Int = 1
     ): Call<AvailableSlotsResponse>
 
     @GET("tasker/plan/{tasker_id}")

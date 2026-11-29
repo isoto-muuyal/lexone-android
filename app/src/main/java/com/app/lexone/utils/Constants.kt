@@ -17,7 +17,7 @@ class Constants {
     const val FILE_UPLOAD_URL = "$LIVE_URL$LIVE_URL_IMAGE"
 
     // LexOne New Node API (Web API)
-    const val WEB_API_URL = "https://lex-one.online/web/api/v1/"
+    const val WEB_API_URL = "https://api.lex-one.online/web/api/v1/"
 
     const val PATH_DESPACHO_SIGNUP = "despacho/signup"
     const val PATH_DESPACHO_SIGNIN = "despacho/signin"

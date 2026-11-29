@@ -170,10 +170,14 @@ data class AvailabilityResponse(
 )
 
 data class LawyerAvailability(
-    @SerializedName("tasker_id") val taskerId: String,
-    @SerializedName("timezone") val timezone: String,
-    @SerializedName("slot_duration_minutes") val slotDuration: Int,
-    @SerializedName("weekly_windows") val weeklyWindows: List<AvailabilityWindow>
+    @SerializedName("tasker_id") val taskerId: String? = null,
+    @SerializedName("timezone") val timezone: String? = null,
+    @SerializedName("slot_duration_minutes") val slotDuration: Int = 60,
+    @SerializedName("buffer_minutes") val bufferMinutes: Int? = 15,
+    @SerializedName("min_notice_minutes") val minNoticeMinutes: Int? = 60,
+    @SerializedName("booking_window_days") val bookingWindowDays: Int? = 30,
+    @SerializedName("is_default") val isDefault: Boolean? = false,
+    @SerializedName("weekly_windows") val weeklyWindows: List<AvailabilityWindow> = emptyList()
 )
 
 data class AvailabilityWindow(
@@ -208,4 +212,35 @@ data class Appointment(
     @SerializedName("price_amount") val priceAmount: Int,
     @SerializedName("currency") val currency: String,
     @SerializedName("paid_at") val paidAt: String?
+)
+
+data class AgentRequest(
+    @SerializedName("message") val message: String,
+    @SerializedName("history") val history: List<AgentChatMessage> = emptyList(),
+    @SerializedName("location") val location: String = ""
+)
+
+data class AgentChatMessage(
+    @SerializedName("role") val role: String,
+    @SerializedName("text") val text: String
+)
+
+data class AgentResponse(
+    @SerializedName("status_code") val statusCode: Int? = null,
+    @SerializedName("type") val type: String? = null,
+    @SerializedName("reply") val reply: String? = null,
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("lawyers") val lawyers: List<AgentLawyer>? = null,
+    @SerializedName("authorized") val authorized: Boolean? = null,
+    @SerializedName("feature") val feature: String? = null
+)
+
+data class AgentLawyer(
+    @SerializedName("user_id") val userId: String? = null,
+    @SerializedName("name") val name: String? = null,
+    @SerializedName("about") val about: String? = null,
+    @SerializedName("rating") val rating: String? = null,
+    @SerializedName("location") val location: String? = null,
+    @SerializedName("user_image") val userImage: String? = null,
+    @SerializedName("plan") val plan: String? = null
 )

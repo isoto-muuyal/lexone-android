@@ -9,16 +9,26 @@ import com.app.lexone.R
 import com.app.lexone.databinding.ItemChatTextReceiveBinding
 import com.app.lexone.databinding.ItemChatTextSentBinding
 import com.app.lexone.databinding.ItemLawyerCardBinding
-import com.app.lexone.model.Lawyer
+import com.app.lexone.model.AgentLawyer
 import com.bumptech.glide.Glide
 
-class FindLawyerAdapter(private val onLawyerClick: (Lawyer) -> Unit) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class FindLawyerAdapter(
+    private val onLawyerClick: (AgentLawyer) -> Unit
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private val messages = mutableListOf<ChatMessage>()
 
     fun addMessage(message: ChatMessage) {
         messages.add(message)
         notifyItemInserted(messages.size - 1)
+    }
+
+    fun removeTypingMessage() {
+        val index = messages.indexOfFirst { it.isTyping }
+        if (index != -1) {
+            messages.removeAt(index)
+            notifyItemRemoved(index)
+        }
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -39,7 +49,6 @@ class FindLawyerAdapter(private val onLawyerClick: (Lawyer) -> Unit) : RecyclerV
         }
     }
 
-    // Better way: Create a dedicated horizontal list layout for lawyers.
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val message = messages[position]
         when (holder) {
@@ -69,9 +78,8 @@ class FindLawyerAdapter(private val onLawyerClick: (Lawyer) -> Unit) : RecyclerV
     }
 
     inner class LawyersViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        // This will contain a horizontal RecyclerView
         private val rv = view as RecyclerView
-        fun bind(lawyers: List<Lawyer>) {
+        fun bind(lawyers: List<AgentLawyer>) {
             rv.layoutManager = LinearLayoutManager(rv.context, LinearLayoutManager.HORIZONTAL, false)
             rv.adapter = object : RecyclerView.Adapter<LawyerCardViewHolder>() {
                 override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LawyerCardViewHolder {
@@ -86,12 +94,22 @@ class FindLawyerAdapter(private val onLawyerClick: (Lawyer) -> Unit) : RecyclerV
     }
 
     inner class LawyerCardViewHolder(val binding: ItemLawyerCardBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(lawyer: Lawyer) {
-            binding.txtName.text = lawyer.name
-            binding.txtSpecialty.text = lawyer.about
-            binding.ratingBar.rating = lawyer.rating?.toFloat() ?: 0f
-            Glide.with(binding.ivLawyer).load(lawyer.userImage).placeholder(R.drawable.default_user_image).into(binding.ivLawyer)
+        fun bind(lawyer: AgentLawyer) {
+            binding.txtName.text = lawyer.name ?: ""
+            binding.txtSpecialty.text = lawyer.about ?: ""
+            if (!lawyer.location.isNullOrBlank()) {
+                binding.txtLocation.text = lawyer.location
+                binding.txtLocation.visibility = View.VISIBLE
+            } else {
+                binding.txtLocation.visibility = View.GONE
+            }
+            binding.ratingBar.rating = lawyer.rating?.toFloatOrNull() ?: 0f
+            Glide.with(binding.ivLawyer)
+                .load(lawyer.userImage)
+                .placeholder(R.drawable.default_user_image)
+                .into(binding.ivLawyer)
             binding.btnViewProfile.setOnClickListener { onLawyerClick(lawyer) }
+            binding.root.setOnClickListener { onLawyerClick(lawyer) }
         }
     }
 
@@ -102,4 +120,9 @@ class FindLawyerAdapter(private val onLawyerClick: (Lawyer) -> Unit) : RecyclerV
     }
 }
 
-data class ChatMessage(val text: String, val isUser: Boolean, val lawyers: List<Lawyer>? = null)
+data class ChatMessage(
+    val text: String,
+    val isUser: Boolean,
+    val lawyers: List<AgentLawyer>? = null,
+    val isTyping: Boolean = false
+)

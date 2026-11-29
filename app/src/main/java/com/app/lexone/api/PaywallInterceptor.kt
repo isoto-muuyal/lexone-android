@@ -34,10 +34,10 @@ class PaywallInterceptor(
         val feature = paywallResp?.feature
         val message = paywallResp?.message
 
-        val isAccountFrozenTriggered = (statusCode == 403)
-        val isPaywallTriggered = !isAccountFrozenTriggered && ((statusCode == 402) || isDeniedHeader || (authorized == false))
+        val isAuthorizedFalse = authorized == false
+        val isPaywallDenied = isAuthorizedFalse || isDeniedHeader
 
-        if (isPaywallTriggered || isAccountFrozenTriggered) {
+        if (isPaywallDenied) {
             paywallHandler.handlePaywall(
                 statusCode = statusCode,
                 message = message,
