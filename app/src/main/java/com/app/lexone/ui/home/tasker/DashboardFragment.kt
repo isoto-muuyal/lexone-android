@@ -277,6 +277,35 @@ class DashboardFragment : Fragment(), OnItemClicked {
             })
     }
 
+    override fun onResume() {
+        super.onResume()
+        checkLawyerApprovalProfile()
+    }
+
+    private fun checkLawyerApprovalProfile() {
+        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "") == Constants.TAG_USER) return
+
+        val requestMap = HashMap<String, String>()
+        requestMap[Constants.TAG_USER_ID] = GetSet.getUserId()
+
+        apiInterface.getTaskerProfile(requestMap).enqueue(object : Callback<ProfileResponse> {
+            override fun onResponse(call: Call<ProfileResponse>, response: Response<ProfileResponse>) {
+                if (response.isSuccessful && response.body() != null) {
+                    val profileResponse = response.body()!!
+                    if (profileResponse.statusCode == ApiConstants.OK) {
+                        PrefUtils.save(Constants.TAG_PROFILE_VERIFIED, profileResponse.profileVerified)
+                        GetSet.setProfileVerified(profileResponse.profileVerified)
+                        PrefUtils.save(Constants.TAG_PLAN, profileResponse.plan ?: "")
+                        GetSet.setPlan(profileResponse.plan ?: "")
+                        setApproveLay()
+                    }
+                }
+            }
+
+            override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {}
+        })
+    }
+
     private fun setApproveLay() {
         Log.d(TAG, "setApproveLay: plan=${GetSet.getPlan()}")
         

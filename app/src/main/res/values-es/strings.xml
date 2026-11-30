@@ -43,6 +43,7 @@
     <string name="confirm_cancel_appointment">¿Estás seguro de que deseas cancelar esta cita?</string>
     <string name="slot_conflict_error">Este horario ya no está disponible. Recargando horarios.</string>
     <string name="view_profile">Ver perfil</string>
+    <string name="account_plan">Plan de la cuenta</string>
     <string name="saved_successfully">Guardado correctamente</string>
     <string name="sunday">Domingo</string>
     <string name="monday">Lunes</string>

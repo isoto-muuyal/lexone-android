@@ -8,6 +8,7 @@ import android.os.Looper
 import com.app.lexone.R
 import com.app.lexone.app.App
 import com.app.lexone.ui.home.profile.tasker.AccountPlanActivity
+import com.app.lexone.utils.AppUtils
 
 object PaywallHandler {
     @Volatile
@@ -63,7 +64,8 @@ object PaywallHandler {
     private fun showUpgradePlanDialog(activity: Activity, serverMessage: String?) {
         isDialogShowing = true
         val title = activity.getString(R.string.paywall_upgrade_plan_title)
-        val msg = if (!serverMessage.isNullOrBlank()) serverMessage else activity.getString(R.string.paywall_upgrade_plan_message)
+        val rawMsg = if (!serverMessage.isNullOrBlank()) serverMessage else activity.getString(R.string.paywall_upgrade_plan_message)
+        val msg = AppUtils.lawyerWording(rawMsg)
 
         val builder = AlertDialog.Builder(activity)
             .setTitle(title)
@@ -90,7 +92,8 @@ object PaywallHandler {
     private fun showAccountFrozenDialog(activity: Activity, serverMessage: String?) {
         isDialogShowing = true
         val title = activity.getString(R.string.paywall_account_frozen_title)
-        val msg = if (!serverMessage.isNullOrBlank()) serverMessage else activity.getString(R.string.paywall_account_frozen_message)
+        val rawMsg = if (!serverMessage.isNullOrBlank()) serverMessage else activity.getString(R.string.paywall_account_frozen_message)
+        val msg = AppUtils.lawyerWording(rawMsg)
 
         val builder = AlertDialog.Builder(activity)
             .setTitle(title)

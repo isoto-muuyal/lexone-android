@@ -10,6 +10,8 @@ import com.app.lexone.databinding.ActivityAccountPlanBinding
 import com.app.lexone.databinding.ActivityToolbarBinding
 import com.app.lexone.helper.LocaleManager
 import com.app.lexone.model.PlanResponse
+import com.app.lexone.model.SubscriptionInfo
+import com.app.lexone.model.SubscriptionMeResponse
 import com.app.lexone.utils.AppUtils
 import com.app.lexone.utils.GetSet
 import retrofit2.Call
@@ -26,20 +28,65 @@ class AccountPlanActivity : BaseActivity() {
         setContentView(binding.root)
 
         initView()
-        loadPlan()
+        loadSubscriptionOrPlan()
     }
 
     private fun initView() {
         val toolbarBinding = ActivityToolbarBinding.bind(binding.toolBar.root)
-        toolbarBinding.txtTitle.text = "Account Plan"
+        toolbarBinding.txtTitle.text = getString(R.string.account_plan)
         if (LocaleManager.isRTL()) toolbarBinding.btnBack.rotation = 180f
         toolbarBinding.btnBack.setOnClickListener { onBackPressed() }
 
+        // Keep Basic choice only per Google Play Payments Policy
         binding.btnChooseBasic.setOnClickListener { updatePlan("basic") }
-        binding.btnChoosePro.setOnClickListener { updatePlan("pro") }
+        binding.btnChoosePro.isEnabled = false
     }
 
-    private fun loadPlan() {
+    private fun loadSubscriptionOrPlan() {
+        ApiClient.createWebService(WebApiInterface::class.java)
+            .getMySubscription()
+            .enqueue(object : Callback<SubscriptionMeResponse> {
+                override fun onResponse(call: Call<SubscriptionMeResponse>, response: Response<SubscriptionMeResponse>) {
+                    val sub = response.body()?.subscription
+                    if (response.isSuccessful && sub != null) {
+                        renderSubscription(sub)
+                    } else {
+                        loadFallbackPlan()
+                    }
+                }
+
+                override fun onFailure(call: Call<SubscriptionMeResponse>, t: Throwable) {
+                    loadFallbackPlan()
+                }
+            })
+    }
+
+    private fun renderSubscription(sub: SubscriptionInfo) {
+        val planName = sub.plan ?: "basic"
+        val statusText = sub.status ?: "active"
+
+        binding.trialCard.visibility = View.VISIBLE
+        var untilText = "Plan: ${planName.uppercase()} ($statusText)"
+        if (sub.cancelAtPeriodEnd == true && !sub.currentPeriodEnd.isNullOrBlank()) {
+            val formattedDate = try { sub.currentPeriodEnd.substring(0, 10) } catch (e: Exception) { sub.currentPeriodEnd }
+            untilText += " - until $formattedDate"
+        }
+        binding.txtTrialRemaining.text = untilText
+
+        if (planName.equals("pro", ignoreCase = true)) {
+            binding.btnChooseBasic.text = "Switch to Basic"
+            binding.btnChooseBasic.isEnabled = true
+            binding.btnChoosePro.text = "Current Plan"
+            binding.btnChoosePro.isEnabled = false
+        } else {
+            binding.btnChooseBasic.text = "Current Plan"
+            binding.btnChooseBasic.isEnabled = false
+            binding.btnChoosePro.text = "Pro"
+            binding.btnChoosePro.isEnabled = false
+        }
+    }
+
+    private fun loadFallbackPlan() {
         ApiClient.createWebService(WebApiInterface::class.java)
             .getPlan(GetSet.getUserId())
             .enqueue(object : Callback<PlanResponse> {
@@ -70,8 +117,8 @@ class AccountPlanActivity : BaseActivity() {
         if (res.plan == "basic") {
             binding.btnChooseBasic.text = "Current Plan"
             binding.btnChooseBasic.isEnabled = false
-            binding.btnChoosePro.text = "Upgrade to Pro"
-            binding.btnChoosePro.isEnabled = true
+            binding.btnChoosePro.text = "Pro"
+            binding.btnChoosePro.isEnabled = false
         } else if (res.plan == "pro") {
             binding.btnChooseBasic.text = "Switch to Basic"
             binding.btnChooseBasic.isEnabled = true
@@ -87,7 +134,7 @@ class AccountPlanActivity : BaseActivity() {
                 override fun onResponse(call: Call<PlanResponse>, response: Response<PlanResponse>) {
                     if (response.isSuccessful) {
                         AppUtils.makeToast("Plan updated successfully")
-                        loadPlan()
+                        loadSubscriptionOrPlan()
                     }
                 }
 

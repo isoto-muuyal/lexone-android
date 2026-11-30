@@ -163,6 +163,9 @@ interface WebApiInterface {
         @Query("include_booked") includeBooked: Int = 1
     ): Call<AvailableSlotsResponse>
 
+    @GET("subscription/me")
+    fun getMySubscription(): Call<SubscriptionMeResponse>
+
     @GET("tasker/plan/{tasker_id}")
     fun getPlan(@Path("tasker_id") taskerId: String): Call<PlanResponse>
 

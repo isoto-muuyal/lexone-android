@@ -244,3 +244,18 @@ data class AgentLawyer(
     @SerializedName("user_image") val userImage: String? = null,
     @SerializedName("plan") val plan: String? = null
 )
+
+data class SubscriptionMeResponse(
+    @SerializedName("status_code") val statusCode: Int? = null,
+    @SerializedName("subscription") val subscription: SubscriptionInfo? = null,
+    @SerializedName("authorized") val authorized: Boolean? = null,
+    @SerializedName("feature") val feature: String? = null,
+    @SerializedName("message") val message: String? = null
+)
+
+data class SubscriptionInfo(
+    @SerializedName("plan") val plan: String? = null,
+    @SerializedName("status") val status: String? = null,
+    @SerializedName("current_period_end") val currentPeriodEnd: String? = null,
+    @SerializedName("cancel_at_period_end") val cancelAtPeriodEnd: Boolean? = null
+)

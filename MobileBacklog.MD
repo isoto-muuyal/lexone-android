@@ -147,3 +147,18 @@ Mobile app passes `tasker_id` to all case activity endpoints.
 - Availability screen (`EditAvailabilityActivity`) supports all 7 days (always sent with `enabled: false` for days off), slot duration selector (30/45/60/90 min), timezone & device time zone button, preserves `buffer_minutes`, `min_notice_minutes`, `booking_window_days`, shows `is_default` notice, and validates end-after-start time.
 - Agenda appointment actions: mark completed, mark no-show, cancel with confirmation, and call client. Hides cancelled appointments and shows status badges.
 - Client booking calendar: uses `include_booked=1` with green (available), grey (busy/unavailable), blue (selected) slots, hyphenated booking types (`online`/`in-person`), and automatic slot reloading on HTTP 409 conflict.
+
+---
+
+## 18. Lawyer approval status refresh
+**Status: ANDROID COMPLETED**
+
+- Lawyer dashboard (`DashboardFragment`) re-fetches profile on `onResume()` to update `profile_verified` status dynamically without requiring logout.
+
+---
+
+## 19. Subscriptions
+**Status: ANDROID COMPLETED**
+
+- Account plan screen (`AccountPlanActivity`) fetches `GET /subscription/me` and displays current plan, status, and renewal/cancel date.
+- Complies with Google Play Payments Policy (no external payment links, Basic plan selection kept).

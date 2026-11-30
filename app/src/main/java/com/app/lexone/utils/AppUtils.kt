@@ -734,6 +734,18 @@ class AppUtils {
             // Google Mobile Ads removed for LexOne
         }
 
+        @JvmStatic
+        public fun lawyerWording(text: String?): String {
+            if (text.isNullOrBlank()) return ""
+            return text
+                .replace("Taskers", "Lawyers")
+                .replace("taskers", "lawyers")
+                .replace("Tasker", "Lawyer")
+                .replace("tasker", "lawyer")
+                .replace("TASKERS", "LAWYERS")
+                .replace("TASKER", "LAWYER")
+        }
+
         public fun getThemePref(mContext: Context): SharedPreferences {
             val themePref = mContext.getSharedPreferences(
                 AppPref.TAG_THEME_PREF,
