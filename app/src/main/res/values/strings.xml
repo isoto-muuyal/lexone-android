@@ -41,6 +41,8 @@
     <string name="slot_conflict_error" tools:ignore="MissingTranslation">This time slot is no longer available. Re-loading slots.</string>
     <string name="view_profile" tools:ignore="MissingTranslation">View Profile</string>
     <string name="account_plan" tools:ignore="MissingTranslation">Account Plan</string>
+    <string name="view_availability" tools:ignore="MissingTranslation">View Availability &amp; Book</string>
+    <string name="consult_lawyer" tools:ignore="MissingTranslation">Consult</string>
     <string name="saved_successfully" tools:ignore="MissingTranslation">Saved successfully</string>
     <string name="sunday" tools:ignore="MissingTranslation">Sunday</string>
     <string name="monday" tools:ignore="MissingTranslation">Monday</string>

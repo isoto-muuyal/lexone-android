@@ -29,6 +29,8 @@ import com.app.lexone.model.ReviewsResponse
 import com.app.lexone.model.TaskerProfileResponse
 import com.app.lexone.ui.DialogLoadingProgress
 import com.app.lexone.ui.booking.BookingDetailsActivity
+import com.app.lexone.ui.booking.ProfessionalBookingActivity
+import com.app.lexone.ui.home.chat.ChatActivity
 import com.app.lexone.ui.image.MultiImageActivity
 import com.app.lexone.ui.review.ReviewAdapter
 import com.app.lexone.ui.review.ReviewsActivity
@@ -56,6 +58,7 @@ class ViewTaskerActivity : BaseActivity(), OnItemClicked {
     private lateinit var requestMap: HashMap<String, String>
     private var from: String? = null
     lateinit var taskerId: String
+    private var taskerProfileResponse: TaskerProfileResponse? = null
     private var categoryType: String? = null
     private var taskerPrice: Double = 0.0
     private var servicePricing: String? = null
@@ -101,6 +104,12 @@ class ViewTaskerActivity : BaseActivity(), OnItemClicked {
         binding.toolBar.btnBack.setOnClickListener(View.OnClickListener {
             onBackPressed()
         })
+
+        binding.btnSchedule.setOnClickListener {
+            val intent = Intent(this, ProfessionalBookingActivity::class.java)
+            intent.putExtra(Constants.TAG_TASKER_ID, taskerId)
+            startActivity(intent)
+        }
 
         if (from != null && from == Constants.TAG_HIRE) {
             binding.btnChat.visibility = View.GONE
@@ -153,6 +162,7 @@ class ViewTaskerActivity : BaseActivity(), OnItemClicked {
     }
 
     private fun setProfile(response: TaskerProfileResponse) {
+        taskerProfileResponse = response
         binding.scrollView.visibility = View.VISIBLE
         binding.bottomLay.visibility = View.VISIBLE
         binding.ratingLay.visibility = View.VISIBLE
@@ -291,7 +301,17 @@ class ViewTaskerActivity : BaseActivity(), OnItemClicked {
         }
     }
 
-    fun onChatClicked(view: View) {}
+    fun onChatClicked(view: View) {
+        if (!::taskerId.isInitialized || taskerId.isBlank()) return
+
+        val intent = Intent(this, ChatActivity::class.java)
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        intent.putExtra(Constants.TAG_RECEIVER_ID, taskerId)
+        intent.putExtra(Constants.TAG_RECEIVER_NAME, binding.txtName.text.toString())
+        intent.putExtra(Constants.TAG_RECEIVER_IMAGE, taskerProfileResponse?.userImage ?: "")
+        intent.putExtra(Constants.TAG_FROM, Constants.TAG_PROFILE)
+        startActivity(intent)
+    }
     fun onHireClicked(view: View) {
         val intent = Intent(this, com.app.lexone.ui.booking.ProfessionalBookingActivity::class.java)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)

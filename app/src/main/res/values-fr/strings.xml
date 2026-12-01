@@ -26,6 +26,8 @@
     <string name="slot_conflict_error">Ce créneau n\'est plus disponible. Rechargement des créneaux.</string>
     <string name="view_profile">Voir le profil</string>
     <string name="account_plan">Forfait du compte</string>
+    <string name="view_availability">Voir la disponibilité et réserver</string>
+    <string name="consult_lawyer">Consulter</string>
     <string name="saved_successfully">Enregistré avec succès</string>
     <string name="sunday">Dimanche</string>
     <string name="monday">Lundi</string>

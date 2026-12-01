@@ -150,6 +150,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/edit_profile"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -203,6 +204,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/my_account"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -257,6 +259,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/my_bookings"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -313,6 +316,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/my_tasks"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -367,6 +371,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/my_tasks"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -421,6 +426,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/portfolio"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -475,6 +481,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/certificate"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -530,6 +537,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/default_user_image"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -585,6 +593,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/portfolio"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -640,6 +649,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/calander"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -695,6 +705,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/portfolio"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -749,6 +760,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/help"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -803,6 +815,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/invite"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -857,6 +870,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/ratings"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -911,6 +925,7 @@
                         android:layout_marginEnd="@dimen/size_0"
                         android:padding="2dp"
                         android:src="@drawable/logout"
+                        app:tint="?android:attr/textColorPrimary"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -958,6 +973,9 @@
 
     <include
         android:id="@+id/adLay"
-        layout="@layout/layout_banner_ad" />
+        layout="@layout/layout_banner_ad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
