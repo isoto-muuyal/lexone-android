@@ -13,6 +13,7 @@ import com.app.lexone.databinding.FragmentDespachoDashboardBinding
 import com.app.lexone.databinding.ItemOfficeStaffBinding
 import com.app.lexone.model.DespachoRosterResponse
 import com.app.lexone.ui.account.AddLawyerActivity
+import com.app.lexone.ui.account.RosterLabels
 import com.app.lexone.ui.home.HomeActivity
 import com.app.lexone.utils.AppUtils
 import retrofit2.Call
@@ -20,6 +21,10 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class DespachoDashboardFragment : Fragment() {
+
+    companion object {
+        private const val SEAT_CAP = 10 // API default maxSeats; the API still enforces the real cap
+    }
 
     private lateinit var binding: FragmentDespachoDashboardBinding
     private lateinit var activity: HomeActivity
@@ -37,15 +42,23 @@ class DespachoDashboardFragment : Fragment() {
         activity = requireActivity() as HomeActivity
 
         initView()
-        loadLawyers()
     }
+
+    private var lawyerCount = 0
 
     private fun initView() {
         binding.swipeRefresh.setOnRefreshListener { loadLawyers() }
         binding.btnAddLawyer.setOnClickListener {
+            // staff can still be added when lawyer seats are full (default cap 10)
             val intent = Intent(activity, AddLawyerActivity::class.java)
+                .putExtra(AddLawyerActivity.EXTRA_SEATS_FULL, lawyerCount >= SEAT_CAP)
             startActivity(intent)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::binding.isInitialized) loadLawyers() // also the first load, and after adding a member
     }
 
     private fun loadLawyers() {
@@ -58,7 +71,9 @@ class DespachoDashboardFragment : Fragment() {
                 ) {
                     binding.swipeRefresh.isRefreshing = false
                     if (response.isSuccessful && response.body() != null) {
-                        setupList(response.body()!!.lawyers)
+                        val roster = response.body()!!
+                        lawyerCount = roster.lawyers.size
+                        setupList(RosterLabels.members(roster))
                     }
                 }
 
@@ -79,7 +94,7 @@ class DespachoDashboardFragment : Fragment() {
             override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
                 val item = lawyers[position]
                 val itemBinding = ItemOfficeStaffBinding.bind(holder.itemView)
-                itemBinding.txtName.text = item.name
+                itemBinding.txtName.text = RosterLabels.label(holder.itemView.context, item)
                 itemBinding.ivPin.visibility = View.GONE
             }
 

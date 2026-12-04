@@ -12,7 +12,9 @@ data class BaseResponse(
 data class DespachoRosterResponse(
     @SerializedName("status_code") val statusCode: Int,
     @SerializedName("assistant") val assistant: Assistant,
-    @SerializedName("lawyers") val lawyers: List<LawyerRoster>
+    @SerializedName("lawyers") val lawyers: List<LawyerRoster>,
+    // office members without a cédula (no seat, hidden from lawyer search); sign in with PIN like lawyers
+    @SerializedName("staff") val staff: List<LawyerRoster>? = null
 ) {
     data class Assistant(
         @SerializedName("user_id") val userId: String,
@@ -23,8 +25,12 @@ data class DespachoRosterResponse(
         @SerializedName("user_id") val userId: String,
         @SerializedName("name") val name: String,
         @SerializedName("email") val email: String,
-        @SerializedName("areas_of_expertise") val areasOfExpertise: List<String>,
-        @SerializedName("status") val status: Int
+        @SerializedName("areas_of_expertise") val areasOfExpertise: List<String>?,
+        @SerializedName("status") val status: Int,
+        @SerializedName("member_type") val memberType: String? = null,
+        @SerializedName("cedula_verified") val cedulaVerified: Boolean? = null,
+        @SerializedName("cedula_number") val cedulaNumber: String? = null,
+        @SerializedName("cedula_profession") val cedulaProfession: String? = null
     )
 }
 
@@ -34,7 +40,28 @@ data class AddLawyerResponse(
     @SerializedName("name") val name: String? = null,
     @SerializedName("email") val email: String? = null,
     @SerializedName("message") val message: String? = null,
-    @SerializedName("lawyer_seat_price") val lawyerSeatPrice: String? = null
+    @SerializedName("lawyer_seat_price") val lawyerSeatPrice: String? = null,
+    @SerializedName("error_code") val errorCode: String? = null,
+    @SerializedName("member_type") val memberType: String? = null,
+    @SerializedName("cedula_verified") val cedulaVerified: Boolean? = null,
+    @SerializedName("cedula_number") val cedulaNumber: String? = null
+)
+
+// POST cedula/verify (see LexOneWeb-API/CedulaVerification.md)
+data class CedulaVerifyResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("error_code") val errorCode: String? = null,
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("verification_token") val verificationToken: String? = null,
+    @SerializedName("cedula") val cedula: CedulaInfo? = null
+)
+
+data class CedulaInfo(
+    @SerializedName("numero") val numero: String? = null,
+    @SerializedName("nombre_completo") val nombreCompleto: String? = null,
+    @SerializedName("profesion") val profesion: String? = null,
+    @SerializedName("institucion") val institucion: String? = null,
+    @SerializedName("anio_registro") val anioRegistro: Int? = null
 )
 
 data class ClientsResponse(

@@ -66,8 +66,9 @@ class OfficeStaffActivity : BaseActivity() {
     private fun setupList(roster: DespachoRosterResponse) {
         val staffList = mutableListOf<StaffMember>()
         staffList.add(StaffMember(roster.assistant.name, false, roster.assistant.userId, true))
-        roster.lawyers.forEach { 
-            staffList.add(StaffMember(it.name, false, it.userId, false))
+        // lawyers and staff both sign in with their own PIN (despacho/lawyersignin)
+        RosterLabels.members(roster).forEach {
+            staffList.add(StaffMember(RosterLabels.label(this, it), false, it.userId, false))
         }
 
         binding.rvStaff.adapter = StaffAdapter(staffList) { member ->
@@ -81,7 +82,7 @@ class OfficeStaffActivity : BaseActivity() {
             .setView(dialogBinding.root)
             .create()
 
-        dialogBinding.txtSubtitle.text = "Signing in as ${member.name}"
+        dialogBinding.txtSubtitle.text = "Signing in as ${member.name.substringBefore('\n')}"
 
         dialogBinding.btnSubmit.setOnClickListener {
             val pin = dialogBinding.edtPin.text.toString()

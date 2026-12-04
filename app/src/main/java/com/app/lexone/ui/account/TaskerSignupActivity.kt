@@ -48,6 +48,7 @@ import com.karumi.dexter.MultiplePermissionsReport
 import com.karumi.dexter.PermissionToken
 import com.karumi.dexter.listener.PermissionRequest
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener
+import androidx.activity.result.contract.ActivityResultContracts
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -55,6 +56,18 @@ import timber.log.Timber
 
 class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
     private lateinit var binding: ActivityTaskerSignupBinding
+
+    // Cédula verification token (valid 1 hour) and the name it was verified for.
+    private var cedulaToken: String? = null
+    private var cedulaName: String? = null
+    private val cedulaLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val token = result.data?.getStringExtra(CedulaVerificationActivity.EXTRA_TOKEN)
+        if (result.resultCode == Activity.RESULT_OK && !token.isNullOrEmpty()) {
+            cedulaToken = token
+            cedulaName = result.data?.getStringExtra(CedulaVerificationActivity.EXTRA_NAME)
+            callSignup()
+        }
+    }
     lateinit var mContext: Context
     lateinit var apiInterface: ApiInterface
     private lateinit var dialogLoading: DialogLoadingProgress
@@ -535,15 +548,28 @@ class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
                 AppUtils.makeToast(getString(R.string.accept_terms_description))
             }
             else -> {
-                callSignup()
+                verifyCedulaThenSignup()
             }
         }
     }
 
+    /** Every lawyer account needs a cédula verified for the exact name being registered. */
+    private fun verifyCedulaThenSignup() {
+        val name = binding.edtName.text.toString().trim()
+        if (!cedulaToken.isNullOrEmpty() && cedulaName == name) {
+            callSignup()
+            return
+        }
+        cedulaToken = null
+        cedulaLauncher.launch(CedulaVerificationActivity.intent(this, name, useWebApi = false))
+    }
+
     private fun callSignup() {
+        val token = cedulaToken ?: return
         if (NetworkStatus.isConnected) {
             showLoading()
             val requestMap = HashMap<String, String>()
+            requestMap["cedula_token"] = token
             requestMap[Constants.TAG_NAME] = binding.edtName.text.toString()
             requestMap[Constants.TAG_EMAIL] = binding.edtEmail.text.toString()
             
@@ -684,6 +710,13 @@ class TaskerSignupActivity : BaseActivity(), View.OnClickListener {
                             intent.putExtra(Constants.TAG_TYPE, Constants.TAG_ADD)
                             startActivity(intent)
                             finish()
+                        } else if (profileResponse?.errorCode?.startsWith("CEDULA") == true) {
+                            // expired token, name changed or cédula taken meanwhile: verify again
+                            cedulaToken = null
+                            AppUtils.makeToast(
+                                CedulaVerificationActivity.errorText(mContext, profileResponse.errorCode)
+                                    ?: profileResponse.message
+                            )
                         } else if (profileResponse?.statusCode == ApiConstants.INVALID_REQUEST) {
                             /*if (profileResponse.message == ApiConstants.EMAIL_ALREADY_EXISTS) {
                                 AppUtils.makeToast(getString(R.string.email_already_exists))

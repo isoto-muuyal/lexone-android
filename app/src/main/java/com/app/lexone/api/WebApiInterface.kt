@@ -9,6 +9,14 @@ import retrofit2.http.*
 
 interface WebApiInterface {
 
+    // Cédula profesional verification before adding a lawyer to a law office (no auth needed).
+    @Multipart
+    @POST("cedula/verify")
+    fun verifyCedula(
+        @Part file: MultipartBody.Part,
+        @PartMap params: HashMap<String, RequestBody>
+    ): Call<CedulaVerifyResponse>
+
     @FormUrlEncoded
     @POST(Constants.PATH_DESPACHO_SIGNUP)
     fun despachoSignUp(@FieldMap requestMap: HashMap<String, String>): Call<ProfileResponse>

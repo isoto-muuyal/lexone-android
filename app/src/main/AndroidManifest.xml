@@ -330,6 +330,11 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
         <activity
+            android:name="com.app.lexone.ui.account.CedulaVerificationActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
             android:name="com.app.lexone.ui.home.tasker.ClientsActivity"
             android:exported="true"
             android:screenOrientation="portrait"

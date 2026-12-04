@@ -6,6 +6,8 @@ import com.app.lexone.utils.Constants
 data class ProfileResponse(
     @SerializedName("status_code")
     var statusCode: Int,
+    @SerializedName("error_code")
+    var errorCode: String? = null,
     @SerializedName("account_exists")
     var accountExists: Int,
     @SerializedName("user_id")

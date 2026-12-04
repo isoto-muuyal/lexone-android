@@ -234,6 +234,14 @@ interface ApiInterface {
     ): Call<HashMap<String, String>>
 
     /** Tasker Apis **/
+    // Cédula profesional verification, required before tasker/signup (returns cedula_token).
+    @Multipart
+    @POST("cedula/verify")
+    fun verifyCedula(
+        @Part file: MultipartBody.Part,
+        @PartMap params: HashMap<String, RequestBody>
+    ): Call<CedulaVerifyResponse>
+
     @FormUrlEncoded
     @POST(Constants.TAG_TASKER + "/signup")
     fun taskerSignUp(@FieldMap requestMap: HashMap<String, String>): Call<ProfileResponse>
