@@ -35,8 +35,8 @@ android {
         applicationId "com.lexone.mobile"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 16
-        versionName "1.0.16"
+        versionCode 17
+        versionName "1.0.17"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.release
