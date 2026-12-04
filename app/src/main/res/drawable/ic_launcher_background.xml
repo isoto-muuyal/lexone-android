@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  LexOne launcher background — solid brand blue.
+  LexOne launcher background — navy matching the LexOne logo background.
   Adaptive icons may be masked to circle/squircle/rounded square by the
   launcher, so the full 108×108 viewport is filled.
 
@@ -12,6 +12,6 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#0313FC"
+        android:fillColor="#0B1F39"
         android:pathData="M0,0h108v108h-108z" />
 </vector>
