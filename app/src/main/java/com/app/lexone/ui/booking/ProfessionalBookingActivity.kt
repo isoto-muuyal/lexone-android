@@ -175,28 +175,34 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
 
     private fun loadAvailableSlots() {
         val tasker = taskerId ?: return
-        val date = selectedDate ?: return
+        val rawDate = selectedDate ?: return
+        val fromDate = if (rawDate.contains("T")) rawDate else "${rawDate}T00:00:00.000Z"
+        val toDate = if (fromDate.contains("00:00:00.000Z")) fromDate.replace("00:00:00.000Z", "23:59:59.999Z") else fromDate
         val bookingType = "online"
 
         ApiClient.createWebService(WebApiInterface::class.java)
-            .getAvailableSlots(tasker, date, date, bookingType, includeBooked = 1)
+            .getAvailableSlots(tasker, fromDate, toDate, bookingType, includeBooked = 1)
             .enqueue(object : Callback<AvailableSlotsResponse> {
                 override fun onResponse(call: Call<AvailableSlotsResponse>, response: Response<AvailableSlotsResponse>) {
-                    if (response.isSuccessful && response.body() != null) {
-                        renderSlots(response.body()!!.slots)
+                    val body = response.body()
+                    if (response.isSuccessful && body != null && body.statusCode == 200) {
+                        renderSlots(body.slots ?: emptyList())
                     } else if (response.code() == 409) {
                         AppUtils.makeToast(getString(R.string.slot_conflict_error))
                         loadAvailableSlots()
+                    } else {
+                        renderSlots(emptyList())
                     }
                 }
                 override fun onFailure(call: Call<AvailableSlotsResponse>, t: Throwable) {
-                    AppUtils.makeToast(getString(R.string.something_went_wrong))
+                    renderSlots(emptyList())
                 }
             })
     }
 
-    private fun renderSlots(apiSlots: List<TimeSlot>) {
-        val displaySlots = apiSlots.map { slot ->
+    private fun renderSlots(apiSlots: List<TimeSlot>?) {
+        val slotsList = apiSlots ?: emptyList()
+        val displaySlots = slotsList.map { slot ->
             SlotUIModel(
                 time = slot.localStartTime,
                 status = slot.status ?: "available",
@@ -206,7 +212,7 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
 
         slotsAdapter = SlotsAdapter(displaySlots) { slot ->
             selectedSlotTime = slot.time
-            renderSlots(apiSlots)
+            renderSlots(slotsList)
             binding.toolBar.txtTitle.text = getString(R.string.booking) + " at " + slot.time
         }
         binding.rvTimeSlots.adapter = slotsAdapter

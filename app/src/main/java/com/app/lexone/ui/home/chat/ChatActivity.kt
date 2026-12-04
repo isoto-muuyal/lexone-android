@@ -382,10 +382,18 @@ class ChatActivity : BaseActivity(), SocketIO.ChatActivityListener, OnItemClicke
             receiverImage = intent.getStringExtra(Constants.TAG_RECEIVER_IMAGE)
             blockStatus = intent.getBooleanExtra(Constants.TAG_BLOCKED, false)
             blockedBy = intent.getStringExtra(Constants.TAG_BLOCKED_BY)
-            SocketIO.getInstance(this)?.joinChat(chatId.toString())
+
+            if (chatId.isNullOrBlank() || chatId == "null") {
+                if (!receiverId.isNullOrBlank()) {
+                    chatId = "${GetSet.getUserId()}_${receiverId}"
+                }
+            }
+
+            if (!chatId.isNullOrBlank() && chatId != "null") {
+                SocketIO.getInstance(this)?.joinChat(chatId.toString())
+                getChatInfo()
+            }
             setAdapter("user")
-//            setSmartReplyAdapter()
-            getChatInfo()
             SocketIO.getInstance(this)?.setChatActivityListener(this)
         }
     }
@@ -985,12 +993,10 @@ class ChatActivity : BaseActivity(), SocketIO.ChatActivityListener, OnItemClicke
                         } else if (response.body()?.statusCode == ApiConstants.UNAUTHORIZED) {
                             GetSet.logout(this@ChatActivity)
                         } else {
-                            AppUtils.makeToast(
-                                getString(R.string.something_went_wrong)
-                            )
+                            // Don't show toast for initial new conversation chatInfo queries
                         }
                     } else {
-                        AppUtils.makeToast(getString(R.string.something_went_wrong))
+                        // Don't show toast for initial new conversation chatInfo queries
                     }
                 }
 
