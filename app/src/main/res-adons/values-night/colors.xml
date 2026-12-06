@@ -5,9 +5,9 @@
 -->
 <resources>
 
-    <color name="colorPrimary">#0313FC</color>
+    <color name="colorPrimary">#0A214D</color>
     <color name="colorPrimaryDark">#000000</color>
-    <color name="colorAccent">#AD9C1C</color>
+    <color name="colorAccent">#C09B4B</color>
     <color name="colorToolbar">#121212</color>
     <color name="colorToolbar2">#000000</color>
     <color name="colorToolbar1">#363636</color>
@@ -21,7 +21,7 @@
     <color name="colorInActive">#878787</color>
 
     <color name="colorBackground">#121212</color>
-    <color name="colorBackground1">#0313FC</color>
+    <color name="colorBackground1">#0A214D</color>
     <color name="colorBottomDialog">#222222</color>
     <color name="colorMenuBG">#222222</color>
     <color name="colorText">@color/colorPrimaryText</color>
@@ -48,8 +48,8 @@
     <color name="colorWhiteTransparent">#E6FFFFFF</color>
     <color name="colorRatingActive">@color/colorAccent</color>
     <color name="colorRatingInActive">#FFFFFF</color>
-    <color name="endcolor">#0313FC</color>
-    <color name="startcolor">#0313FC</color>
+    <color name="endcolor">#0A214D</color>
+    <color name="startcolor">#0A214D</color>
     <color name="blackwhite">#FFFFFF</color>
 
 </resources>

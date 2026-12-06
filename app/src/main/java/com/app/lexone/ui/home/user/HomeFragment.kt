@@ -15,7 +15,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
-import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -34,7 +33,6 @@ import com.app.lexone.ui.booking.BookingDetailsActivity
 import com.app.lexone.ui.home.HomeActivity
 import com.app.lexone.ui.home.category.SubCategoryActivity
 import com.app.lexone.ui.mybookings.MyBookingsActivity
-import com.app.lexone.ui.needs.PostNeedActivity
 import com.app.lexone.ui.notification.NotificationActivity
 import com.app.lexone.ui.search.SearchActivity
 import com.app.lexone.utils.AppUtils
@@ -119,12 +117,6 @@ class HomeFragment : Fragment(),
 
     private fun initView() {
         binding.scrollView.visibility = View.GONE
-        binding.scrollView.setOnScrollChangeListener(NestedScrollView.OnScrollChangeListener { v, scrollX, scrollY, oldScrollX, oldScrollY ->
-            if (scrollY > oldScrollY && binding.btnAdd.isShown)
-                binding.btnAdd.hide()
-            else binding.btnAdd.show()
-        }
-        )
         binding.nullLay.txtNull.text = getString(R.string.no_data_found)
         
         binding.appBar.searchBar.setOnClickListener {
@@ -138,11 +130,6 @@ class HomeFragment : Fragment(),
             startActivity(intent)
         })
 
-        binding.btnAdd.setOnClickListener(View.OnClickListener {
-            val intent: Intent = Intent(activity, PostNeedActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            startActivity(intent)
-        })
         binding.txtViewAll.setOnClickListener(View.OnClickListener {
             activity.goToCategory()
         })
