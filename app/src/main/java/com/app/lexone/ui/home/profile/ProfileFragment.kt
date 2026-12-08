@@ -34,6 +34,7 @@ import com.app.lexone.ui.home.profile.tasker.AccountPlanActivity
 import com.app.lexone.ui.home.profile.tasker.PortfolioActivity
 import com.app.lexone.ui.home.profile.tasker.VerificationActivity
 import com.app.lexone.ui.home.tasker.CalendarActivity
+import com.app.lexone.ui.home.tasker.crm.CrmActivity
 import com.app.lexone.ui.home.tasker.CasesActivity
 import com.app.lexone.ui.home.tasker.ClientsActivity
 import com.app.lexone.ui.image.FullScreenImageActivity
@@ -104,6 +105,7 @@ class ProfileFragment : Fragment() {
             binding.clientsLay.visibility = View.VISIBLE
             binding.casesLay.visibility = View.VISIBLE
             binding.calendarLay.visibility = View.VISIBLE
+            binding.crmLay.visibility = View.VISIBLE
             binding.planLay.visibility = View.VISIBLE
             binding.needsLay.visibility = View.GONE
             binding.txtBookings.text = getString(R.string.my_tasks)
@@ -167,6 +169,11 @@ class ProfileFragment : Fragment() {
             AppUtils.preventMultiClick(binding.calendarLay)
             val intent = Intent(activity.mContext, CalendarActivity::class.java)
             startActivity(intent)
+        }
+
+        binding.crmLay.setOnClickListener {
+            AppUtils.preventMultiClick(binding.crmLay)
+            startActivity(Intent(activity.mContext, CrmActivity::class.java))
         }
 
         binding.planLay.setOnClickListener {

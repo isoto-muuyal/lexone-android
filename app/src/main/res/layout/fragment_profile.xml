@@ -690,6 +690,62 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/crmLay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="15dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/iconCrm"
+                        android:layout_width="@dimen/icon_small"
+                        android:layout_height="@dimen/icon_small"
+                        android:layout_marginStart="@dimen/activity_horizontal_margin"
+                        android:layout_marginEnd="@dimen/size_0"
+                        android:padding="2dp"
+                        android:src="@drawable/ic_crm"
+                        app:tint="?android:attr/textColorPrimary"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/iconCrm"
+                        app:layout_constraintTop_toTopOf="@id/iconCrm">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/PrimaryTextBold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:includeFontPadding="false"
+                            android:text="@string/crm_title"
+                            android:textSize="@dimen/text_medium" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/SecondaryTextNormal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/size_5"
+                            android:layout_marginBottom="@dimen/size_0"
+                            android:text="@string/crm_menu_hint"
+                            android:textSize="@dimen/text_normal" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/divider_small"
+                            android:layout_marginTop="15dp"
+                            android:background="@color/colorDivider" />
+
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/planLay"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

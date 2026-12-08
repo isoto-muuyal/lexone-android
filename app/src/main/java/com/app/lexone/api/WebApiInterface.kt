@@ -189,4 +189,23 @@ interface WebApiInterface {
         @Path("tasker_id") taskerId: String,
         @Field("plan") plan: String
     ): Call<PlanResponse>
+
+    // Lawyer CRM ("Administración de clientes"). The lawyer comes from the token.
+    @GET("crm/clients")
+    fun getCrmClients(@Query("status") status: String? = null): Call<CrmClientsResponse>
+
+    @GET("crm/clients/{crm_id}")
+    fun getCrmClient(@Path("crm_id") crmId: String): Call<CrmClientResponse>
+
+    @GET("crm/leads")
+    fun getCrmLeads(): Call<CrmLeadsResponse>
+
+    @GET("crm/calendar")
+    fun getCrmCalendar(@Query("from") from: String, @Query("to") to: String): Call<CrmEventsResponse>
+
+    @POST("crm/calendar/feed")
+    fun createCrmCalendarFeed(): Call<CrmFeedResponse>
+
+    @DELETE("crm/calendar/feed")
+    fun deleteCrmCalendarFeed(): Call<CrmFeedResponse>
 }
