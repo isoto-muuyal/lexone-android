@@ -29,6 +29,7 @@
     <color name="colorHeader">#314659</color>
     <color name="colorActive">#0A214D</color>
     <color name="colorInActive">#9CA4AB</color>
+    <color name="colorNavSelected">#1D4E89</color> <!-- legal blue: selected bottom-nav icon -->
 
     <color name="colorBackground">@color/colorWhite</color>
     <color name="colorBackground1">@color/colorPrimary</color>

@@ -3,6 +3,8 @@ package com.app.lexone.ui.home
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
+import android.graphics.drawable.Drawable
+import androidx.annotation.DrawableRes
 import android.app.Dialog
 import android.content.*
 import android.graphics.drawable.ColorDrawable
@@ -259,6 +261,7 @@ class HomeActivity : BaseActivity() {
             binding.bottomNavigation.menu.getItem(1).icon =
                 ContextCompat.getDrawable(mContext, R.drawable.browse_task_gray)
         }
+        binding.bottomNavigation.menu.getItem(0).icon = selectedNavIcon(R.drawable.home_color)
         setHomeFragment()
     }
 
@@ -291,26 +294,32 @@ class HomeActivity : BaseActivity() {
         resetIcons()
         when (menuItem.itemId) {
             R.id.menuHome -> {
-                menuItem.icon = ContextCompat.getDrawable(mContext, R.drawable.home_color)
+                menuItem.icon = selectedNavIcon(R.drawable.home_color)
             }
             R.id.menuCategory -> {
                 if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
                         .equals(Constants.TAG_USER)
                 ) {
-                    menuItem.icon = ContextCompat.getDrawable(mContext, R.drawable.categories_color)
+                    menuItem.icon = selectedNavIcon(R.drawable.categories_color)
                 } else {
                     menuItem.icon =
-                        ContextCompat.getDrawable(mContext, R.drawable.browse_task_color)
+                        selectedNavIcon(R.drawable.browse_task_color)
                 }
             }
             R.id.menuChat -> {
-                menuItem.icon = ContextCompat.getDrawable(mContext, R.drawable.chat_color)
+                menuItem.icon = selectedNavIcon(R.drawable.chat_color)
             }
             R.id.menuProfile -> {
-                menuItem.icon = ContextCompat.getDrawable(mContext, R.drawable.profile_color)
+                menuItem.icon = selectedNavIcon(R.drawable.profile_color)
             }
         }
     }
+
+    /** Selected bottom-nav icon tinted legal blue (source PNGs are legacy green). */
+    private fun selectedNavIcon(@DrawableRes resId: Int): Drawable? =
+        ContextCompat.getDrawable(mContext, resId)?.mutate()?.apply {
+            setTint(ContextCompat.getColor(mContext, R.color.colorNavSelected))
+        }
 
     private fun resetIcons() {
         binding.bottomNavigation.itemIconTintList = null
