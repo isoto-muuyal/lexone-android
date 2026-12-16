@@ -625,4 +625,13 @@
     <string name="crm_case_pending">Pending</string>
     <string name="crm_case_accepted">Accepted</string>
     <string name="crm_case_started">In progress</string>
+    <!-- Login certification link, client documents tab -->
+    <string name="request_certification">Request certification</string>
+    <string name="my_documents">My documents</string>
+    <string name="documents_mine">My files</string>
+    <string name="documents_shared">From my lawyers</string>
+    <string name="documents_empty_mine">You have no documents yet. Tap + to upload a PDF, photo or Word file.</string>
+    <string name="documents_empty_shared">Your lawyers have not shared documents with you yet.</string>
+    <string name="documents_too_big">The file is larger than 25 MB.</string>
+    <string name="documents_delete_confirm">Delete this document?</string>
 </resources>

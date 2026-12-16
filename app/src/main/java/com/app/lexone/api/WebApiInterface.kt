@@ -162,6 +162,34 @@ interface WebApiInterface {
     @GET("lawyers/search")
     fun searchLawyers(@Query("q") query: String? = null): Call<SearchLawyersResponse>
 
+    // Admin-managed: "Solicitar certificación" link on the login screen (public, no auth).
+    @GET("app-config")
+    fun getAppConfig(): Call<AppConfigResponse>
+
+    // Admin-managed home banners (public, no auth).
+    @GET("banners")
+    fun getBanners(): Call<HomeBannersResponse>
+
+    // Client "Mis documentos": own files + documents shared by lawyers in the client's cases.
+    @GET("user/documents")
+    fun getClientDocuments(): Call<ClientDocumentsResponse>
+
+    @Multipart
+    @POST("user/documents")
+    fun uploadClientDocument(@Part file: MultipartBody.Part): Call<BaseResponse>
+
+    @GET("user/documents/{document_id}/download")
+    fun getClientDocumentUrl(@Path("document_id") documentId: String): Call<SignedUrlResponse>
+
+    @DELETE("user/documents/{document_id}")
+    fun deleteClientDocument(@Path("document_id") documentId: String): Call<BaseResponse>
+
+    @GET("user/cases/{case_id}/documents/{doc_id}/download")
+    fun getSharedDocumentUrl(
+        @Path("case_id") caseId: String,
+        @Path("doc_id") docId: String
+    ): Call<SignedUrlResponse>
+
     @GET("lawyers/{tasker_id}/available-slots")
     fun getAvailableSlots(
         @Path("tasker_id") taskerId: String,

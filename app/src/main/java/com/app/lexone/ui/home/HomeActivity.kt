@@ -68,6 +68,7 @@ import kotlin.collections.HashMap
 class HomeActivity : BaseActivity() {
 
     companion object {
+        private const val HOME_CHAT_TAG = "ClientHomeChat"
         private val TAG = HomeActivity::class.simpleName
     }
 
@@ -220,9 +221,10 @@ class HomeActivity : BaseActivity() {
                     if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
                             .equals(Constants.TAG_USER)
                     ) {
+                        // Client second tab: "Mis documentos" (was categories).
                         changeFragment(
-                            CategoryFragment(),
-                            CategoryFragment::class.java.simpleName
+                            com.app.lexone.ui.home.documents.ClientDocumentsFragment(),
+                            com.app.lexone.ui.home.documents.ClientDocumentsFragment::class.java.simpleName
                         )
                     } else {
                         changeFragment(
@@ -256,10 +258,13 @@ class HomeActivity : BaseActivity() {
                 .equals(Constants.TAG_USER)
         ) {
             binding.bottomNavigation.menu.getItem(1).icon =
-                ContextCompat.getDrawable(mContext, R.drawable.categories_gray)
+                ContextCompat.getDrawable(mContext, R.drawable.documents_gray)
         } else {
             binding.bottomNavigation.menu.getItem(1).icon =
                 ContextCompat.getDrawable(mContext, R.drawable.browse_task_gray)
+        }
+        if (PrefUtils.getString(Constants.TAG_USER_TYPE, "").equals(Constants.TAG_USER)) {
+            binding.bottomNavigation.menu.getItem(1).title = getString(R.string.my_documents)
         }
         binding.bottomNavigation.menu.getItem(0).icon = selectedNavIcon(R.drawable.home_color)
         setHomeFragment()
@@ -268,9 +273,10 @@ class HomeActivity : BaseActivity() {
     private fun setHomeFragment() {
         when (PrefUtils.getString(Constants.TAG_USER_TYPE, "")) {
             Constants.TAG_USER -> {
+                // Client home is the AI lawyer chat, with admin banners on top.
                 changeFragment(
-                    HomeFragment(),
-                    HomeFragment::class.java.simpleName
+                    FindLawyerFragment.newInstance(home = true),
+                    HOME_CHAT_TAG
                 )
             }
             Constants.TAG_DESPACHO -> {
@@ -300,7 +306,7 @@ class HomeActivity : BaseActivity() {
                 if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
                         .equals(Constants.TAG_USER)
                 ) {
-                    menuItem.icon = selectedNavIcon(R.drawable.categories_color)
+                    menuItem.icon = selectedNavIcon(R.drawable.documents_color)
                 } else {
                     menuItem.icon =
                         selectedNavIcon(R.drawable.browse_task_color)
@@ -329,7 +335,7 @@ class HomeActivity : BaseActivity() {
                 .equals(Constants.TAG_USER)
         ) {
             binding.bottomNavigation.menu.getItem(1).icon =
-                ContextCompat.getDrawable(mContext, R.drawable.categories_gray)
+                ContextCompat.getDrawable(mContext, R.drawable.documents_gray)
         } else {
             binding.bottomNavigation.menu.getItem(1).icon =
                 ContextCompat.getDrawable(mContext, R.drawable.browse_task_gray)

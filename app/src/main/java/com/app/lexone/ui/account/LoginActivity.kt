@@ -116,7 +116,17 @@ class LoginActivity : BaseActivity() {
         initGoogleClient()
     }
 
+    /** "Solicitar certificación" at the bottom; shown only when the admin configured a link. */
+    private fun setupCertificationButton() {
+        com.app.lexone.utils.AppLinks.loadCertificationUrl { url ->
+            if (isFinishing || isDestroyed) return@loadCertificationUrl
+            binding.btnCertification.visibility = if (url != null) View.VISIBLE else View.GONE
+            binding.btnCertification.setOnClickListener { url?.let { com.app.lexone.utils.AppLinks.open(this, it) } }
+        }
+    }
+
     private fun initView() {
+        setupCertificationButton()
         if (from != null && from.equals(Constants.TAG_USER)) {
             binding.socialLay.visibility = View.VISIBLE
             binding.txtOr.visibility = View.VISIBLE

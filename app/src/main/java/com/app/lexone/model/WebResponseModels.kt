@@ -286,3 +286,51 @@ data class SubscriptionInfo(
     @SerializedName("current_period_end") val currentPeriodEnd: String? = null,
     @SerializedName("cancel_at_period_end") val cancelAtPeriodEnd: Boolean? = null
 )
+
+// ---- App config, banners, client documents (see LexOneWeb-API/Endpoints.md) ----
+
+data class AppConfigResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("certification_url") val certificationUrl: String? = null
+)
+
+data class HomeBanner(
+    @SerializedName("banner_id") val bannerId: String? = null,
+    @SerializedName("image") val image: String? = null,
+    @SerializedName("url") val url: String? = null
+)
+
+data class HomeBannersResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("banners") val banners: List<HomeBanner>? = null
+)
+
+data class ClientOwnDocument(
+    @SerializedName("document_id") val documentId: String,
+    @SerializedName("file_name") val fileName: String? = null,
+    @SerializedName("content_type") val contentType: String? = null,
+    @SerializedName("size_bytes") val sizeBytes: Long? = null,
+    @SerializedName("created_at") val createdAt: String? = null
+)
+
+data class ClientSharedDocument(
+    @SerializedName("case_id") val caseId: String,
+    @SerializedName("doc_id") val docId: String,
+    @SerializedName("reference_id") val referenceId: String? = null,
+    @SerializedName("lawyer_name") val lawyerName: String? = null,
+    @SerializedName("file_name") val fileName: String? = null,
+    @SerializedName("date") val date: String? = null
+)
+
+data class ClientDocumentsResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("my_documents") val myDocuments: List<ClientOwnDocument>? = null,
+    @SerializedName("shared_documents") val sharedDocuments: List<ClientSharedDocument>? = null
+)
+
+data class SignedUrlResponse(
+    @SerializedName("status_code") val statusCode: Int,
+    @SerializedName("message") val message: String? = null,
+    @SerializedName("url") val url: String? = null
+)

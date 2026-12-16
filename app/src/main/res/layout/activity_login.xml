@@ -278,6 +278,20 @@
                     android:text="@string/signup"
                     android:textColor="@color/colorPrimary" />
             </LinearLayout>
+
+            <!-- "Solicitar certificación": link set by the admin (GET app-config); hidden until configured. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCertification"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="20dp"
+                android:text="@string/request_certification"
+                android:textAllCaps="false"
+                android:textColor="@color/colorPrimary"
+                android:visibility="gone"
+                app:strokeColor="@color/colorPrimary" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

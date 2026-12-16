@@ -56,6 +56,11 @@ import kotlin.collections.HashMap
 
 class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
     companion object {
+        private val DAY_PATTERN = Regex("^\\d{4}-\\d{2}-\\d{2}")
+
+        /** "2026-12-16T00:00:00.000Z" or "2026-12-16" → "2026-12-16"; null if unparseable. */
+        fun slotDay(value: String?): String? = value?.let { DAY_PATTERN.find(it)?.value }
+
         val TAG = ProfessionalBookingActivity::class.java.simpleName
     }
 
@@ -173,23 +178,25 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
 
     private var selectedSlotTime: String? = null
 
+    /**
+     * The API expects plain calendar days (`from`/`to` = "yyyy-MM-dd", the lawyer's local days).
+     * Sending ISO timestamps ("2026-12-16T00:00:00.000Z") made it answer 400, so no slots
+     * appeared after picking a date (backlog lexone-web#52).
+     */
     private fun loadAvailableSlots() {
         val tasker = taskerId ?: return
-        val rawDate = selectedDate ?: return
-        val fromDate = if (rawDate.contains("T")) rawDate else "${rawDate}T00:00:00.000Z"
-        val toDate = if (fromDate.contains("00:00:00.000Z")) fromDate.replace("00:00:00.000Z", "23:59:59.999Z") else fromDate
+        val day = slotDay(selectedDate) ?: return
         val bookingType = "online"
+        selectedSlot = null
+        selectedSlotTime = null
 
         ApiClient.createWebService(WebApiInterface::class.java)
-            .getAvailableSlots(tasker, fromDate, toDate, bookingType, includeBooked = 1)
+            .getAvailableSlots(tasker, day, day, bookingType, includeBooked = 1)
             .enqueue(object : Callback<AvailableSlotsResponse> {
                 override fun onResponse(call: Call<AvailableSlotsResponse>, response: Response<AvailableSlotsResponse>) {
                     val body = response.body()
                     if (response.isSuccessful && body != null && body.statusCode == 200) {
-                        renderSlots(body.slots ?: emptyList())
-                    } else if (response.code() == 409) {
-                        AppUtils.makeToast(getString(R.string.slot_conflict_error))
-                        loadAvailableSlots()
+                        renderSlots(body.slots.filter { it.localDate == day })
                     } else {
                         renderSlots(emptyList())
                     }
@@ -212,6 +219,7 @@ class ProfessionalBookingActivity : BaseActivity(), OnItemClicked {
 
         slotsAdapter = SlotsAdapter(displaySlots) { slot ->
             selectedSlotTime = slot.time
+            selectedSlot = slotsList.firstOrNull { it.localStartTime == slot.time }
             renderSlots(slotsList)
             binding.toolBar.txtTitle.text = getString(R.string.booking) + " at " + slot.time
         }
