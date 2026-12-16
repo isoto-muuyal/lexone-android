@@ -101,7 +101,9 @@ data class Case(
     @SerializedName("tasker_id") val taskerId: String,
     @SerializedName("assigned_tasker_ids") val assignedTaskerIds: List<String>? = null,
     @SerializedName("settlement_notes") val settlementNotes: String? = null,
-    @SerializedName("closed_at") val closedAt: String? = null
+    @SerializedName("closed_at") val closedAt: String? = null,
+    // Client's app account; set when the case was created from their appointment.
+    @SerializedName("client_user_id") val clientUserId: String? = null
 )
 
 data class CaseDocument(
@@ -110,7 +112,9 @@ data class CaseDocument(
     @SerializedName("version") val version: Int,
     @SerializedName("file_name") val fileName: String,
     @SerializedName("file_url") val fileUrl: String,
-    @SerializedName("date") val date: String
+    @SerializedName("date") val date: String,
+    // Visible to the client in "Mis documentos".
+    @SerializedName("shared_with_client") val sharedWithClient: Boolean = false
 )
 
 data class CaseDetailResponse(
@@ -291,7 +295,8 @@ data class SubscriptionInfo(
 
 data class AppConfigResponse(
     @SerializedName("status_code") val statusCode: Int,
-    @SerializedName("certification_url") val certificationUrl: String? = null
+    @SerializedName("certification_url") val certificationUrl: String? = null,
+    @SerializedName("constancia_url") val constanciaUrl: String? = null
 )
 
 data class HomeBanner(

@@ -162,6 +162,23 @@ interface WebApiInterface {
     @GET("lawyers/search")
     fun searchLawyers(@Query("q") query: String? = null): Call<SearchLawyersResponse>
 
+    // Lawyer: share/unshare a case document with the client linked to the case.
+    @PUT(Constants.PATH_CASES + "/{case_id}/documents/{doc_id}/share")
+    fun shareCaseDocument(
+        @Path("case_id") caseId: String,
+        @Path("doc_id") docId: String,
+        @Body body: HashMap<String, Any>
+    ): Call<BaseResponse>
+
+    // Lawyer: signed download URL for a case document (format=json instead of a redirect).
+    @GET(Constants.PATH_CASES + "/{case_id}/documents/{doc_id}/download")
+    fun getCaseDocumentUrl(
+        @Path("case_id") caseId: String,
+        @Path("doc_id") docId: String,
+        @Query("tasker_id") taskerId: String,
+        @Query("format") format: String = "json"
+    ): Call<SignedUrlResponse>
+
     // Admin-managed: "Solicitar certificación" link on the login screen (public, no auth).
     @GET("app-config")
     fun getAppConfig(): Call<AppConfigResponse>

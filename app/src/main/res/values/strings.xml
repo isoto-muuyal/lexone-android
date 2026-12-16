@@ -634,4 +634,6 @@
     <string name="documents_empty_shared">Your lawyers have not shared documents with you yet.</string>
     <string name="documents_too_big">The file is larger than 25 MB.</string>
     <string name="documents_delete_confirm">Delete this document?</string>
+    <string name="request_constancia">Request Professional Status Certificate</string>
+    <string name="case_share_client">Client</string>
 </resources>

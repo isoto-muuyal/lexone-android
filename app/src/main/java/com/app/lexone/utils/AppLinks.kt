@@ -38,17 +38,24 @@ object AppLinks {
         }
     }
 
-    fun loadCertificationUrl(onResult: (String?) -> Unit) {
+    /** Links for the login-screen buttons; null = not configured (button hidden). */
+    data class LoginLinks(val certification: String?, val constancia: String?)
+
+    fun loadLoginLinks(onResult: (LoginLinks) -> Unit) {
         ApiClient.createWebService(WebApiInterface::class.java).getAppConfig()
             .enqueue(object : Callback<AppConfigResponse> {
                 override fun onResponse(call: Call<AppConfigResponse>, response: Response<AppConfigResponse>) {
                     val body = response.body()
-                    onResult(if (response.isSuccessful && body?.statusCode == 200) safeWebUrl(body.certificationUrl) else null)
+                    onResult(
+                        if (response.isSuccessful && body?.statusCode == 200)
+                            LoginLinks(safeWebUrl(body.certificationUrl), safeWebUrl(body.constanciaUrl))
+                        else LoginLinks(null, null)
+                    )
                 }
 
                 override fun onFailure(call: Call<AppConfigResponse>, t: Throwable) {
                     Timber.e(t, "app-config failed")
-                    onResult(null)
+                    onResult(LoginLinks(null, null))
                 }
             })
     }

@@ -27,6 +27,7 @@
             android:orientation="vertical"
             android:paddingTop="@dimen/size_15">
 
+            <!-- Categories section hidden on the booking screen (backlog lexone-web#53). -->
             <com.google.android.material.textview.MaterialTextView
                 style="@style/PrimaryTextBold"
                 android:layout_width="wrap_content"
@@ -34,6 +35,7 @@
                 android:layout_gravity="start"
                 android:layout_marginStart="@dimen/activity_horizontal_margin"
                 android:layout_marginEnd="@dimen/size_0"
+                android:visibility="gone"
                 android:text="@string/categories"
                 android:textAlignment="textStart"
                 android:textSize="@dimen/text_medium_large" />
@@ -41,6 +43,7 @@
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/txtCategory"
                 style="@style/PrimaryTextBold"
+                android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
@@ -53,6 +56,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/divider_small"
+                android:visibility="gone"
                 android:background="@color/colorDivider" />
 
             <RelativeLayout

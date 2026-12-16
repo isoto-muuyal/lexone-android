@@ -116,12 +116,18 @@ class LoginActivity : BaseActivity() {
         initGoogleClient()
     }
 
-    /** "Solicitar certificación" at the bottom; shown only when the admin configured a link. */
+    /**
+     * Bottom buttons, each shown only when the admin configured its link (Admin → Configuración):
+     * "Solicitar certificación" (#48) and "Solicitar Constancia de Situación Profesional" (#55).
+     */
     private fun setupCertificationButton() {
-        com.app.lexone.utils.AppLinks.loadCertificationUrl { url ->
-            if (isFinishing || isDestroyed) return@loadCertificationUrl
-            binding.btnCertification.visibility = if (url != null) View.VISIBLE else View.GONE
-            binding.btnCertification.setOnClickListener { url?.let { com.app.lexone.utils.AppLinks.open(this, it) } }
+        com.app.lexone.utils.AppLinks.loadLoginLinks { links ->
+            if (isFinishing || isDestroyed) return@loadLoginLinks
+            listOf(binding.btnCertification to links.certification, binding.btnConstancia to links.constancia)
+                .forEach { (button, url) ->
+                    button.visibility = if (url != null) View.VISIBLE else View.GONE
+                    button.setOnClickListener { url?.let { com.app.lexone.utils.AppLinks.open(this, it) } }
+                }
         }
     }
 

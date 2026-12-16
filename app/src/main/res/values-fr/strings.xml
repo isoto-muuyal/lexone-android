@@ -580,4 +580,6 @@
     <string name="documents_empty_shared">Vos avocats n\'ont pas encore partagé de documents.</string>
     <string name="documents_too_big">Le fichier dépasse 25 Mo.</string>
     <string name="documents_delete_confirm">Supprimer ce document ?</string>
+    <string name="request_constancia">Demander l\'attestation de situation professionnelle</string>
+    <string name="case_share_client">Client</string>
 </resources>

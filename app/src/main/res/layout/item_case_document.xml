@@ -23,7 +23,7 @@
         android:textColor="@color/colorDarkBlue"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@+id/btnDownload"
+        app:layout_constraintEnd_toStartOf="@+id/switchShare"
         app:layout_constraintStart_toEndOf="@+id/ivIcon"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="contrato_v2.pdf" />
@@ -38,6 +38,18 @@
         app:layout_constraintStart_toStartOf="@+id/txtFileName"
         app:layout_constraintTop_toBottomOf="@+id/txtFileName"
         tools:text="Version 2 • May 20, 2024" />
+
+    <!-- Share with the client ("Mis documentos"); disabled when the case has no linked client. -->
+    <com.google.android.material.switchmaterial.SwitchMaterial
+        android:id="@+id/switchShare"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/case_share_client"
+        android:textColor="@color/colorSecondaryText"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btnDownload"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageButton
         android:id="@+id/btnDownload"

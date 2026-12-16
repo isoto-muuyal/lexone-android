@@ -29,6 +29,7 @@ import com.app.lexone.helper.LocaleManager
 import com.app.lexone.model.*
 import com.app.lexone.utils.AppUtils
 import com.app.lexone.utils.GetSet
+import com.app.lexone.utils.AppLinks
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -188,7 +189,7 @@ class CaseDetailActivity : BaseActivity() {
         binding.txtReference.text = cas.referenceId
         binding.txtDescription.text = cas.description ?: "No description"
         
-        binding.rvDocuments.adapter = DocumentAdapter(cas.documents) as RecyclerView.Adapter<*>
+        binding.rvDocuments.adapter = DocumentAdapter(cas.documents, !cas.clientUserId.isNullOrEmpty()) as RecyclerView.Adapter<*>
         
         if (cas.assignedTaskerIds.isNullOrEmpty()) {
             binding.txtColleagues.text = "Not shared"
@@ -379,7 +380,45 @@ class CaseDetailActivity : BaseActivity() {
 
     override fun onNetworkStateChanged(isConnected: Boolean) {}
 
-    inner class DocumentAdapter(private val list: List<CaseDocument>) :
+    /** Opens the document through a signed URL (the browser cannot send the Authorization header). */
+    private fun openDocument(doc: CaseDocument) {
+        ApiClient.createWebService(WebApiInterface::class.java)
+            .getCaseDocumentUrl(caseId, doc.docId, GetSet.getUserId())
+            .enqueue(object : Callback<SignedUrlResponse> {
+                override fun onResponse(call: Call<SignedUrlResponse>, response: Response<SignedUrlResponse>) {
+                    val body = response.body()
+                    val url = if (response.isSuccessful && body?.statusCode == 200) AppLinks.safeWebUrl(body.url) else null
+                    if (url != null) AppLinks.open(this@CaseDetailActivity, url)
+                    else AppUtils.makeToast(body?.message ?: getString(R.string.something_went_wrong))
+                }
+
+                override fun onFailure(call: Call<SignedUrlResponse>, t: Throwable) {
+                    AppUtils.makeToast(getString(R.string.something_went_wrong))
+                }
+            })
+    }
+
+    private fun shareDocument(doc: CaseDocument, shared: Boolean) {
+        val body = hashMapOf<String, Any>("tasker_id" to GetSet.getUserId(), "shared" to shared)
+        ApiClient.createWebService(WebApiInterface::class.java)
+            .shareCaseDocument(caseId, doc.docId, body)
+            .enqueue(object : Callback<BaseResponse> {
+                override fun onResponse(call: Call<BaseResponse>, response: Response<BaseResponse>) {
+                    val result = response.body()
+                    if (!(response.isSuccessful && result?.statusCode == 200)) {
+                        AppUtils.makeToast(result?.message ?: getString(R.string.something_went_wrong))
+                    }
+                    loadCaseDetail()
+                }
+
+                override fun onFailure(call: Call<BaseResponse>, t: Throwable) {
+                    AppUtils.makeToast(getString(R.string.something_went_wrong))
+                    loadCaseDetail()
+                }
+            })
+    }
+
+    inner class DocumentAdapter(private val list: List<CaseDocument>, private val clientLinked: Boolean) :
         RecyclerView.Adapter<DocumentAdapter.ViewHolder>() {
 
         inner class ViewHolder(val itemBinding: ItemCaseDocumentBinding) :
@@ -395,9 +434,12 @@ class CaseDetailActivity : BaseActivity() {
             val item = list[position]
             holder.itemBinding.txtFileName.text = item.fileName
             holder.itemBinding.txtMeta.text = "Version ${item.version} • ${item.date}"
-            holder.itemBinding.btnDownload.setOnClickListener {
-                AppUtils.makeToast("Downloading ${item.fileName}...")
-            }
+            holder.itemBinding.btnDownload.setOnClickListener { openDocument(item) }
+            holder.itemBinding.root.setOnClickListener { openDocument(item) }
+            holder.itemBinding.switchShare.setOnCheckedChangeListener(null)
+            holder.itemBinding.switchShare.isChecked = item.sharedWithClient
+            holder.itemBinding.switchShare.isEnabled = clientLinked
+            holder.itemBinding.switchShare.setOnCheckedChangeListener { _, checked -> shareDocument(item, checked) }
         }
 
         override fun getItemCount(): Int = list.size
