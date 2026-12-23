@@ -55,6 +55,7 @@ class Constants {
 
         const val TAG_USER_ID = "user_id"
         const val TAG_USER_TYPE = "user_type"
+        const val TAG_MUST_CHANGE_PASSWORD = "must_change_password"
         const val TAG_USER = "user"
         const val TAG_TASKER = "tasker"
         const val TAG_DESPACHO = "despacho"

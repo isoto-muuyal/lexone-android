@@ -51,8 +51,11 @@ class ChangePasswordActivity : BaseActivity() {
         }
         binding.toolBar.txtTitle.text = getString(R.string.change_password)
         binding.toolBar.txtTitle.visibility = View.VISIBLE
+        if (PrefUtils.getBoolean(Constants.TAG_MUST_CHANGE_PASSWORD, false)) {
+            binding.toolBar.btnBack.visibility = View.GONE
+        }
         binding.toolBar.btnBack.setOnClickListener {
-            onBackPressed()
+            if (!PrefUtils.getBoolean(Constants.TAG_MUST_CHANGE_PASSWORD, false)) onBackPressed()
         }
     }
 
@@ -112,6 +115,12 @@ class ChangePasswordActivity : BaseActivity() {
                             AppUtils.makeToast(
                                 response.body()?.get(Constants.TAG_MESSAGE).toString()
                             )
+                            if (PrefUtils.getBoolean(Constants.TAG_MUST_CHANGE_PASSWORD, false)) {
+                                PrefUtils.save(Constants.TAG_MUST_CHANGE_PASSWORD, false)
+                                val intent = android.content.Intent(this@ChangePasswordActivity, HomeActivity::class.java)
+                                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK or android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                startActivity(intent)
+                            }
 //                            AppUtils.makeToast(mContext.getString(R.string.password_changed_successfully))
                             finish()
                         } else if (response.body()?.get(ApiConstants.TAG_STATUS_CODE)
@@ -140,6 +149,11 @@ class ChangePasswordActivity : BaseActivity() {
                 false
             )
         }
+    }
+
+    @Deprecated("Legacy back callback")
+    override fun onBackPressed() {
+        if (!PrefUtils.getBoolean(Constants.TAG_MUST_CHANGE_PASSWORD, false)) super.onBackPressed()
     }
 
     override fun onNetworkStateChanged(isConnected: Boolean) {

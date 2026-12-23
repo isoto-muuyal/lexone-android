@@ -153,6 +153,13 @@ class HomeActivity : BaseActivity() {
     var permissionDialog: Dialog? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (PrefUtils.getBoolean(Constants.TAG_MUST_CHANGE_PASSWORD, false)) {
+            val intent = Intent(this, com.app.lexone.ui.home.profile.ChangePasswordActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(intent)
+            finish()
+            return
+        }
         Log.d(
             TAG,
             "Authorization: " + PrefUtils.getString(ApiConstants.TAG_AUTHORIZATION, "").toString()

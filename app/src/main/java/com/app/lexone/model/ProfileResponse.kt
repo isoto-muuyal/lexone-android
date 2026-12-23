@@ -62,5 +62,7 @@ data class ProfileResponse(
     var stripeUrl: String?,
     @SerializedName("plan")
     var plan: String?,
+    @SerializedName("must_change_password")
+    var mustChangePassword: Boolean = false,
 ) {
 }

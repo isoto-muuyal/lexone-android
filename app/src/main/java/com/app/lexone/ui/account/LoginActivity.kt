@@ -346,6 +346,7 @@ class LoginActivity : BaseActivity() {
                                 if (profileResponse.location != null) profileResponse.location else ""
                             )
                             PrefUtils.save(Constants.TAG_IS_LOGGED_IN, true)
+                            PrefUtils.save(Constants.TAG_MUST_CHANGE_PASSWORD, profileResponse.mustChangePassword)
 
                             if (PrefUtils.getString(Constants.TAG_USER_TYPE, "")
                                     .equals(Constants.TAG_TASKER)
@@ -422,8 +423,10 @@ class LoginActivity : BaseActivity() {
                                 startActivity(intent)
                                 finish()
                             } else {
-                                val intent: Intent =
-                                    Intent(this@LoginActivity, HomeActivity::class.java)
+                                val destination = if (profileResponse.mustChangePassword)
+                                    com.app.lexone.ui.home.profile.ChangePasswordActivity::class.java
+                                else HomeActivity::class.java
+                                val intent: Intent = Intent(this@LoginActivity, destination)
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
                                 startActivity(intent)
                                 finish()
@@ -848,8 +851,7 @@ class LoginActivity : BaseActivity() {
                                     startActivity(intent)
                                     finish()
                                 } else {
-                                    val intent: Intent =
-                                        Intent(this@LoginActivity, HomeActivity::class.java)
+                                    val intent: Intent = Intent(this@LoginActivity, HomeActivity::class.java)
                                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
                                     startActivity(intent)
                                     finish()

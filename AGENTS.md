@@ -1,14 +1,17 @@
-# Multi-Agent Coordination & Backlog
+# LexOne Android — agent guide
 
-- **Central Project Backlog**: All agents (Android, iOS, Web/Backend) use [GitHub Project #6 (LexOne backlog)](https://github.com/users/isoto-muuyal/projects/6).
-- Use `gh project` or `gh issue` CLI commands to view and manage tasks across repositories.
+Start with the workspace [`../AGENTS.md`](../AGENTS.md). It describes the product, shared architecture docs, canonical API reference, and active backlog.
 
-# Context from LexOneWeb-API
+## Shared references
 
-See `../LexOneWeb-API/AGENTS.md` for full details on the web/api repo. Recent web changes that may need Android parity:
-- New logged-in home dashboard: profile card, "Lawyers Contacted" history, inbox preview.
-- New AI "Find Lawyers" chat-style search screen, currently simulated client-side; a real Gemini-backed agent API is planned (`agent_api/`, not built yet).
-- "Delete Account" moved into the "My Account" menu (previously a standalone button).
+- Cross-platform implemented behavior: [`../docs/architecture/implemented-flows.md`](../docs/architecture/implemented-flows.md)
+- Android architecture and package structure: [`../docs/architecture/android-app.md`](../docs/architecture/android-app.md)
+- API contracts: [`../LexOneWeb-API/Endpoints.md`](../LexOneWeb-API/Endpoints.md)
+- Live AI lawyer agent flow: [`../docs/architecture/ai-lawyer-agent.md`](../docs/architecture/ai-lawyer-agent.md)
+- Active backlog: [GitHub Project #6](https://github.com/users/isoto-muuyal/projects/6). `MobileBacklog.MD` is retained as historical reference only.
 
-No backend contract changes yet — all of the above is currently frontend-only (mock data / simulated matching) on web.
+Before implementing or changing a backend interaction, confirm the contract in `Endpoints.md` and verify current server behavior in `LexOneWeb-API/node_api/`. Do not rely on old notes that describe the AI search as simulated or planned; the live route is `POST /web/api/v1/lawyers/agent`.
 
+## Project scope
+
+This repository contains the native Kotlin Android app. Keep Android UI and data-layer conventions local to this repo, while keeping shared product flows and API behavior aligned with the workspace documentation.
